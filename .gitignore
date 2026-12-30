@@ -1,0 +1,14 @@
+node_modules/
+dist/
+artifacts/visora-local/
+public/generated/
+.npm-cache-visora/
+.env
+.env.*
+!.env.example
+artifacts/
+experiments/
+knowledge/
+Visora-Brand-Kit/
+*.md
+!README.md

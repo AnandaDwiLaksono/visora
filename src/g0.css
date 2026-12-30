@@ -1,0 +1,5 @@
+#g1-intake .primary[aria-disabled='true'] { opacity: .55; cursor: not-allowed; }
+
+@media print {
+  #g0-outfit .no-print, #g1-outfit .no-print { display: none; }
+}

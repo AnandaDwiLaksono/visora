@@ -1,0 +1,40 @@
+{
+  "name": "visora",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "assets": "node scripts/stage-assets.ts",
+    "dev": "npm run assets && vite --host 127.0.0.1 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run assets && npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1 --strictPort",
+    "backend": "node --env-file-if-exists=.env backend/server.ts",
+    "probe": "node --env-file-if-exists=.env backend/probe.ts",
+    "test": "node --test tests/*.test.ts",
+    "test:browser": "node tests/browser.mjs",
+    "test:main": "node tests/main-ai-browser.mjs",
+    "test:synthetic": "node tests/synthetic-browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/plus-jakarta-sans": "5.2.8",
+    "@tensorflow-models/face-detection": "1.0.3",
+    "@tensorflow-models/face-landmarks-detection": "1.0.6",
+    "@tensorflow/tfjs": "4.22.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "playwright-core": "1.66.1",
+    "tailwindcss": "4.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.0.16"
+  }
+}

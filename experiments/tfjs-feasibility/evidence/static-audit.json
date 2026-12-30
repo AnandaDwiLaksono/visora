@@ -1,0 +1,78 @@
+{
+  "node_modules\\@tensorflow\\tfjs\\dist\\tf.es2017.min.js": {
+    "size": 1105894,
+    "sha256": "a1f9e32fd9b373cf394905050cf0c8c66238b34925846c065db00d2a34d1c040",
+    "markers": {
+      "beacon": 0,
+      "websocket": 0,
+      "analytics": 0,
+      "storage": 26,
+      "fetch": 18,
+      "backgroundFetch": 0,
+      "apiKeyMarker": 0,
+      "eval": 0
+    },
+    "urlHosts": [
+      "http://www.apache.org",
+      "https://arxiv.org",
+      "https://developer.mozilla.org",
+      "https://github.com",
+      "https://www.shadertoy.com"
+    ]
+  },
+  "node_modules\\@tensorflow\\tfjs-backend-wasm\\dist\\tf-backend-wasm.es2017.min.js": {
+    "size": 144402,
+    "sha256": "bdd8c3c1fb0b37601bc2a122efa20b8d78e2936d104b03a44591be4188c63f65",
+    "markers": {
+      "beacon": 0,
+      "websocket": 0,
+      "analytics": 0,
+      "storage": 0,
+      "fetch": 15,
+      "backgroundFetch": 0,
+      "apiKeyMarker": 0,
+      "eval": 0
+    },
+    "urlHosts": [
+      "http://www.apache.org",
+      "https://emscripten.org",
+      "https://github.com"
+    ]
+  },
+  "node_modules\\@tensorflow-models\\face-detection\\dist\\face-detection.min.js": {
+    "size": 17930,
+    "sha256": "fd4d7802308ce764cfb9c5702885fff681537fe6b3f478de7babf12834d6d49f",
+    "markers": {
+      "beacon": 0,
+      "websocket": 0,
+      "analytics": 0,
+      "storage": 0,
+      "fetch": 0,
+      "backgroundFetch": 0,
+      "apiKeyMarker": 0,
+      "eval": 0
+    },
+    "urlHosts": [
+      "http://www.apache.org",
+      "https://tfhub.dev"
+    ]
+  },
+  "node_modules\\@tensorflow-models\\face-landmarks-detection\\dist\\face-landmarks-detection.min.js": {
+    "size": 127342,
+    "sha256": "4b203ef4ff3a71db3486134184211ced51d944c3e4059358eff54c79fbf6e5e9",
+    "markers": {
+      "beacon": 0,
+      "websocket": 0,
+      "analytics": 0,
+      "storage": 0,
+      "fetch": 1,
+      "backgroundFetch": 0,
+      "apiKeyMarker": 0,
+      "eval": 0
+    },
+    "urlHosts": [
+      "http://www.apache.org",
+      "https://tfhub.dev"
+    ]
+  }
+}

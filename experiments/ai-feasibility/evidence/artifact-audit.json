@@ -1,0 +1,121 @@
+{
+  "telemetry": {
+    "endpointInBundle": true,
+    "credentialHeaderMarker": true,
+    "embeddedCredentialMarker": false
+  },
+  "shellGzipBytes": 5604,
+  "coldGzipBytes": 7672482,
+  "coldRawBytes": 19019815,
+  "maxServedFileBytes": 14754828,
+  "artifacts": [
+    {
+      "path": "index.html",
+      "bytes": 1379,
+      "gzipBytes": 775,
+      "sha256": "bfde1a44a6545d29d3b7c45020b2bd7193a3f188eb97b88f76ff16f5960752cf"
+    },
+    {
+      "path": "app.mjs",
+      "bytes": 7142,
+      "gzipBytes": 2858,
+      "sha256": "e562f7fed422f59c5f75d2ba510377288af2cc7932ed3deacdb6348a4a733d06"
+    },
+    {
+      "path": "photo.mjs",
+      "bytes": 4610,
+      "gzipBytes": 1971,
+      "sha256": "2f9ee7e1d609c2e425df67b7d627242e2ba2ac716891df071f6570930060cd40"
+    },
+    {
+      "path": "assets/face_landmarker.task",
+      "bytes": 3758596,
+      "gzipBytes": 3334759,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "path": "fixtures/astronaut.png",
+      "bytes": 791555,
+      "gzipBytes": 439962,
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+    },
+    {
+      "path": "licenses/model-card.md",
+      "bytes": 11546,
+      "gzipBytes": 4343,
+      "sha256": "b61a8d3ef49b2321ad03f507364bd2948d03e5aa32386e65dae4443e7743ad75"
+    },
+    {
+      "path": "licenses/mediapipe-apache-2.0.txt",
+      "bytes": 12331,
+      "gzipBytes": 4298,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 1072,
+      "gzipBytes": 500,
+      "sha256": "d074f3995b27103ad1994716c48297b689864de6ad397aaa0960e23eb88af59f"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/package.json",
+      "bytes": 1026,
+      "gzipBytes": 389,
+      "sha256": "b80dfe09128b99b4e53c0af57f00f1cc5d18e8b0477e6c2e420cf697fed5ff02"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/LICENSE",
+      "bytes": 12331,
+      "gzipBytes": 4298,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/NOTICE",
+      "bytes": 1385900,
+      "gzipBytes": 106262,
+      "sha256": "cf26ceb88981e82bc120ab362d25dffae7b68662b506ca8629c4635c607bade3"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/vision_bundle.mjs",
+      "bytes": 156393,
+      "gzipBytes": 45960,
+      "sha256": "17897aaa970254b67480e15e574a07eefff881b837e64e686e0b09ccd1db80e6"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+      "bytes": 336883,
+      "gzipBytes": 81804,
+      "sha256": "6923fb81cd329cc178bf6431810b075a5318ed82d4727ed0c14b99b4657159bb"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm",
+      "bytes": 14754812,
+      "gzipBytes": 4204355,
+      "sha256": "f576c8eb51efd419e700b13c5802cfb9df1d150e1ada442a73eb1194bb2683e3"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_module_internal.js",
+      "bytes": 336913,
+      "gzipBytes": 81739,
+      "sha256": "046d9379701c7dfe637daa64abfa9a7202b5600ce1ea59a8fed86a57bb7a35e7"
+    },
+    {
+      "path": "node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_module_internal.wasm",
+      "bytes": 14754828,
+      "gzipBytes": 4204362,
+      "sha256": "14066d89e6339d0a5957754adb33f95e2e8b68a1276183d77dc7125e360cf48f"
+    },
+    {
+      "path": "node_modules/playwright-core/LICENSE",
+      "bytes": 11601,
+      "gzipBytes": 3963,
+      "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    },
+    {
+      "path": "node_modules/playwright-core/NOTICE",
+      "bytes": 254,
+      "gzipBytes": 184,
+      "sha256": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d"
+    }
+  ]
+}

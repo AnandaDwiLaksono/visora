@@ -1,0 +1,16 @@
+{
+  "name": "visora-ai-feasibility",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node server.mjs",
+    "verify": "node --test algorithms.test.ts",
+    "browser": "node browser-test.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

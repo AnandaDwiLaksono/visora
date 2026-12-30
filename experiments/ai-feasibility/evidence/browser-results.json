@@ -1,0 +1,3647 @@
+{
+  "date": "2026-12-18T15:50:52.197Z",
+  "node": "v26.7.0",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "logicalCores": 12,
+  "ramBytes": 16701489152,
+  "origin": "loopback only",
+  "browsers": {
+    "Chrome": {
+      "version": "159.0.8154.60",
+      "headless": true,
+      "cold": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 76.90000000596046,
+          "loadMs": 593.8000000119209,
+          "delegate": "CPU",
+          "inferenceMs": 313.7000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.799999982118607,
+          "status": "accepted",
+          "totalMs": 994.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 46.70000001788139,
+          "loadMs": 548.1999999880791,
+          "delegate": "CPU",
+          "inferenceMs": 297.90000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.800000011920929,
+          "status": "accepted",
+          "totalMs": 905.3000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 41.79999998211861,
+          "loadMs": 579.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 264.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10,
+          "status": "accepted",
+          "totalMs": 896.1999999880791
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.5,
+          "loadMs": 516,
+          "delegate": "CPU",
+          "inferenceMs": 279.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 12.699999988079071,
+          "status": "accepted",
+          "totalMs": 842.1999999880791
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 45.599999994039536,
+          "loadMs": 516.9000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 294.09999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 12.400000005960464,
+          "status": "accepted",
+          "totalMs": 869.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.70000001788139,
+          "loadMs": 534.5999999940395,
+          "delegate": "CPU",
+          "inferenceMs": 263.2999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 22.400000005960464,
+          "status": "accepted",
+          "totalMs": 855.4000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.79999998211861,
+          "loadMs": 552.0999999940395,
+          "delegate": "CPU",
+          "inferenceMs": 274,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.600000023841858,
+          "status": "accepted",
+          "totalMs": 876
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 43.20000001788139,
+          "loadMs": 539.3999999761581,
+          "delegate": "CPU",
+          "inferenceMs": 263.60000002384186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.099999994039536,
+          "status": "accepted",
+          "totalMs": 857
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39.099999994039536,
+          "loadMs": 576.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 273.7999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.200000017881393,
+          "status": "accepted",
+          "totalMs": 899.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.400000005960464,
+          "loadMs": 557.5,
+          "delegate": "CPU",
+          "inferenceMs": 282.19999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.200000017881393,
+          "status": "accepted",
+          "totalMs": 876.8000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.60000002384186,
+          "loadMs": 538.1000000238419,
+          "delegate": "CPU",
+          "inferenceMs": 270.19999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.400000005960464,
+          "status": "accepted",
+          "totalMs": 858.9000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31,
+          "loadMs": 573.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 278,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.599999994039536,
+          "status": "accepted",
+          "totalMs": 894.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.299999982118607,
+          "loadMs": 530.0999999940395,
+          "delegate": "CPU",
+          "inferenceMs": 325.59999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.5,
+          "status": "accepted",
+          "totalMs": 894
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.599999994039536,
+          "loadMs": 474.30000001192093,
+          "delegate": "CPU",
+          "inferenceMs": 199.09999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.800000011920929,
+          "status": "accepted",
+          "totalMs": 713.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.400000005960464,
+          "loadMs": 451.40000000596046,
+          "delegate": "CPU",
+          "inferenceMs": 312.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.199999988079071,
+          "status": "accepted",
+          "totalMs": 809.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 40.20000001788139,
+          "loadMs": 568.5,
+          "delegate": "CPU",
+          "inferenceMs": 303.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 13.199999988079071,
+          "status": "accepted",
+          "totalMs": 925.9000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 37.70000001788139,
+          "loadMs": 484.2000000178814,
+          "delegate": "CPU",
+          "inferenceMs": 293.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.599999994039536,
+          "status": "accepted",
+          "totalMs": 825.4000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.69999998807907,
+          "loadMs": 448.7000000178814,
+          "delegate": "CPU",
+          "inferenceMs": 276.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.599999994039536,
+          "status": "accepted",
+          "totalMs": 775.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 35.79999998211861,
+          "loadMs": 408.59999999403954,
+          "delegate": "CPU",
+          "inferenceMs": 273.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.800000011920929,
+          "status": "accepted",
+          "totalMs": 728.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.29999998211861,
+          "loadMs": 519.2999999821186,
+          "delegate": "CPU",
+          "inferenceMs": 311.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 21.599999994039536,
+          "status": "accepted",
+          "totalMs": 887.2999999821186
+        }
+      ],
+      "warm": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 29.599999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 69.7000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6,
+          "status": "accepted",
+          "totalMs": 105.30000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.599999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 76.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.100000023841858,
+          "status": "accepted",
+          "totalMs": 115.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.69999998807907,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 78.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.4000000059604645,
+          "status": "accepted",
+          "totalMs": 122
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 29,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 40.099999994039536,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 2.699999988079071,
+          "status": "accepted",
+          "totalMs": 71.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 48.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 2.9000000059604645,
+          "status": "accepted",
+          "totalMs": 79.69999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.299999982118607,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 47,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3,
+          "status": "accepted",
+          "totalMs": 76.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 35.70000001788139,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 68.90000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.5999999940395355,
+          "status": "accepted",
+          "totalMs": 108.2000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.200000017881393,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 64.09999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3,
+          "status": "accepted",
+          "totalMs": 98.30000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.299999982118607,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 51.900000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.9000000059604645,
+          "status": "accepted",
+          "totalMs": 86.19999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 24.30000001192093,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 41.70000001788139,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.399999976158142,
+          "status": "accepted",
+          "totalMs": 69.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 73.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 2.9000000059604645,
+          "status": "accepted",
+          "totalMs": 115.7000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 32.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 56.20000001788139,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.0999999940395355,
+          "status": "accepted",
+          "totalMs": 93.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.900000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 47.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.4000000059604645,
+          "status": "accepted",
+          "totalMs": 80
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.400000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 70.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.899999976158142,
+          "status": "accepted",
+          "totalMs": 105.69999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.200000017881393,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 49.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.300000011920929,
+          "status": "accepted",
+          "totalMs": 86.2000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 24.19999998807907,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 57.900000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.199999988079071,
+          "status": "accepted",
+          "totalMs": 88.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.799999982118607,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 52.900000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3,
+          "status": "accepted",
+          "totalMs": 86.69999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 70,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4,
+          "status": "accepted",
+          "totalMs": 102.19999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 23.900000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 36.30000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.199999988079071,
+          "status": "accepted",
+          "totalMs": 63.400000005960464
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.899999976158142,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 45.099999994039536,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.199999988079071,
+          "status": "accepted",
+          "totalMs": 74.2999999821186
+        }
+      ],
+      "cases": {
+        "clear": {
+          "expected": "accepted",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 35.19999998807907,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 52.60000002384186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 5.5,
+            "status": "accepted",
+            "totalMs": 93.30000001192093
+          },
+          "status": "PASS"
+        },
+        "noFace": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 11.5,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 13.700000017881393,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 25.30000001192093
+          },
+          "status": "PASS"
+        },
+        "multiple": {
+          "expected": "rejected",
+          "actual": {
+            "width": 1280,
+            "height": 640,
+            "preprocessMs": 39.80000001192093,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 114.5,
+            "faceCount": 2,
+            "landmarkCount": [
+              478,
+              478
+            ],
+            "status": "rejected",
+            "reason": "multiple-faces",
+            "totalMs": 154.30000001192093
+          },
+          "status": "PASS"
+        },
+        "blur": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 20.400000005960464,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 23.899999976158142,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 44.400000005960464
+          },
+          "status": "PASS"
+        },
+        "moderateBlur": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 22.599999994039536,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 52.20000001788139,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.4000000059604645,
+            "status": "rejected",
+            "reason": "blur",
+            "totalMs": 79.40000000596046
+          },
+          "status": "PASS"
+        },
+        "dark": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 23.900000005960464,
+            "status": "rejected",
+            "reason": "too-dark",
+            "totalMs": 24
+          },
+          "status": "PASS"
+        },
+        "occluded": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 26.099999994039536,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 15.5,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 41.70000001788139
+          },
+          "status": "PASS"
+        },
+        "texturedOcclusion": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 29.799999982118607,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 71.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.9000000059604645,
+            "status": "accepted",
+            "totalMs": 105.19999998807907
+          },
+          "status": "FAIL"
+        },
+        "lowResolution": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 2.100000023841858
+          },
+          "status": "PASS"
+        },
+        "smallFace": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 21.200000017881393,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 68,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.19999998807907104,
+            "status": "rejected",
+            "reason": "face-too-small",
+            "totalMs": 89.40000000596046
+          },
+          "status": "PASS"
+        },
+        "wrongFormat": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "unsupported-format",
+            "totalMs": 1
+          },
+          "status": "PASS"
+        },
+        "oversizeHeader": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 3.5
+          },
+          "status": "PASS"
+        },
+        "transparent": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 14.800000011920929,
+            "status": "rejected",
+            "reason": "transparent",
+            "totalMs": 14.800000011920929
+          },
+          "status": "PASS"
+        },
+        "corrupt": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "decode-failed",
+            "totalMs": 3
+          },
+          "status": "PASS"
+        },
+        "exif": {
+          "expected": "accepted",
+          "actual": {
+            "width": 800,
+            "height": 640,
+            "preprocessMs": 25,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 69.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.300000011920929,
+            "status": "accepted",
+            "totalMs": 97.59999999403954
+          },
+          "status": "PASS"
+        }
+      },
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "memoryBefore": {
+        "used": 21150083,
+        "total": 28573923
+      },
+      "memoryAfter": {
+        "used": 35661295,
+        "total": 45959751
+      },
+      "gpu": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 21.799999982118607,
+        "loadMs": 290.10000002384186,
+        "delegate": "GPU",
+        "inferenceMs": 6355.199999988079,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 4,
+        "status": "accepted",
+        "totalMs": 6683.399999976158
+      },
+      "fallback": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 29.299999982118607,
+        "loadMs": 439,
+        "fallback": "injected-init-failure",
+        "delegate": "CPU",
+        "inferenceMs": 132.90000000596046,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 4.5999999940395355,
+        "status": "accepted",
+        "totalMs": 614.3999999761581
+      },
+      "loadFailure": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 31.799999982118607,
+        "status": "error",
+        "reason": "runtime-failed",
+        "totalMs": 282.69999998807907
+      },
+      "retry": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 32.30000001192093,
+        "loadMs": 353.30000001192093,
+        "delegate": "CPU",
+        "inferenceMs": 136.69999998807907,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 17.5,
+        "status": "accepted",
+        "totalMs": 539.8000000119209
+      },
+      "resources": [
+        {
+          "path": "/app.mjs",
+          "encodedBodySize": 2858,
+          "decodedBodySize": 7142,
+          "transferSize": 3158
+        },
+        {
+          "path": "/photo.mjs",
+          "encodedBodySize": 1971,
+          "decodedBodySize": 4610,
+          "transferSize": 2271
+        },
+        {
+          "path": "/favicon.ico",
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "transferSize": 0
+        },
+        {
+          "path": "/sdk/vision_bundle.mjs",
+          "encodedBodySize": 45960,
+          "decodedBodySize": 156393,
+          "transferSize": 46260
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/missing.task",
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "transferSize": 300
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        }
+      ],
+      "offline": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 26.200000017881393,
+        "loadMs": 0,
+        "delegate": "CPU",
+        "inferenceMs": 56.39999997615814,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 3.9000000059604645,
+        "status": "accepted",
+        "totalMs": 86.5
+      },
+      "afterStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "violations": [
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 5922.5999999940395
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 12618
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 13234
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 73758.30000001192
+        }
+      ],
+      "longTasks": [
+        [
+          526.3000000119209,
+          330
+        ],
+        [
+          899.1999999880791,
+          618
+        ],
+        [
+          1651.4000000059605,
+          133
+        ],
+        [
+          2208.800000011921,
+          55
+        ],
+        [
+          2481.300000011921,
+          50
+        ],
+        [
+          2704.699999988079,
+          476
+        ],
+        [
+          3210.9000000059605,
+          66
+        ],
+        [
+          3337.5999999940395,
+          125
+        ],
+        [
+          3529.300000011921,
+          63
+        ],
+        [
+          3688.5,
+          83
+        ],
+        [
+          3795.4000000059605,
+          76
+        ],
+        [
+          3918.699999988079,
+          87
+        ],
+        [
+          4032.800000011921,
+          82
+        ],
+        [
+          4142.5999999940395,
+          91
+        ],
+        [
+          4266.699999988079,
+          92
+        ],
+        [
+          4455.9000000059605,
+          58
+        ],
+        [
+          4537.300000011921,
+          55
+        ],
+        [
+          4623.300000011921,
+          79
+        ],
+        [
+          4730.300000011921,
+          73
+        ],
+        [
+          4832,
+          60
+        ],
+        [
+          4912.199999988079,
+          51
+        ],
+        [
+          4997.5999999940395,
+          85
+        ],
+        [
+          5109.5,
+          69
+        ],
+        [
+          5203.4000000059605,
+          57
+        ],
+        [
+          5287.4000000059605,
+          81
+        ],
+        [
+          5393.9000000059605,
+          62
+        ],
+        [
+          5475.199999988079,
+          71
+        ],
+        [
+          5573.4000000059605,
+          63
+        ],
+        [
+          5659,
+          83
+        ],
+        [
+          5829.4000000059605,
+          54
+        ],
+        [
+          6168.199999988079,
+          6402
+        ],
+        [
+          12920.5,
+          274
+        ],
+        [
+          13378.699999988079,
+          57
+        ],
+        [
+          13652.59999999404,
+          66
+        ],
+        [
+          13819.199999988079,
+          205
+        ],
+        [
+          14055.300000011921,
+          66
+        ]
+      ],
+      "network": [
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 45960
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/assets/missing.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/assets/missing.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 404,
+          "bytes": 0
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        }
+      ],
+      "console": [
+        {
+          "phase": "cold",
+          "kind": "log",
+          "message": "I1218 15:50:55.716000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "cold",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "GPU",
+          "kind": "log",
+          "message": "I1218 15:50:58.791000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "GPU",
+          "kind": "log",
+          "message": "I1218 15:50:59.079000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "log",
+          "message": "I1218 15:51:05.487000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "log",
+          "message": "I1218 15:51:05.924000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "log",
+          "message": "I1218 15:51:06.103000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "retry",
+          "kind": "log",
+          "message": "I1218 15:51:06.737999 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "retry",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "idle 155s",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "idle 155s",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "close/reset",
+          "kind": "log",
+          "message": "I1218 15:53:42.000000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "UI",
+          "kind": "log",
+          "message": "I1218 15:53:43.825999 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "UI",
+          "kind": "log",
+          "message": "I1218 15:53:44.160000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        }
+      ],
+      "ui": {
+        "width": 512,
+        "height": 512,
+        "preprocessMs": 19.900000005960464,
+        "loadMs": 454.5,
+        "delegate": "CPU",
+        "inferenceMs": 253.30000001192093,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 0.3999999761581421,
+        "status": "rejected",
+        "reason": "face-too-small",
+        "totalMs": 728.3000000119209,
+        "feedbackMs": 27.399999976158142
+      },
+      "resetClears": true,
+      "viewports": [
+        {
+          "width": 1440,
+          "scrollWidth": 1440
+        },
+        {
+          "width": 1024,
+          "scrollWidth": 1024
+        },
+        {
+          "width": 768,
+          "scrollWidth": 768
+        },
+        {
+          "width": 390,
+          "scrollWidth": 390
+        },
+        {
+          "width": 320,
+          "scrollWidth": 320
+        }
+      ],
+      "reloadStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "throttled": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39.30000001192093,
+          "loadMs": 7013.800000011921,
+          "delegate": "CPU",
+          "inferenceMs": 160.39999997615814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.300000011920929,
+          "status": "accepted",
+          "totalMs": 7218
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 29,
+          "loadMs": 6982.800000011921,
+          "delegate": "CPU",
+          "inferenceMs": 267.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8.199999988079071,
+          "status": "accepted",
+          "totalMs": 7287.799999982119
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30,
+          "loadMs": 7145,
+          "delegate": "CPU",
+          "inferenceMs": 258.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.800000011920929,
+          "status": "accepted",
+          "totalMs": 7444.699999988079
+        }
+      ],
+      "status": "EXECUTED"
+    },
+    "Edge": {
+      "version": "159.0.4402.55",
+      "headless": true,
+      "cold": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 101.40000000596046,
+          "loadMs": 599.5,
+          "delegate": "CPU",
+          "inferenceMs": 346.59999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.9000000059604645,
+          "status": "accepted",
+          "totalMs": 1056
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 41.20000001788139,
+          "loadMs": 549.8000000119209,
+          "delegate": "CPU",
+          "inferenceMs": 277.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 12.200000017881393,
+          "status": "accepted",
+          "totalMs": 881.3000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.400000005960464,
+          "loadMs": 583.5999999940395,
+          "delegate": "CPU",
+          "inferenceMs": 309.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.199999988079071,
+          "status": "accepted",
+          "totalMs": 931.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 45.70000001788139,
+          "loadMs": 565.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 301.60000002384186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.199999988079071,
+          "status": "accepted",
+          "totalMs": 920.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31,
+          "loadMs": 446.09999999403954,
+          "delegate": "CPU",
+          "inferenceMs": 299.59999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.700000017881393,
+          "status": "accepted",
+          "totalMs": 787.8000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39.099999994039536,
+          "loadMs": 525.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 331.2999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.5,
+          "status": "accepted",
+          "totalMs": 907.8000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.599999994039536,
+          "loadMs": 586.4000000059605,
+          "delegate": "CPU",
+          "inferenceMs": 310.59999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11.5,
+          "status": "accepted",
+          "totalMs": 942.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39.599999994039536,
+          "loadMs": 509.69999998807907,
+          "delegate": "CPU",
+          "inferenceMs": 253.59999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8.700000017881393,
+          "status": "accepted",
+          "totalMs": 812
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.599999994039536,
+          "loadMs": 589.1000000238419,
+          "delegate": "CPU",
+          "inferenceMs": 281.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8.5,
+          "status": "accepted",
+          "totalMs": 905.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.5,
+          "loadMs": 509.7999999821186,
+          "delegate": "CPU",
+          "inferenceMs": 299.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 13.900000005960464,
+          "status": "accepted",
+          "totalMs": 858
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.600000023841858,
+          "loadMs": 500.59999999403954,
+          "delegate": "CPU",
+          "inferenceMs": 249.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10,
+          "status": "accepted",
+          "totalMs": 786.9000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20.5,
+          "loadMs": 308.90000000596046,
+          "delegate": "CPU",
+          "inferenceMs": 167.09999999403954,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.0999999940395355,
+          "status": "accepted",
+          "totalMs": 503
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.599999994039536,
+          "loadMs": 278.39999997615814,
+          "delegate": "CPU",
+          "inferenceMs": 161.10000002384186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 11,
+          "status": "accepted",
+          "totalMs": 469.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.799999982118607,
+          "loadMs": 299.19999998807907,
+          "delegate": "CPU",
+          "inferenceMs": 208.19999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.699999988079071,
+          "status": "accepted",
+          "totalMs": 537.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 16.900000005960464,
+          "loadMs": 299.2000000178814,
+          "delegate": "CPU",
+          "inferenceMs": 167.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.399999976158142,
+          "status": "accepted",
+          "totalMs": 489.2000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 17.700000017881393,
+          "loadMs": 385.30000001192093,
+          "delegate": "CPU",
+          "inferenceMs": 229,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.899999976158142,
+          "status": "accepted",
+          "totalMs": 639.3000000119209
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20.900000005960464,
+          "loadMs": 379,
+          "delegate": "CPU",
+          "inferenceMs": 178.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.799999982118607,
+          "status": "accepted",
+          "totalMs": 586.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.400000005960464,
+          "loadMs": 303,
+          "delegate": "CPU",
+          "inferenceMs": 176.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.400000005960464,
+          "status": "accepted",
+          "totalMs": 509
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20.30000001192093,
+          "loadMs": 298.40000000596046,
+          "delegate": "CPU",
+          "inferenceMs": 178.19999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.700000017881393,
+          "status": "accepted",
+          "totalMs": 502
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.600000023841858,
+          "loadMs": 276.19999998807907,
+          "delegate": "CPU",
+          "inferenceMs": 157,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6,
+          "status": "accepted",
+          "totalMs": 458.10000002384186
+        }
+      ],
+      "warm": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 32.599999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 73.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.0999999940395355,
+          "status": "accepted",
+          "totalMs": 109.09999999403954
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 67.7999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.9000000059604645,
+          "status": "accepted",
+          "totalMs": 98.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.600000023841858,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 67.7999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.5999999940395355,
+          "status": "accepted",
+          "totalMs": 105.10000002384186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 66.30000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.399999976158142,
+          "status": "accepted",
+          "totalMs": 97.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 73.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.300000011920929,
+          "status": "accepted",
+          "totalMs": 110.30000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 39.900000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 74.30000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.199999988079071,
+          "status": "accepted",
+          "totalMs": 119.40000000596046
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 35.400000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 59.599999994039536,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.7000000178813934,
+          "status": "accepted",
+          "totalMs": 98.7000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.80000001192093,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 59.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.5,
+          "status": "accepted",
+          "totalMs": 97.80000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.599999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 57.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.2000000178813934,
+          "status": "accepted",
+          "totalMs": 87.30000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.900000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 61.39999997615814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 2.4000000059604645,
+          "status": "accepted",
+          "totalMs": 95.69999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.299999982118607,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 80.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.4000000059604645,
+          "status": "accepted",
+          "totalMs": 111.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 37.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 48.20000001788139,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.399999976158142,
+          "status": "accepted",
+          "totalMs": 88.90000000596046
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.39999997615814,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 68.89999997615814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.600000023841858,
+          "status": "accepted",
+          "totalMs": 108
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 52.400000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.699999988079071,
+          "status": "accepted",
+          "totalMs": 85.19999998807907
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.600000023841858,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 48.69999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.800000011920929,
+          "status": "accepted",
+          "totalMs": 83.2000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 36.69999998807907,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 48.80000001192093,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.300000011920929,
+          "status": "accepted",
+          "totalMs": 88.80000001192093
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28.099999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 57.900000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.0999999940395355,
+          "status": "accepted",
+          "totalMs": 89.09999999403954
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 23.900000005960464,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 48.79999998211861,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.4000000059604645,
+          "status": "accepted",
+          "totalMs": 76.09999999403954
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.19999998807907,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 57.400000005960464,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.5999999940395355,
+          "status": "accepted",
+          "totalMs": 86.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.30000001192093,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 58.29999998211861,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3,
+          "status": "accepted",
+          "totalMs": 86.69999998807907
+        }
+      ],
+      "cases": {
+        "clear": {
+          "expected": "accepted",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 29.900000005960464,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 80.69999998807907,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.299999982118607,
+            "status": "accepted",
+            "totalMs": 115
+          },
+          "status": "PASS"
+        },
+        "noFace": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 14.199999988079071,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 17.5,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 31.69999998807907
+          },
+          "status": "PASS"
+        },
+        "multiple": {
+          "expected": "rejected",
+          "actual": {
+            "width": 1280,
+            "height": 640,
+            "preprocessMs": 44.5,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 127,
+            "faceCount": 2,
+            "landmarkCount": [
+              478,
+              478
+            ],
+            "status": "rejected",
+            "reason": "multiple-faces",
+            "totalMs": 171.5
+          },
+          "status": "PASS"
+        },
+        "blur": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 25.700000017881393,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 14.599999994039536,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 40.400000005960464
+          },
+          "status": "PASS"
+        },
+        "moderateBlur": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 22.400000005960464,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 54.80000001192093,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.4000000059604645,
+            "status": "rejected",
+            "reason": "blur",
+            "totalMs": 81.60000002384186
+          },
+          "status": "PASS"
+        },
+        "dark": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 22.599999994039536,
+            "status": "rejected",
+            "reason": "too-dark",
+            "totalMs": 22.69999998807907
+          },
+          "status": "PASS"
+        },
+        "occluded": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 29.299999982118607,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 13.399999976158142,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 42.79999998211861
+          },
+          "status": "PASS"
+        },
+        "texturedOcclusion": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 31.399999976158142,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 72,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.0999999940395355,
+            "status": "accepted",
+            "totalMs": 107.59999999403954
+          },
+          "status": "FAIL"
+        },
+        "lowResolution": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 1
+          },
+          "status": "PASS"
+        },
+        "smallFace": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 19.599999994039536,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 64.5,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.19999998807907104,
+            "status": "rejected",
+            "reason": "face-too-small",
+            "totalMs": 84.2999999821186
+          },
+          "status": "PASS"
+        },
+        "wrongFormat": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "unsupported-format",
+            "totalMs": 1
+          },
+          "status": "PASS"
+        },
+        "oversizeHeader": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 2.5999999940395355
+          },
+          "status": "PASS"
+        },
+        "transparent": {
+          "expected": "rejected",
+          "actual": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 11.200000017881393,
+            "status": "rejected",
+            "reason": "transparent",
+            "totalMs": 11.200000017881393
+          },
+          "status": "PASS"
+        },
+        "corrupt": {
+          "expected": "rejected",
+          "actual": {
+            "status": "rejected",
+            "reason": "decode-failed",
+            "totalMs": 1.4000000059604645
+          },
+          "status": "PASS"
+        },
+        "exif": {
+          "expected": "accepted",
+          "actual": {
+            "width": 800,
+            "height": 640,
+            "preprocessMs": 16,
+            "loadMs": 0,
+            "delegate": "CPU",
+            "inferenceMs": 72.7999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.199999988079071,
+            "status": "accepted",
+            "totalMs": 92.2999999821186
+          },
+          "status": "PASS"
+        }
+      },
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "memoryBefore": {
+        "used": 20920798,
+        "total": 27781942
+      },
+      "memoryAfter": {
+        "used": 35435186,
+        "total": 45167770
+      },
+      "gpu": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 34.5,
+        "loadMs": 355.90000000596046,
+        "delegate": "GPU",
+        "inferenceMs": 6803.200000017881,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 3.7999999821186066,
+        "status": "accepted",
+        "totalMs": 7211.299999982119
+      },
+      "fallback": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 25,
+        "loadMs": 436.5,
+        "fallback": "injected-init-failure",
+        "delegate": "CPU",
+        "inferenceMs": 136.09999999403954,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 4,
+        "status": "accepted",
+        "totalMs": 610.5
+      },
+      "loadFailure": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 29.80000001192093,
+        "status": "error",
+        "reason": "runtime-failed",
+        "totalMs": 385.90000000596046
+      },
+      "retry": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 40.900000005960464,
+        "loadMs": 458.5,
+        "delegate": "CPU",
+        "inferenceMs": 223.5,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 7.299999982118607,
+        "status": "accepted",
+        "totalMs": 730.1999999880791
+      },
+      "resources": [
+        {
+          "path": "/app.mjs",
+          "encodedBodySize": 2858,
+          "decodedBodySize": 7142,
+          "transferSize": 3158
+        },
+        {
+          "path": "/photo.mjs",
+          "encodedBodySize": 1971,
+          "decodedBodySize": 4610,
+          "transferSize": 2271
+        },
+        {
+          "path": "/favicon.ico",
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "transferSize": 0
+        },
+        {
+          "path": "/sdk/vision_bundle.mjs",
+          "encodedBodySize": 45960,
+          "decodedBodySize": 156393,
+          "transferSize": 46260
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/missing.task",
+          "encodedBodySize": 0,
+          "decodedBodySize": 0,
+          "transferSize": 300
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "encodedBodySize": 81804,
+          "decodedBodySize": 336883,
+          "transferSize": 82104
+        },
+        {
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "encodedBodySize": 4204355,
+          "decodedBodySize": 14754812,
+          "transferSize": 4204655
+        },
+        {
+          "path": "/assets/face_landmarker.task",
+          "encodedBodySize": 3334759,
+          "decodedBodySize": 3758596,
+          "transferSize": 3335059
+        }
+      ],
+      "afterStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "violations": [
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 5483.5
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 12683.300000011921
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 13297
+        },
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 14392.699999988079
+        }
+      ],
+      "longTasks": [
+        [
+          416.19999998807907,
+          238
+        ],
+        [
+          705.9000000059605,
+          286
+        ],
+        [
+          1001.6999999880791,
+          52
+        ],
+        [
+          1157.0999999940395,
+          55
+        ],
+        [
+          1574.5,
+          76
+        ],
+        [
+          2088.4000000059605,
+          516
+        ],
+        [
+          2631.4000000059605,
+          91
+        ],
+        [
+          2791,
+          140
+        ],
+        [
+          2995.9000000059605,
+          66
+        ],
+        [
+          3157,
+          84
+        ],
+        [
+          3259.5999999940395,
+          72
+        ],
+        [
+          3367.0999999940395,
+          85
+        ],
+        [
+          3482.699999988079,
+          84
+        ],
+        [
+          3588.199999988079,
+          79
+        ],
+        [
+          3697.300000011921,
+          79
+        ],
+        [
+          3798.699999988079,
+          78
+        ],
+        [
+          3906.4000000059605,
+          85
+        ],
+        [
+          4023.300000011921,
+          89
+        ],
+        [
+          4140.800000011921,
+          72
+        ],
+        [
+          4243.5,
+          70
+        ],
+        [
+          4337,
+          66
+        ],
+        [
+          4429.5,
+          71
+        ],
+        [
+          4523,
+          92
+        ],
+        [
+          4646.4000000059605,
+          61
+        ],
+        [
+          4733.5,
+          84
+        ],
+        [
+          4838.699999988079,
+          67
+        ],
+        [
+          4930.199999988079,
+          61
+        ],
+        [
+          5020.0999999940395,
+          62
+        ],
+        [
+          5106,
+          67
+        ],
+        [
+          5191.5999999940395,
+          59
+        ],
+        [
+          5270.4000000059605,
+          69
+        ],
+        [
+          5360.5999999940395,
+          67
+        ],
+        [
+          5792,
+          6853
+        ],
+        [
+          12831.40000000596,
+          56
+        ],
+        [
+          13007.199999988079,
+          252
+        ],
+        [
+          13457.699999988079,
+          54
+        ],
+        [
+          13861.40000000596,
+          57
+        ],
+        [
+          14011.5,
+          369
+        ]
+      ],
+      "network": [
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 45960
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "cold",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "GPU",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "injected GPU failure",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/assets/missing.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "asset failure",
+          "method": "GET",
+          "path": "/assets/missing.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 404,
+          "bytes": 0
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "retry",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "UI",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        }
+      ],
+      "console": [
+        {
+          "phase": "cold",
+          "kind": "log",
+          "message": "I1218 15:54:49.048999 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "cold",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "GPU",
+          "kind": "log",
+          "message": "I1218 15:54:52.299000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "GPU",
+          "kind": "log",
+          "message": "I1218 15:54:52.654000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "GPU",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "log",
+          "message": "I1218 15:54:59.500000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "log",
+          "message": "I1218 15:54:59.934000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "injected GPU failure",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "asset failure",
+          "kind": "log",
+          "message": "I1218 15:55:00.112999 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "retry",
+          "kind": "log",
+          "message": "I1218 15:55:00.956999 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "retry",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "close/reset",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "close/reset",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "close/reset",
+          "kind": "log",
+          "message": "I1218 15:55:01.208999 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        },
+        {
+          "phase": "UI",
+          "kind": "log",
+          "message": "I1218 15:55:02.923000 2119184 gl_context.cc:408] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL"
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU."
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "Connecting to '[URL]' violates the following Content Security Policy directive: \"connect-src 'self'\". The action has been blocked."
+        },
+        {
+          "phase": "UI",
+          "kind": "error",
+          "message": "Fetch API cannot load [URL] Refused to connect because it violates the document's Content Security Policy."
+        },
+        {
+          "phase": "UI",
+          "kind": "log",
+          "message": "I1218 15:55:03.275000 2119184 gl_context_webgl.cc:151] Successfully destroyed WebGL context with handle 1"
+        }
+      ],
+      "ui": {
+        "width": 512,
+        "height": 512,
+        "preprocessMs": 12.799999982118607,
+        "loadMs": 386.7000000178814,
+        "delegate": "CPU",
+        "inferenceMs": 280.5,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 0.5,
+        "status": "rejected",
+        "reason": "face-too-small",
+        "totalMs": 680.5,
+        "feedbackMs": 16.5
+      },
+      "resetClears": true,
+      "reloadStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "status": "EXECUTED"
+    }
+  }
+}

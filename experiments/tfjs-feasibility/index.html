@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visora — Lab TF.js</title><style>body{font:1rem/1.5 system-ui;margin:1rem;max-width:42rem}label,button{display:block;margin:.6rem 0}input,select{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><script type="module" src="/app.mjs"></script></head>
+<body><main><h1>Lab TF.js</h1><p>Gunakan hanya fixture yang diizinkan. Foto diproses lokal. Lab ini tidak menghasilkan saran dari foto.</p>
+<label>Foto uji <input id="photo" type="file" accept="image/jpeg,image/png"></label>
+<label>Backend <select id="backend"><option>cpu</option><option>wasm</option><option>webgl</option></select></label>
+<label><input id="confirm" type="checkbox"> Saya melihat seluruh wajah tanpa penutup, menghadap kamera.</label>
+<button id="run">Periksa foto</button><button id="reset">Kosongkan sesi</button>
+<p id="status" role="status"></p><pre id="result"></pre></main></body></html>

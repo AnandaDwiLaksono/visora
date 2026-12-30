@@ -1,0 +1,10 @@
+:root {
+  --visora-navy: #12182B;
+  --visora-periwinkle: #A4B6FF;
+  --visora-cloud: #F7F8FC;
+  --visora-slate: #6D7487;
+  --visora-font-heading: "Plus Jakarta Sans", Manrope, sans-serif;
+  --visora-font-body: Inter, sans-serif;
+  --visora-icon-size: 24px;
+  --visora-icon-stroke: 1.65;
+}

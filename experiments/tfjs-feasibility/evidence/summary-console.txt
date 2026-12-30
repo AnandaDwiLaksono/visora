@@ -1,0 +1,1541 @@
+{
+  "shell": 5081,
+  "cpuAssets": 2752333,
+  "wasmAssets": 2923482,
+  "allAssets": 3200081,
+  "algorithms": 15864,
+  "browsers": {
+    "Chrome": {
+      "version": "159.0.8154.60",
+      "cpu": {
+        "cold": {
+          "n": 20,
+          "p50": 1141.4,
+          "p95": 1780.4
+        },
+        "warm": {
+          "n": 20,
+          "p50": 984.8,
+          "p95": 1350
+        },
+        "load": {
+          "n": 20,
+          "p50": 181.8,
+          "p95": 251.4
+        },
+        "memory": [
+          {
+            "heap": 52664670,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 37069290,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 89124281,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 0,
+              "numDataBuffers": 0,
+              "numBytes": 0
+            }
+          }
+        ],
+        "long": {
+          "count": 79,
+          "max": 1676
+        },
+        "photo": {
+          "clear": [
+            "accepted",
+            "",
+            "accepted"
+          ],
+          "noFace": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "multiple": [
+            "rejected",
+            "multiple-faces",
+            "rejected"
+          ],
+          "blur": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "moderateBlur": [
+            "rejected",
+            "blur",
+            "rejected"
+          ],
+          "dark": [
+            "rejected",
+            "too-dark",
+            "rejected"
+          ],
+          "occluded": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "texturedOcclusion": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "lowResolution": [
+            "rejected",
+            "resolution",
+            "rejected"
+          ],
+          "smallFace": [
+            "rejected",
+            "face-too-small",
+            "rejected"
+          ],
+          "wrongFormat": [
+            "rejected",
+            "unsupported-format",
+            "rejected"
+          ],
+          "oversizeHeader": [
+            "rejected",
+            "resolution",
+            "rejected"
+          ],
+          "transparent": [
+            "rejected",
+            "transparent",
+            "rejected"
+          ],
+          "corrupt": [
+            "rejected",
+            "decode-failed",
+            "rejected"
+          ],
+          "exif": [
+            "accepted",
+            "",
+            "accepted"
+          ]
+        },
+        "extra": {
+          "checkerEye": [
+            "rejected",
+            "non-frontal",
+            "rejected"
+          ],
+          "diagonalMouth": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "skinTonePatch": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "tilt": [
+            "rejected",
+            "non-frontal",
+            "rejected"
+          ],
+          "bright": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "warmCast": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "coolCast": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "syntheticFace": [
+            "rejected",
+            "possible-occlusion",
+            "rejected"
+          ]
+        },
+        "real": {
+          "portraitA": {
+            "sha256": "744dd848fbb0584229169e01c4944664957c62495fb9e8af514a088ebca43e19",
+            "variants": {
+              "portraitA": {
+                "width": 1025,
+                "height": 1280,
+                "preprocessMs": 97.2999999821186,
+                "loadMs": 70.90000000596046,
+                "backend": "cpu",
+                "fallback": false,
+                "inferenceMs": 593,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4.5,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 767.0999999940395,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAwarm": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 14.599999994039536,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 615.2000000178814,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 2.4000000059604645,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 632.9000000059605,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAcool": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 10.199999988079071,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 530.5,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 363.30000001192093,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 904.4000000059605,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAunderexposed": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 11.5,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 471.5,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 2.5999999940395355,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 486.2999999821186,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAroll": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 15.899999976158142,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 676.7000000178814,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 0.09999999403953552,
+                "visibilityFields": 0,
+                "status": "rejected",
+                "reason": "non-frontal",
+                "totalMs": 692.6999999880791,
+                "ruleDigest": null
+              },
+              "portraitAtextured": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 346.59999999403954,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 532,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 30,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 909.3000000119209,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              }
+            }
+          },
+          "portraitB": {
+            "sha256": "fa3d0588071df873142d916328e16fd856d7d96dcd4d8dbffb7c28b1bf7f1cde",
+            "variants": {
+              "portraitB": {
+                "width": 851,
+                "height": 1280,
+                "preprocessMs": 96.10000002384186,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 769,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 3.5,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 869.6000000238419,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBwarm": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 22.19999998807907,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 660.0999999940395,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 212.7000000178814,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 895.3999999761581,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBcool": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 14.599999994039536,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 506.69999998807907,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 497.30000001192093,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1019.0999999940395,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBunderexposed": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 11.099999994039536,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 403.59999999403954,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 2.2000000178813934,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 417.19999998807907,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBroll": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 11.700000017881393,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 512.0999999940395,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 0.09999999403953552,
+                "visibilityFields": 0,
+                "status": "rejected",
+                "reason": "non-frontal",
+                "totalMs": 523.9000000059605,
+                "ruleDigest": null
+              },
+              "portraitBtextured": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 107.5,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 476.69999998807907,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4.5,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 589.1999999880791,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              }
+            }
+          }
+        },
+        "recommendations": {
+          "sameAsBaseline": true,
+          "castDigestsMatch": [
+            true,
+            true
+          ]
+        },
+        "viewports": [
+          [
+            1440,
+            1440
+          ],
+          [
+            768,
+            768
+          ],
+          [
+            390,
+            390
+          ],
+          [
+            320,
+            320
+          ]
+        ]
+      },
+      "webgl": {
+        "cold": {
+          "n": 3,
+          "p50": 8015.6,
+          "p95": 16154.3
+        },
+        "warm": {
+          "n": 3,
+          "p50": 173.2,
+          "p95": 13597.5
+        },
+        "load": {
+          "n": 3,
+          "p50": 214.9,
+          "p95": 238.8
+        },
+        "coldStatus": {
+          "rejected": 1,
+          "accepted": 2
+        },
+        "warmStatus": {
+          "rejected": 1,
+          "accepted": 2
+        },
+        "long": [
+          59,
+          7719,
+          13207
+        ],
+        "memory": [
+          {
+            "heap": 36158717,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 470464,
+              "numBytesInGPUAllocated": 24232080,
+              "numBytesInGPUFree": 23761616,
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 21665021,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 5483608,
+              "numBytesInGPUAllocated": 45577736,
+              "numBytesInGPUFree": 40094128,
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 21665021,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 0,
+              "numBytesInGPUAllocated": 45577736,
+              "numBytesInGPUFree": 45577736,
+              "numTensors": 0,
+              "numDataBuffers": 0,
+              "numBytes": 0
+            }
+          }
+        ]
+      },
+      "wasm": {
+        "probe": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 65.2000000178814,
+          "loadMs": 209.09999999403954,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 380.30000001192093
+        },
+        "errors": [
+          {
+            "phase": "cold",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          }
+        ]
+      },
+      "mediaPipe": {
+        "cold": {
+          "n": 20,
+          "p50": 869.3,
+          "p95": 925.9
+        },
+        "warm": {
+          "n": 20,
+          "p50": 86.7,
+          "p95": 115.7
+        },
+        "load": {
+          "n": 20,
+          "p50": 534.6,
+          "p95": 579.4
+        },
+        "memory": [
+          {
+            "used": 21150083,
+            "total": 28573923
+          },
+          {
+            "used": 35661295,
+            "total": 45959751
+          }
+        ],
+        "long": [
+          [
+            526.3000000119209,
+            330
+          ],
+          [
+            899.1999999880791,
+            618
+          ],
+          [
+            1651.4000000059605,
+            133
+          ],
+          [
+            2208.800000011921,
+            55
+          ],
+          [
+            2481.300000011921,
+            50
+          ],
+          [
+            2704.699999988079,
+            476
+          ],
+          [
+            3210.9000000059605,
+            66
+          ],
+          [
+            3337.5999999940395,
+            125
+          ],
+          [
+            3529.300000011921,
+            63
+          ],
+          [
+            3688.5,
+            83
+          ],
+          [
+            3795.4000000059605,
+            76
+          ],
+          [
+            3918.699999988079,
+            87
+          ],
+          [
+            4032.800000011921,
+            82
+          ],
+          [
+            4142.5999999940395,
+            91
+          ],
+          [
+            4266.699999988079,
+            92
+          ],
+          [
+            4455.9000000059605,
+            58
+          ],
+          [
+            4537.300000011921,
+            55
+          ],
+          [
+            4623.300000011921,
+            79
+          ],
+          [
+            4730.300000011921,
+            73
+          ],
+          [
+            4832,
+            60
+          ],
+          [
+            4912.199999988079,
+            51
+          ],
+          [
+            4997.5999999940395,
+            85
+          ],
+          [
+            5109.5,
+            69
+          ],
+          [
+            5203.4000000059605,
+            57
+          ],
+          [
+            5287.4000000059605,
+            81
+          ],
+          [
+            5393.9000000059605,
+            62
+          ],
+          [
+            5475.199999988079,
+            71
+          ],
+          [
+            5573.4000000059605,
+            63
+          ],
+          [
+            5659,
+            83
+          ],
+          [
+            5829.4000000059605,
+            54
+          ],
+          [
+            6168.199999988079,
+            6402
+          ],
+          [
+            12920.5,
+            274
+          ],
+          [
+            13378.699999988079,
+            57
+          ],
+          [
+            13652.59999999404,
+            66
+          ],
+          [
+            13819.199999988079,
+            205
+          ],
+          [
+            14055.300000011921,
+            66
+          ]
+        ]
+      },
+      "privacy": {
+        "noCsp": {
+          "requests": 14,
+          "paths": [
+            "/",
+            "/app.mjs",
+            "/photo.mjs",
+            "/tf.js",
+            "/face.js",
+            "/mesh.js",
+            "/assets/mesh/model.json",
+            "/assets/mesh/group1-shard1of1.bin",
+            "/assets/detector/model.json",
+            "/assets/detector/group1-shard1of1.bin",
+            "/algorithms.mjs"
+          ],
+          "unexpected": 0,
+          "phases": {
+            "startup": 3,
+            "guarded no-CSP synthetic": 7,
+            "guarded no-CSP algorithms": 1,
+            "dispose/reload": 3
+          }
+        },
+        "csp": {
+          "requests": 19,
+          "paths": [
+            "/",
+            "/app.mjs",
+            "/photo.mjs",
+            "/tf.js",
+            "/face.js",
+            "/mesh.js",
+            "/assets/mesh/model.json",
+            "/assets/mesh/group1-shard1of1.bin",
+            "/assets/detector/model.json",
+            "/assets/detector/group1-shard1of1.bin",
+            "/algorithms.mjs"
+          ],
+          "unexpected": 0,
+          "phases": {
+            "startup": 3,
+            "cold": 7,
+            "module checks": 1,
+            "fallback": 4,
+            "real photo smoke": 4
+          }
+        },
+        "synthetic": "rejected",
+        "beacons": 0
+      }
+    },
+    "Edge": {
+      "version": "159.0.4402.55",
+      "cpu": {
+        "cold": {
+          "n": 20,
+          "p50": 1892.6,
+          "p95": 2257.1
+        },
+        "warm": {
+          "n": 20,
+          "p50": 1399.6,
+          "p95": 1471.6
+        },
+        "load": {
+          "n": 20,
+          "p50": 364.8,
+          "p95": 458.4
+        },
+        "memory": [
+          {
+            "heap": 56143871,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 45438158,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 54102925,
+            "tf": {
+              "unreliable": true,
+              "reasons": [
+                "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+              ],
+              "numTensors": 0,
+              "numDataBuffers": 0,
+              "numBytes": 0
+            }
+          }
+        ],
+        "long": {
+          "count": 81,
+          "max": 1746
+        },
+        "photo": {
+          "clear": [
+            "accepted",
+            "",
+            "accepted"
+          ],
+          "noFace": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "multiple": [
+            "rejected",
+            "multiple-faces",
+            "rejected"
+          ],
+          "blur": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "moderateBlur": [
+            "rejected",
+            "blur",
+            "rejected"
+          ],
+          "dark": [
+            "rejected",
+            "too-dark",
+            "rejected"
+          ],
+          "occluded": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "texturedOcclusion": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "lowResolution": [
+            "rejected",
+            "resolution",
+            "rejected"
+          ],
+          "smallFace": [
+            "rejected",
+            "face-too-small",
+            "rejected"
+          ],
+          "wrongFormat": [
+            "rejected",
+            "unsupported-format",
+            "rejected"
+          ],
+          "oversizeHeader": [
+            "rejected",
+            "resolution",
+            "rejected"
+          ],
+          "transparent": [
+            "rejected",
+            "transparent",
+            "rejected"
+          ],
+          "corrupt": [
+            "rejected",
+            "decode-failed",
+            "rejected"
+          ],
+          "exif": [
+            "accepted",
+            "",
+            "accepted"
+          ]
+        },
+        "extra": {
+          "checkerEye": [
+            "rejected",
+            "non-frontal",
+            "rejected"
+          ],
+          "diagonalMouth": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "skinTonePatch": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "tilt": [
+            "rejected",
+            "non-frontal",
+            "rejected"
+          ],
+          "bright": [
+            "rejected",
+            "no-face",
+            "rejected"
+          ],
+          "warmCast": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "coolCast": [
+            "accepted",
+            "",
+            "review"
+          ],
+          "syntheticFace": [
+            "rejected",
+            "possible-occlusion",
+            "rejected"
+          ]
+        },
+        "real": {
+          "portraitA": {
+            "sha256": "744dd848fbb0584229169e01c4944664957c62495fb9e8af514a088ebca43e19",
+            "variants": {
+              "portraitA": {
+                "width": 1025,
+                "height": 1280,
+                "preprocessMs": 205.40000000596046,
+                "loadMs": 128.69999998807907,
+                "backend": "cpu",
+                "fallback": false,
+                "inferenceMs": 1493.9000000059605,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4.699999988079071,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1834.300000011921,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAwarm": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 17.700000017881393,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 976.6999999880791,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 2.7000000178813934,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 997.7000000178814,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAcool": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 17.700000017881393,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1050.4000000059605,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 3.899999976158142,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1072.6000000238419,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAunderexposed": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 15.300000011920929,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 973.3000000119209,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 2.699999988079071,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 991.8000000119209,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitAroll": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 21.400000005960464,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 968.0999999940395,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 0.09999999403953552,
+                "visibilityFields": 0,
+                "status": "rejected",
+                "reason": "non-frontal",
+                "totalMs": 989.6999999880791,
+                "ruleDigest": null
+              },
+              "portraitAtextured": {
+                "width": 960,
+                "height": 1199,
+                "preprocessMs": 25.799999982118607,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1238.7000000178814,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4.0999999940395355,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1269.199999988079,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              }
+            }
+          },
+          "portraitB": {
+            "sha256": "fa3d0588071df873142d916328e16fd856d7d96dcd4d8dbffb7c28b1bf7f1cde",
+            "variants": {
+              "portraitB": {
+                "width": 851,
+                "height": 1280,
+                "preprocessMs": 246.89999997615814,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1151.300000011921,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 3.5,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1402.5,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBwarm": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 20.69999998807907,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1224.199999988079,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 3.4000000059604645,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1248.8999999761581,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBcool": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 27,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1288,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 3.800000011920929,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1319.300000011921,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBunderexposed": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 46.80000001192093,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1371.7999999821186,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4.200000017881393,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1423.300000011921,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              },
+              "portraitBroll": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 36.19999998807907,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1308.4000000059605,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 0.19999998807907104,
+                "visibilityFields": 0,
+                "status": "rejected",
+                "reason": "non-frontal",
+                "totalMs": 1344.7999999821186,
+                "ruleDigest": null
+              },
+              "portraitBtextured": {
+                "width": 850,
+                "height": 1280,
+                "preprocessMs": 34.20000001788139,
+                "loadMs": 0,
+                "backend": "cpu",
+                "inferenceMs": 1208.9000000059605,
+                "faceCount": 1,
+                "landmarkCount": [
+                  478
+                ],
+                "validationMs": 4,
+                "visibilityFields": 0,
+                "status": "accepted",
+                "totalMs": 1247.6000000238419,
+                "shape": "insufficient_confidence",
+                "colorFromPhoto": false,
+                "colorFallback": "Preferensi",
+                "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+              }
+            }
+          }
+        },
+        "recommendations": {
+          "sameAsBaseline": true,
+          "castDigestsMatch": [
+            true,
+            true
+          ]
+        }
+      },
+      "webgl": {
+        "cold": {
+          "n": 3,
+          "p50": 22352.1,
+          "p95": 25597.3
+        },
+        "warm": {
+          "n": 3,
+          "p50": 246.3,
+          "p95": 16856.7
+        },
+        "load": {
+          "n": 3,
+          "p50": 268.8,
+          "p95": 294.7
+        },
+        "coldStatus": {
+          "rejected": 1,
+          "accepted": 2
+        },
+        "warmStatus": {
+          "rejected": 1,
+          "accepted": 2
+        },
+        "long": [
+          73,
+          8831,
+          16502,
+          85,
+          58
+        ],
+        "memory": [
+          {
+            "heap": 35851188,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 470464,
+              "numBytesInGPUAllocated": 24232080,
+              "numBytesInGPUFree": 23761616,
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 21845360,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 5483608,
+              "numBytesInGPUAllocated": 45577736,
+              "numBytesInGPUFree": 40094128,
+              "numTensors": 1157,
+              "numDataBuffers": 1157,
+              "numBytes": 5171364
+            }
+          },
+          {
+            "heap": 21845360,
+            "tf": {
+              "unreliable": false,
+              "numBytesInGPU": 0,
+              "numBytesInGPUAllocated": 45577736,
+              "numBytesInGPUFree": 45577736,
+              "numTensors": 0,
+              "numDataBuffers": 0,
+              "numBytes": 0
+            }
+          }
+        ]
+      },
+      "wasm": {
+        "probe": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 57.5,
+          "loadMs": 284.89999997615814,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 498.5
+        },
+        "errors": [
+          {
+            "phase": "cold",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          }
+        ]
+      },
+      "mediaPipe": {
+        "cold": {
+          "n": 20,
+          "p50": 786.9,
+          "p95": 942.6
+        },
+        "warm": {
+          "n": 20,
+          "p50": 95.7,
+          "p95": 111.5
+        },
+        "load": {
+          "n": 20,
+          "p50": 446.1,
+          "p95": 589.1
+        },
+        "memory": [
+          {
+            "used": 20920798,
+            "total": 27781942
+          },
+          {
+            "used": 35435186,
+            "total": 45167770
+          }
+        ],
+        "long": [
+          [
+            416.19999998807907,
+            238
+          ],
+          [
+            705.9000000059605,
+            286
+          ],
+          [
+            1001.6999999880791,
+            52
+          ],
+          [
+            1157.0999999940395,
+            55
+          ],
+          [
+            1574.5,
+            76
+          ],
+          [
+            2088.4000000059605,
+            516
+          ],
+          [
+            2631.4000000059605,
+            91
+          ],
+          [
+            2791,
+            140
+          ],
+          [
+            2995.9000000059605,
+            66
+          ],
+          [
+            3157,
+            84
+          ],
+          [
+            3259.5999999940395,
+            72
+          ],
+          [
+            3367.0999999940395,
+            85
+          ],
+          [
+            3482.699999988079,
+            84
+          ],
+          [
+            3588.199999988079,
+            79
+          ],
+          [
+            3697.300000011921,
+            79
+          ],
+          [
+            3798.699999988079,
+            78
+          ],
+          [
+            3906.4000000059605,
+            85
+          ],
+          [
+            4023.300000011921,
+            89
+          ],
+          [
+            4140.800000011921,
+            72
+          ],
+          [
+            4243.5,
+            70
+          ],
+          [
+            4337,
+            66
+          ],
+          [
+            4429.5,
+            71
+          ],
+          [
+            4523,
+            92
+          ],
+          [
+            4646.4000000059605,
+            61
+          ],
+          [
+            4733.5,
+            84
+          ],
+          [
+            4838.699999988079,
+            67
+          ],
+          [
+            4930.199999988079,
+            61
+          ],
+          [
+            5020.0999999940395,
+            62
+          ],
+          [
+            5106,
+            67
+          ],
+          [
+            5191.5999999940395,
+            59
+          ],
+          [
+            5270.4000000059605,
+            69
+          ],
+          [
+            5360.5999999940395,
+            67
+          ],
+          [
+            5792,
+            6853
+          ],
+          [
+            12831.40000000596,
+            56
+          ],
+          [
+            13007.199999988079,
+            252
+          ],
+          [
+            13457.699999988079,
+            54
+          ],
+          [
+            13861.40000000596,
+            57
+          ],
+          [
+            14011.5,
+            369
+          ]
+        ]
+      },
+      "privacy": {
+        "noCsp": {
+          "requests": 14,
+          "paths": [
+            "/",
+            "/app.mjs",
+            "/photo.mjs",
+            "/tf.js",
+            "/face.js",
+            "/mesh.js",
+            "/assets/mesh/model.json",
+            "/assets/mesh/group1-shard1of1.bin",
+            "/assets/detector/model.json",
+            "/assets/detector/group1-shard1of1.bin",
+            "/algorithms.mjs"
+          ],
+          "unexpected": 0,
+          "phases": {
+            "startup": 3,
+            "guarded no-CSP synthetic": 7,
+            "guarded no-CSP algorithms": 1,
+            "dispose/reload": 3
+          }
+        },
+        "csp": {
+          "requests": 19,
+          "paths": [
+            "/",
+            "/app.mjs",
+            "/photo.mjs",
+            "/tf.js",
+            "/face.js",
+            "/mesh.js",
+            "/assets/mesh/model.json",
+            "/assets/mesh/group1-shard1of1.bin",
+            "/assets/detector/model.json",
+            "/assets/detector/group1-shard1of1.bin",
+            "/algorithms.mjs"
+          ],
+          "unexpected": 0,
+          "phases": {
+            "startup": 3,
+            "cold": 7,
+            "module checks": 1,
+            "fallback": 4,
+            "real photo smoke": 4
+          }
+        },
+        "synthetic": "rejected",
+        "beacons": 0
+      }
+    }
+  },
+  "photo": {
+    "total": 30,
+    "matchRaw": 28,
+    "matchRetest": 28,
+    "review": 2
+  }
+}

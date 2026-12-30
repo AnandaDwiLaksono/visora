@@ -1,0 +1,779 @@
+{
+  "date": "2026-12-18T15:52:56.979Z",
+  "node": "v26.7.0",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "logicalCores": 12,
+  "ramBytes": 16701489152,
+  "origin": "loopback only",
+  "browsers": {
+    "Chrome": {
+      "version": "159.0.8154.60",
+      "headless": true,
+      "cold": [],
+      "warm": [],
+      "cases": {},
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "moduleIntegration": {
+        "valid": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 63.80000001192093,
+          "loadMs": 410.2000000178814,
+          "delegate": "CPU",
+          "inferenceMs": 252.90000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.199999988079071,
+          "moduleAudit": {
+            "shapeStatus": "insufficient_confidence",
+            "shapeCandidateCount": 2,
+            "shapeValidated": false,
+            "colorStatus": "insufficient_confidence",
+            "colorPhotoUsed": false,
+            "colorFallback": "Preferensi",
+            "recommendation": {
+              "schemaVersion": "poc-0.1",
+              "exploratory": true,
+              "productionClaim": false,
+              "moduleStatus": {
+                "faceShape": "insufficient_confidence",
+                "personalColor": "insufficient_confidence",
+                "hairstyle": "available",
+                "outfit": "available",
+                "grooming": "available"
+              },
+              "priorityActions": [
+                {
+                  "module": "hairstyle",
+                  "optionId": "hs-chin-soft-wave",
+                  "title": "Jaw-Level Texture or Soft Fringe",
+                  "source": "general",
+                  "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                },
+                {
+                  "module": "outfit",
+                  "optionId": "out-neutral-navy-teal",
+                  "title": "Soft Teal Top + Warm Navy Outerwear",
+                  "source": "preference",
+                  "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                },
+                {
+                  "module": "grooming",
+                  "optionId": "grm-balanced-lip-balm",
+                  "title": "Unscented Lip Comfort Balm",
+                  "source": "general",
+                  "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                }
+              ],
+              "modules": {
+                "hairstyle": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "hs-chin-soft-wave",
+                      "title": "Jaw-Level Texture or Soft Fringe",
+                      "effort": "medium",
+                      "source": "general",
+                      "rationale": "Adds horizontal softness near the mid-face for balanced framing.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                    },
+                    {
+                      "id": "hs-clean-low-part",
+                      "title": "Natural Side Part (Low Effort)",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple, reversible parting change requiring zero heat tools.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Shift your natural part ~1–2 cm off-center after washing while hair is damp."
+                    },
+                    {
+                      "id": "hs-crown-volume-taper",
+                      "title": "Light Crown Volume with Tapered Sides",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Low-maintenance silhouette that keeps sides tidy and adds balanced top height.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Keep sides neatly tapered and towel-dry top slightly upward before air-drying."
+                    }
+                  ],
+                  "note": "Photo shape signal unavailable or abstained; options rely on explicit preferences or general balance."
+                },
+                "outfit": {
+                  "status": "available",
+                  "source": "preference",
+                  "options": [
+                    {
+                      "id": "out-neutral-navy-teal",
+                      "title": "Soft Teal Top + Warm Navy Outerwear",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Soft Teal",
+                          "hex": "#3F7A7D",
+                          "note": "Mid-temperature teal suitable for side-by-side draping."
+                        },
+                        {
+                          "name": "Warm Navy",
+                          "hex": "#283A52",
+                          "note": "Versatile dark anchor softer than stark black."
+                        }
+                      ],
+                      "rationale": "Honors your stated color preference (navy, teal). Mid-temperature teal and warm navy work reliably across most ambient lighting.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                    },
+                    {
+                      "id": "out-cool-berry-accent",
+                      "title": "Crisp Chalk Shirt + Cool Berry Layer",
+                      "effort": "medium",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Crisp Chalk",
+                          "hex": "#F4F6FA",
+                          "note": "Clean light neutral with slight cool balance."
+                        },
+                        {
+                          "name": "Cool Berry",
+                          "hex": "#8A3E5B",
+                          "note": "Rich cool accent for draping comparison."
+                        }
+                      ],
+                      "rationale": "Clean light base next to a rich cool accent creates clear visual focus.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Start with a chalk-white base layer and test berry as a cardigan or scarf accent."
+                    },
+                    {
+                      "id": "out-cool-slate-monochrome",
+                      "title": "Slate Blue Shirt + Soft Pewter Trousers",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "formal",
+                      "colors": [
+                        {
+                          "name": "Slate Blue",
+                          "hex": "#526A85",
+                          "note": "Cool-muted blue to compare against warm greys."
+                        },
+                        {
+                          "name": "Soft Pewter",
+                          "hex": "#8C929C",
+                          "note": "Neutral-cool grey base layer."
+                        }
+                      ],
+                      "rationale": "Muted cool tonal pairing reads structured for office or formal contexts without harshness.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Pair matte slate blue with mid-grey trousers and neutral shoes."
+                    }
+                  ],
+                  "note": "No photo color signal used; suggestions come from stated preferences or general versatile neutrals."
+                },
+                "grooming": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "grm-balanced-lip-balm",
+                      "title": "Unscented Lip Comfort Balm",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Practical comfort staple suitable for air-conditioned or dry indoor environments.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                    },
+                    {
+                      "id": "grm-clean-water-sun",
+                      "title": "Basic Cleanse & Everyday Sun Shield Habit",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Keeps daily routine fast and practical without multi-step product clutter.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Stick to one gentle wash and one comfortable daytime protector you already tolerate well."
+                    },
+                    {
+                      "id": "grm-matte-blotting",
+                      "title": "Midday Shine Blotting Paper or Tissue",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple comfort habit for humid days without adding leave-on products.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Press a plain tissue lightly on the T-zone midday instead of rubbing."
+                    }
+                  ],
+                  "note": "General practical comfort options without clinical claims or forced purchases."
+                }
+              },
+              "conflicts": [],
+              "ignoredPreferences": [],
+              "guardrails": {
+                "noSensitiveInference": true,
+                "noAttractivenessRating": true,
+                "noHealthOrSkinDiagnosis": true,
+                "noForcedPurchase": true,
+                "photoSignalUsedForShape": false,
+                "photoSignalUsedForColor": false
+              }
+            }
+          },
+          "status": "accepted",
+          "totalMs": 771.3000000119209
+        },
+        "invalid": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 16.80000001192093,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 18.5,
+          "faceCount": 0,
+          "landmarkCount": [],
+          "status": "rejected",
+          "reason": "no-face",
+          "totalMs": 35.400000005960464
+        }
+      },
+      "network": [
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 45960
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/algorithms.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/algorithms.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 15864
+        }
+      ],
+      "violations": [
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 2777.5
+        }
+      ],
+      "status": "EXECUTED"
+    },
+    "Edge": {
+      "version": "159.0.4402.55",
+      "headless": true,
+      "cold": [],
+      "warm": [],
+      "cases": {},
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookieCount": 0,
+        "dbs": 0,
+        "caches": 0,
+        "workers": 0,
+        "history": 2,
+        "objectURLCounters": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "moduleIntegration": {
+        "valid": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 102.40000000596046,
+          "loadMs": 595.5999999940395,
+          "delegate": "CPU",
+          "inferenceMs": 294.40000000596046,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 23.400000005960464,
+          "moduleAudit": {
+            "shapeStatus": "insufficient_confidence",
+            "shapeCandidateCount": 2,
+            "shapeValidated": false,
+            "colorStatus": "insufficient_confidence",
+            "colorPhotoUsed": false,
+            "colorFallback": "Preferensi",
+            "recommendation": {
+              "schemaVersion": "poc-0.1",
+              "exploratory": true,
+              "productionClaim": false,
+              "moduleStatus": {
+                "faceShape": "insufficient_confidence",
+                "personalColor": "insufficient_confidence",
+                "hairstyle": "available",
+                "outfit": "available",
+                "grooming": "available"
+              },
+              "priorityActions": [
+                {
+                  "module": "hairstyle",
+                  "optionId": "hs-chin-soft-wave",
+                  "title": "Jaw-Level Texture or Soft Fringe",
+                  "source": "general",
+                  "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                },
+                {
+                  "module": "outfit",
+                  "optionId": "out-neutral-navy-teal",
+                  "title": "Soft Teal Top + Warm Navy Outerwear",
+                  "source": "preference",
+                  "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                },
+                {
+                  "module": "grooming",
+                  "optionId": "grm-balanced-lip-balm",
+                  "title": "Unscented Lip Comfort Balm",
+                  "source": "general",
+                  "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                }
+              ],
+              "modules": {
+                "hairstyle": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "hs-chin-soft-wave",
+                      "title": "Jaw-Level Texture or Soft Fringe",
+                      "effort": "medium",
+                      "source": "general",
+                      "rationale": "Adds horizontal softness near the mid-face for balanced framing.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                    },
+                    {
+                      "id": "hs-clean-low-part",
+                      "title": "Natural Side Part (Low Effort)",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple, reversible parting change requiring zero heat tools.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Shift your natural part ~1–2 cm off-center after washing while hair is damp."
+                    },
+                    {
+                      "id": "hs-crown-volume-taper",
+                      "title": "Light Crown Volume with Tapered Sides",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Low-maintenance silhouette that keeps sides tidy and adds balanced top height.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Keep sides neatly tapered and towel-dry top slightly upward before air-drying."
+                    }
+                  ],
+                  "note": "Photo shape signal unavailable or abstained; options rely on explicit preferences or general balance."
+                },
+                "outfit": {
+                  "status": "available",
+                  "source": "preference",
+                  "options": [
+                    {
+                      "id": "out-neutral-navy-teal",
+                      "title": "Soft Teal Top + Warm Navy Outerwear",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Soft Teal",
+                          "hex": "#3F7A7D",
+                          "note": "Mid-temperature teal suitable for side-by-side draping."
+                        },
+                        {
+                          "name": "Warm Navy",
+                          "hex": "#283A52",
+                          "note": "Versatile dark anchor softer than stark black."
+                        }
+                      ],
+                      "rationale": "Honors your stated color preference (navy, teal). Mid-temperature teal and warm navy work reliably across most ambient lighting.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                    },
+                    {
+                      "id": "out-cool-berry-accent",
+                      "title": "Crisp Chalk Shirt + Cool Berry Layer",
+                      "effort": "medium",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Crisp Chalk",
+                          "hex": "#F4F6FA",
+                          "note": "Clean light neutral with slight cool balance."
+                        },
+                        {
+                          "name": "Cool Berry",
+                          "hex": "#8A3E5B",
+                          "note": "Rich cool accent for draping comparison."
+                        }
+                      ],
+                      "rationale": "Clean light base next to a rich cool accent creates clear visual focus.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Start with a chalk-white base layer and test berry as a cardigan or scarf accent."
+                    },
+                    {
+                      "id": "out-cool-slate-monochrome",
+                      "title": "Slate Blue Shirt + Soft Pewter Trousers",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "formal",
+                      "colors": [
+                        {
+                          "name": "Slate Blue",
+                          "hex": "#526A85",
+                          "note": "Cool-muted blue to compare against warm greys."
+                        },
+                        {
+                          "name": "Soft Pewter",
+                          "hex": "#8C929C",
+                          "note": "Neutral-cool grey base layer."
+                        }
+                      ],
+                      "rationale": "Muted cool tonal pairing reads structured for office or formal contexts without harshness.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Pair matte slate blue with mid-grey trousers and neutral shoes."
+                    }
+                  ],
+                  "note": "No photo color signal used; suggestions come from stated preferences or general versatile neutrals."
+                },
+                "grooming": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "grm-balanced-lip-balm",
+                      "title": "Unscented Lip Comfort Balm",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Practical comfort staple suitable for air-conditioned or dry indoor environments.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                    },
+                    {
+                      "id": "grm-clean-water-sun",
+                      "title": "Basic Cleanse & Everyday Sun Shield Habit",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Keeps daily routine fast and practical without multi-step product clutter.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Stick to one gentle wash and one comfortable daytime protector you already tolerate well."
+                    },
+                    {
+                      "id": "grm-matte-blotting",
+                      "title": "Midday Shine Blotting Paper or Tissue",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple comfort habit for humid days without adding leave-on products.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Press a plain tissue lightly on the T-zone midday instead of rubbing."
+                    }
+                  ],
+                  "note": "General practical comfort options without clinical claims or forced purchases."
+                }
+              },
+              "conflicts": [],
+              "ignoredPreferences": [],
+              "guardrails": {
+                "noSensitiveInference": true,
+                "noAttractivenessRating": true,
+                "noHealthOrSkinDiagnosis": true,
+                "noForcedPurchase": true,
+                "photoSignalUsedForShape": false,
+                "photoSignalUsedForColor": false
+              }
+            }
+          },
+          "status": "accepted",
+          "totalMs": 1057.800000011921
+        },
+        "invalid": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 10.599999994039536,
+          "loadMs": 0,
+          "delegate": "CPU",
+          "inferenceMs": 15.900000005960464,
+          "faceCount": 0,
+          "landmarkCount": [],
+          "status": "rejected",
+          "reason": "no-face",
+          "totalMs": 26.5
+        }
+      },
+      "network": [
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 775
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/app.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 2858
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "load",
+          "method": "GET",
+          "path": "/photo.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/vision_bundle.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 45960
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.js",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 81804
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/sdk/wasm/vision_wasm_internal.wasm",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 4204355
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/assets/face_landmarker.task",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 3334759
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/algorithms.mjs",
+          "hasBody": false,
+          "event": "request"
+        },
+        {
+          "phase": "module integration",
+          "method": "GET",
+          "path": "/algorithms.mjs",
+          "hasBody": false,
+          "event": "response",
+          "status": 200,
+          "bytes": 15864
+        }
+      ],
+      "violations": [
+        {
+          "directive": "connect-src",
+          "destination": "https://odml.pa.googleapis.com/v1/log",
+          "at": 2980
+        }
+      ],
+      "status": "EXECUTED"
+    }
+  }
+}

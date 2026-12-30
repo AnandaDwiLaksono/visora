@@ -1,0 +1,1897 @@
+{
+  "date": "2026-12-18T16:32:23.268Z",
+  "os": "10.0.26300",
+  "node": "v26.7.0",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram": 16701489152,
+  "inventory": {
+    "/": {
+      "raw": 1019,
+      "gzip": 609,
+      "sha256": "184ed64deccc2d087919e0a3c3a2481365c52f04a0eb1d65a9d75a73fd264aaf"
+    },
+    "/app.mjs": {
+      "raw": 5718,
+      "gzip": 2438,
+      "sha256": "2c5830e4dce59718ea2d1754fa5d46919b4bf2f0d201475c86bf496b7b913d94"
+    },
+    "/photo.mjs": {
+      "raw": 4610,
+      "gzip": 1971,
+      "sha256": "2f9ee7e1d609c2e425df67b7d627242e2ba2ac716891df071f6570930060cd40"
+    },
+    "/algorithms.mjs": {
+      "raw": 63965,
+      "gzip": 15864,
+      "sha256": "0cd84476eb7a503f4a0dcaa098b1e450d7561f41ba0456b408fe7319e4d27caa"
+    },
+    "/tf.js": {
+      "raw": 1469843,
+      "gzip": 369191,
+      "sha256": "300dfae273d20b4046f46a06d735688f03675a807561e9bcb5f664eb2f3d2831"
+    },
+    "/wasm/backend.js": {
+      "raw": 149861,
+      "gzip": 34999,
+      "sha256": "691bbec0ef8b5a7f17f212e9c5d85832030f90d030b46e99acb4dea1fb16f009"
+    },
+    "/face.js": {
+      "raw": 17930,
+      "gzip": 6161,
+      "sha256": "fd4d7802308ce764cfb9c5702885fff681537fe6b3f478de7babf12834d6d49f"
+    },
+    "/mesh.js": {
+      "raw": 127342,
+      "gzip": 43097,
+      "sha256": "4b203ef4ff3a71db3486134184211ced51d944c3e4059358eff54c79fbf6e5e9"
+    },
+    "/wasm/tfjs-backend-wasm.wasm": {
+      "raw": 311123,
+      "gzip": 118497,
+      "sha256": "70a5d516060464e5269f01c74bac1772d6b8ab6cb612acf16b5cdaf61f78d892"
+    },
+    "/wasm/tfjs-backend-wasm-simd.wasm": {
+      "raw": 424594,
+      "gzip": 137431,
+      "sha256": "77ebb28a6d34f371dbbf2086b7f2de8994acd8ea5a3cf1fa24d2c26c840cac7b"
+    },
+    "/wasm/tfjs-backend-wasm-threaded-simd.wasm": {
+      "raw": 435643,
+      "gzip": 142238,
+      "sha256": "c052228d4bef185c27bbe59a9e029570c78bbb9f08b3cb46b597851650373de2"
+    },
+    "/assets/detector/model.json": {
+      "raw": 75722,
+      "gzip": 4412,
+      "sha256": "c131145fade749f714d39811f282e973760a69cb9e1a9c22f91e132bd8dcd396"
+    },
+    "/assets/detector/group1-shard1of1.bin": {
+      "raw": 201268,
+      "gzip": 188942,
+      "sha256": "e9b69ee1c1f8cd33c58120bcd75bf8c56bfba20c880f447e9d293ec102059d4b"
+    },
+    "/assets/mesh/model.json": {
+      "raw": 934817,
+      "gzip": 35615,
+      "sha256": "df2f0944de7d65f8ce0377deb2ee658e24eca778f8e4d6fd70689e2d59f9634b"
+    },
+    "/assets/mesh/group1-shard1of1.bin": {
+      "raw": 2382414,
+      "gzip": 2196819,
+      "sha256": "1ae49614abaa80c6efce9b39e2ec316314fc4d6fab183409afb0a97ae13ba892"
+    }
+  },
+  "browsers": {
+    "Chrome": {
+      "version": "159.0.8154.60",
+      "backends": {
+        "wasm": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 87.69999998807907,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 312.69999998807907
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "TypeError",
+              "message": "TypeError: Cannot read properties of undefined (reading 'RowPartitionType')\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            },
+            {
+              "phase": "cold",
+              "path": "/wasm/backend.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/wasm/backend.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 34999
+            }
+          ]
+        },
+        "webgl": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 18.900000005960464,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 182.90000000596046
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            }
+          ]
+        },
+        "cpu": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 20.80000001192093,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 214.80000001192093
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            }
+          ]
+        }
+      },
+      "privacy": {
+        "initial": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "synthetic": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 13.300000011920929,
+          "loadMs": 410.80000001192093,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 590.2000000178814
+        },
+        "fixture": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 19.599999994039536,
+          "loadMs": 103.90000000596046,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 199.69999998807907
+        },
+        "after": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "audit": {
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          },
+          "api": [
+            [
+              "fetch",
+              "/wasm/tfjs-backend-wasm-simd.wasm"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/detector/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/detector/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/detector/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/detector/group1-shard1of1.bin"
+            ]
+          ],
+          "violations": [],
+          "long": [
+            125,
+            61,
+            174,
+            84
+          ]
+        },
+        "reload": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "net": [
+          {
+            "phase": "startup",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 609
+          },
+          {
+            "phase": "startup",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2438
+          },
+          {
+            "phase": "startup",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 1971
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/tf.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/tf.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 369191
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/face.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/face.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 6161
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/mesh.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/mesh.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 43097
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/backend.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/backend.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 34999
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 137431
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 35615
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2196819
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 4412
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 188942
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 35615
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2196819
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 4412
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 188942
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 609
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2438
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 1971
+          }
+        ],
+        "errors": [
+          {
+            "phase": "guarded no-CSP synthetic",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          }
+        ]
+      }
+    },
+    "Edge": {
+      "version": "159.0.4402.55",
+      "backends": {
+        "wasm": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 103.7999999821186,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 329.7999999821186
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "TypeError",
+              "message": "TypeError: Cannot read properties of undefined (reading 'RowPartitionType')\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            },
+            {
+              "phase": "cold",
+              "path": "/wasm/backend.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/wasm/backend.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 34999
+            }
+          ]
+        },
+        "webgl": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 19.099999994039536,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 200.7999999821186
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            }
+          ]
+        },
+        "cpu": {
+          "cold": [
+            {
+              "width": 640,
+              "height": 640,
+              "preprocessMs": 16.599999994039536,
+              "status": "error",
+              "reason": "runtime-failed",
+              "totalMs": 200
+            }
+          ],
+          "warm": [],
+          "cases": {},
+          "additional": {},
+          "errors": [
+            {
+              "phase": "cold",
+              "type": "EvalError",
+              "message": "EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n\n    at Function (<anonymous>)\n    at [URL]\n    at [URL]\n    at [URL]\n    at [URL]"
+            },
+            {
+              "phase": "cold",
+              "type": "error",
+              "message": "lab runtime: TypeError tf.setBackend is not a function"
+            }
+          ],
+          "network": [
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/",
+              "query": true,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 609
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/app.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 2438
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "startup",
+              "path": "/photo.mjs",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 1971
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/tf.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 369191
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/face.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 6161
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "request"
+            },
+            {
+              "phase": "cold",
+              "path": "/mesh.js",
+              "query": false,
+              "method": "GET",
+              "body": false,
+              "kind": "response",
+              "status": 200,
+              "bytes": 43097
+            }
+          ]
+        }
+      },
+      "privacy": {
+        "initial": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "synthetic": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 7.399999976158142,
+          "loadMs": 302,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 448.89999997615814
+        },
+        "fixture": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20,
+          "loadMs": 87.2999999821186,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 170.7999999821186
+        },
+        "after": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "audit": {
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          },
+          "api": [
+            [
+              "fetch",
+              "/wasm/tfjs-backend-wasm-simd.wasm"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/detector/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/detector/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/mesh/group1-shard1of1.bin"
+            ],
+            [
+              "fetch",
+              "/assets/detector/model.json"
+            ],
+            [
+              "fetch",
+              "/assets/detector/group1-shard1of1.bin"
+            ]
+          ],
+          "violations": [],
+          "long": [
+            115,
+            143,
+            78
+          ]
+        },
+        "reload": {
+          "local": 0,
+          "session": 0,
+          "cookie": 0,
+          "db": 0,
+          "cache": 0,
+          "workers": 0,
+          "urls": {
+            "created": 0,
+            "revoked": 0
+          }
+        },
+        "net": [
+          {
+            "phase": "startup",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 609
+          },
+          {
+            "phase": "startup",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2438
+          },
+          {
+            "phase": "startup",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "startup",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 1971
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/tf.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/tf.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 369191
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/face.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/face.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 6161
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/mesh.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/mesh.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 43097
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/backend.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/backend.js",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 34999
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 137431
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 35615
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2196819
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 4412
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP synthetic",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 188942
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 35615
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/mesh/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2196819
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/model.json",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 4412
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "path": "/assets/detector/group1-shard1of1.bin",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 188942
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/",
+            "query": true,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 609
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/app.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 2438
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "request"
+          },
+          {
+            "phase": "dispose/reload",
+            "path": "/photo.mjs",
+            "query": false,
+            "method": "GET",
+            "body": false,
+            "kind": "response",
+            "status": 200,
+            "bytes": 1971
+          }
+        ],
+        "errors": [
+          {
+            "phase": "guarded no-CSP synthetic",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          },
+          {
+            "phase": "guarded no-CSP public fixture",
+            "type": "error",
+            "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+          }
+        ]
+      }
+    }
+  }
+}

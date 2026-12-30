@@ -1,0 +1,22 @@
+{
+  "brand": "Visora",
+  "tagline": "Discover your best look.",
+  "colors": {
+    "midnightNavy": "#12182B",
+    "periwinkle": "#A4B6FF",
+    "cloudWhite": "#F7F8FC",
+    "slateGrey": "#6D7487"
+  },
+  "font": {
+    "heading": "Plus Jakarta Sans",
+    "body": "Inter",
+    "wordmark": "Manrope Bold (outlined)"
+  },
+  "icon": {
+    "viewBox": "0 0 24 24",
+    "strokeWidth": 1.65,
+    "stroke": "currentColor",
+    "lineCap": "round",
+    "lineJoin": "round"
+  }
+}

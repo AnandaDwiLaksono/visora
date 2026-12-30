@@ -7,8 +7,5 @@ public/generated/
 .env.*
 !.env.example
 artifacts/
-experiments/
-knowledge/
-Visora-Brand-Kit/
 *.md
 !README.md

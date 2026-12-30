@@ -1,0 +1,3411 @@
+{
+  "version": "159.0.4402.55",
+  "backends": {
+    "wasm": {
+      "cold": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 57.5,
+          "loadMs": 284.89999997615814,
+          "backend": "wasm",
+          "fallback": false,
+          "status": "error",
+          "reason": "runtime-failed",
+          "totalMs": 498.5
+        }
+      ],
+      "warm": [],
+      "cases": {},
+      "additional": {},
+      "errors": [
+        {
+          "phase": "cold",
+          "type": "error",
+          "message": "lab runtime: Error BatchMatMul for non non-float32 tensors not yet supported."
+        }
+      ],
+      "network": [
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 609
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2501
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 272206
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 6161
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 43097
+        },
+        {
+          "phase": "cold",
+          "path": "/wasm/backend.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/wasm/backend.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 33718
+        },
+        {
+          "phase": "cold",
+          "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/wasm/tfjs-backend-wasm-simd.wasm",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 137431
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 35615
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2196819
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 4412
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 188942
+        }
+      ]
+    },
+    "webgl": {
+      "cold": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20.19999998807907,
+          "loadMs": 257.59999999403954,
+          "backend": "webgl",
+          "fallback": false,
+          "inferenceMs": 8890,
+          "faceCount": 0,
+          "landmarkCount": [],
+          "status": "rejected",
+          "reason": "no-face",
+          "totalMs": 9168.199999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 23.30000001192093,
+          "loadMs": 294.69999998807907,
+          "backend": "webgl",
+          "fallback": false,
+          "inferenceMs": 22027.40000000596,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.300000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 22352.09999999404
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 20.700000017881393,
+          "loadMs": 268.80000001192093,
+          "backend": "webgl",
+          "fallback": false,
+          "inferenceMs": 25299.59999999404,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 25597.30000001192
+        }
+      ],
+      "warm": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 19.799999982118607,
+          "loadMs": 0,
+          "backend": "webgl",
+          "inferenceMs": 16836.09999999404,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 0.7000000178813934,
+          "visibilityFields": 0,
+          "status": "rejected",
+          "reason": "non-frontal",
+          "totalMs": 16856.69999998808
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.099999994039536,
+          "loadMs": 0,
+          "backend": "webgl",
+          "inferenceMs": 208.19999998807907,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.800000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 246.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.099999994039536,
+          "loadMs": 0,
+          "backend": "webgl",
+          "inferenceMs": 145.2000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.2999999821186066,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 166.59999999403954
+        }
+      ],
+      "cases": {},
+      "additional": {},
+      "memoryBefore": {
+        "heap": 35851188,
+        "tf": {
+          "unreliable": false,
+          "numBytesInGPU": 470464,
+          "numBytesInGPUAllocated": 24232080,
+          "numBytesInGPUFree": 23761616,
+          "numTensors": 1157,
+          "numDataBuffers": 1157,
+          "numBytes": 5171364
+        }
+      },
+      "memoryAfter": {
+        "heap": 21845360,
+        "tf": {
+          "unreliable": false,
+          "numBytesInGPU": 5483608,
+          "numBytesInGPUAllocated": 45577736,
+          "numBytesInGPUFree": 40094128,
+          "numTensors": 1157,
+          "numDataBuffers": 1157,
+          "numBytes": 5171364
+        }
+      },
+      "memoryDisposed": {
+        "heap": 21845360,
+        "tf": {
+          "unreliable": false,
+          "numBytesInGPU": 0,
+          "numBytesInGPUAllocated": 45577736,
+          "numBytesInGPUFree": 45577736,
+          "numTensors": 0,
+          "numDataBuffers": 0,
+          "numBytes": 0
+        }
+      },
+      "afterStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "db": 0,
+        "cache": 0,
+        "workers": 0,
+        "urls": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "audit": {
+        "urls": {
+          "created": 0,
+          "revoked": 0
+        },
+        "api": [
+          [
+            "fetch",
+            "/assets/mesh/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/detector/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/detector/group1-shard1of1.bin"
+          ]
+        ],
+        "violations": [],
+        "long": [
+          73,
+          8831,
+          16502,
+          85,
+          58
+        ]
+      },
+      "network": [
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 609
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2501
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 272206
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 6161
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 43097
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 35615
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2196819
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 4412
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 188942
+        }
+      ],
+      "errors": []
+    },
+    "cpu": {
+      "cold": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 36.099999994039536,
+          "loadMs": 458.40000000596046,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1728.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2232.7000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.900000005960464,
+          "loadMs": 405.2999999821186,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1572,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2015.7000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.19999998807907,
+          "loadMs": 357.69999998807907,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1396,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1791.199999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.099999994039536,
+          "loadMs": 414.69999998807907,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1801.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.800000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2257.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.400000005960464,
+          "loadMs": 382.59999999403954,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1468.800000011921,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.199999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1892.6000000238419
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.400000005960464,
+          "loadMs": 489.2999999821186,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1863.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.9000000059604645,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2400.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 36.29999998211861,
+          "loadMs": 424.2000000178814,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1732,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2201.2999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 38.400000005960464,
+          "loadMs": 429.10000002384186,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1746.2000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 7.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 2222.199999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31,
+          "loadMs": 346.69999998807907,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1568.0999999940395,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1951.699999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 30.599999994039536,
+          "loadMs": 360.90000000596046,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1443.2999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.200000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1845.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26.400000005960464,
+          "loadMs": 364.80000001192093,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1511.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.9000000059604645,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1910
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 29.400000005960464,
+          "loadMs": 283.19999998807907,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1381.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.0999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1700.800000011921
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 21.599999994039536,
+          "loadMs": 284.90000000596046,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1398.0999999940395,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1709.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.79999998211861,
+          "loadMs": 321.40000000596046,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1502.8999999761581,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1865.3999999761581
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.5,
+          "loadMs": 358.80000001192093,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1465,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8.800000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1866.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 34.29999998211861,
+          "loadMs": 384,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1498.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 9.400000005960464,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1927.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 22.400000005960464,
+          "loadMs": 322.40000000596046,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1469.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1821.7000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.600000023841858,
+          "loadMs": 321.80000001192093,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1424.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1780
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 21.799999982118607,
+          "loadMs": 372.2999999821186,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1537.4000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.9000000059604645,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1937.699999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28.80000001192093,
+          "loadMs": 366.60000002384186,
+          "backend": "cpu",
+          "fallback": false,
+          "inferenceMs": 1229.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 8,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1633.300000011921
+        }
+      ],
+      "warm": [
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 35.099999994039536,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1419.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1458.699999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 32.400000005960464,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1365.800000011921,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 10.099999994039536,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1408.4000000059605
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 32.30000001192093,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1381.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.7999999821186066,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1418
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 32.19999998807907,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1402.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.300000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1438.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28.19999998807907,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1394.7000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1427.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 33.19999998807907,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1530.5999999940395,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1569.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 28,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1439.1000000238419,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.299999982118607,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1471.6000000238419
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 35.900000005960464,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1362,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1401.7999999821186
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 36.099999994039536,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1272.0999999940395,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1313
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 21.799999982118607,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1214.4000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1241
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 26,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1379.3999999761581,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 5.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1411.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 37,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1370.699999988079,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.4000000059604645,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1412.199999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 31.799999982118607,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1247.9000000059605,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.300000011920929,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1283
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 19.900000005960464,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1110.0999999940395,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.5999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1133.699999988079
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 29.599999994039536,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1242.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1277.0999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 21.099999994039536,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1179,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.100000023841858,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1203.2000000178814
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 23.299999982118607,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1372.5,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.699999988079071,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1399.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 27.799999982118607,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1358,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 6.700000017881393,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1392.5999999940395
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.700000017881393,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1315.699999988079,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.0999999940395355,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1344.5
+        },
+        {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.099999994039536,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1251.699999988079,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.600000023841858,
+          "visibilityFields": 0,
+          "status": "accepted",
+          "totalMs": 1280.5
+        }
+      ],
+      "cases": {
+        "clear": {
+          "expected": "accepted",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 27.30000001192093,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1109.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.300000011920929,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1141
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 26.5,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 973.8000000119209,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.2999999821186066,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1003.6999999880791
+          }
+        },
+        "noFace": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 14.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 345.19999998807907,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 360.09999999403954
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 9.300000011920929,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 346.59999999403954,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 355.90000000596046
+          }
+        },
+        "multiple": {
+          "expected": "rejected",
+          "raw": {
+            "width": 1280,
+            "height": 640,
+            "preprocessMs": 33.599999994039536,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1464.5,
+            "faceCount": 2,
+            "landmarkCount": [
+              478,
+              478
+            ],
+            "status": "rejected",
+            "reason": "multiple-faces",
+            "totalMs": 1498.0999999940395
+          },
+          "retest": {
+            "width": 1280,
+            "height": 640,
+            "preprocessMs": 34.099999994039536,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1341.800000011921,
+            "faceCount": 2,
+            "landmarkCount": [
+              478,
+              478
+            ],
+            "status": "rejected",
+            "reason": "multiple-faces",
+            "totalMs": 1376
+          }
+        },
+        "blur": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 20.30000001192093,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 334.90000000596046,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 355.30000001192093
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 15.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 291.59999999403954,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 307.59999999403954
+          }
+        },
+        "moderateBlur": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 16.400000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 968,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.5999999940395355,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "blur",
+            "totalMs": 989.5
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 20.19999998807907,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 827.6999999880791,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.2000000178813934,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "blur",
+            "totalMs": 851.1999999880791
+          }
+        },
+        "dark": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 13.400000005960464,
+            "status": "rejected",
+            "reason": "too-dark",
+            "totalMs": 13.400000005960464
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 13,
+            "status": "rejected",
+            "reason": "too-dark",
+            "totalMs": 13
+          }
+        },
+        "occluded": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 17,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 295.90000000596046,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 312.90000000596046
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 17.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 287.59999999403954,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 305.59999999403954
+          }
+        },
+        "texturedOcclusion": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 18.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 883.5999999940395,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.7999999821186066,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 906.2999999821186
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 17.099999994039536,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 899.8000000119209,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.7999999821186066,
+            "visibilityFields": 0,
+            "status": "review",
+            "reason": "visibility-unverified",
+            "totalMs": 919.6999999880791
+          }
+        },
+        "lowResolution": {
+          "expected": "rejected",
+          "raw": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 0.5999999940395355
+          },
+          "retest": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 0.4000000059604645
+          }
+        },
+        "smallFace": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 11.400000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 978.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.20000001788139343,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "face-too-small",
+            "totalMs": 989.9000000059605
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 16.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1049.7999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.09999999403953552,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "face-too-small",
+            "totalMs": 1066.9000000059605
+          }
+        },
+        "wrongFormat": {
+          "expected": "rejected",
+          "raw": {
+            "status": "rejected",
+            "reason": "unsupported-format",
+            "totalMs": 0.5999999940395355
+          },
+          "retest": {
+            "status": "rejected",
+            "reason": "unsupported-format",
+            "totalMs": 0.3999999761581421
+          }
+        },
+        "oversizeHeader": {
+          "expected": "rejected",
+          "raw": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 1.9000000059604645
+          },
+          "retest": {
+            "status": "rejected",
+            "reason": "resolution",
+            "totalMs": 1.899999976158142
+          }
+        },
+        "transparent": {
+          "expected": "rejected",
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 8.800000011920929,
+            "status": "rejected",
+            "reason": "transparent",
+            "totalMs": 8.800000011920929
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 9.299999982118607,
+            "status": "rejected",
+            "reason": "transparent",
+            "totalMs": 9.299999982118607
+          }
+        },
+        "corrupt": {
+          "expected": "rejected",
+          "raw": {
+            "status": "rejected",
+            "reason": "decode-failed",
+            "totalMs": 4.699999988079071
+          },
+          "retest": {
+            "status": "rejected",
+            "reason": "decode-failed",
+            "totalMs": 1.5999999940395355
+          }
+        },
+        "exif": {
+          "expected": "accepted",
+          "raw": {
+            "width": 800,
+            "height": 640,
+            "preprocessMs": 15.800000011920929,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1170.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.9000000059604645,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1189
+          },
+          "retest": {
+            "width": 800,
+            "height": 640,
+            "preprocessMs": 16.400000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1033.2999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.800000011920929,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1052.5
+          }
+        }
+      },
+      "additional": {
+        "checkerEye": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 25.400000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1721.7999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.10000002384185791,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "non-frontal",
+            "totalMs": 1747.4000000059605
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 19.5,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1686,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.30000001192092896,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "non-frontal",
+            "totalMs": 1705.9000000059605
+          }
+        },
+        "diagonalMouth": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 21.900000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 917.5999999940395,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.300000011920929,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 942.8000000119209
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 18.600000023841858,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1009.7999999821186,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 4.5999999940395355,
+            "visibilityFields": 0,
+            "status": "review",
+            "reason": "visibility-unverified",
+            "totalMs": 1033
+          }
+        },
+        "skinTonePatch": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 28.799999982118607,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1173.1000000238419,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.699999988079071,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1205.5999999940395
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 26.799999982118607,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1187.9000000059605,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.5999999940395355,
+            "visibilityFields": 0,
+            "status": "review",
+            "reason": "visibility-unverified",
+            "totalMs": 1218.2999999821186
+          }
+        },
+        "tilt": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 26.400000005960464,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1190.199999988079,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.5,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "non-frontal",
+            "totalMs": 1217.2999999821186
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 18,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1082.800000011921,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 0.09999999403953552,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "non-frontal",
+            "totalMs": 1100.9000000059605
+          }
+        },
+        "bright": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 13.699999988079071,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 351.09999999403954,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 364.90000000596046
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 14.300000011920929,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 415.19999998807907,
+            "faceCount": 0,
+            "landmarkCount": [],
+            "status": "rejected",
+            "reason": "no-face",
+            "totalMs": 429.5
+          }
+        },
+        "warmCast": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 24.599999994039536,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 998.0999999940395,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.199999988079071,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1025.8999999761581
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 24.80000001192093,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1078.4000000059605,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.5,
+            "visibilityFields": 0,
+            "status": "review",
+            "reason": "visibility-unverified",
+            "totalMs": 1106.9000000059605
+          }
+        },
+        "coolCast": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 28.600000023841858,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 997.3999999761581,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.600000023841858,
+            "visibilityFields": 0,
+            "status": "accepted",
+            "totalMs": 1028.6000000238419
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 17.799999982118607,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 925.6000000238419,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.699999988079071,
+            "visibilityFields": 0,
+            "status": "review",
+            "reason": "visibility-unverified",
+            "totalMs": 946.0999999940395
+          }
+        },
+        "syntheticFace": {
+          "raw": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 7.9000000059604645,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 1015.0999999940395,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 2.300000011920929,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "possible-occlusion",
+            "totalMs": 1025.300000011921
+          },
+          "retest": {
+            "width": 640,
+            "height": 640,
+            "preprocessMs": 9.699999988079071,
+            "loadMs": 0,
+            "backend": "cpu",
+            "inferenceMs": 907.8000000119209,
+            "faceCount": 1,
+            "landmarkCount": [
+              478
+            ],
+            "validationMs": 3.2999999821186066,
+            "visibilityFields": 0,
+            "status": "rejected",
+            "reason": "possible-occlusion",
+            "totalMs": 920.7999999821186
+          }
+        }
+      },
+      "memoryBefore": {
+        "heap": 56143871,
+        "tf": {
+          "unreliable": true,
+          "reasons": [
+            "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+          ],
+          "numTensors": 1157,
+          "numDataBuffers": 1157,
+          "numBytes": 5171364
+        }
+      },
+      "memoryAfter": {
+        "heap": 45438158,
+        "tf": {
+          "unreliable": true,
+          "reasons": [
+            "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+          ],
+          "numTensors": 1157,
+          "numDataBuffers": 1157,
+          "numBytes": 5171364
+        }
+      },
+      "initialStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "db": 0,
+        "cache": 0,
+        "workers": 0,
+        "urls": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "modules": {
+        "clear": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 17.600000023841858,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 893.3999999761581,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 2.7000000178813934,
+          "visibilityFields": 0,
+          "modules": {
+            "shapeStatus": "insufficient_confidence",
+            "photoColorUsed": false,
+            "colorFallback": "Preferensi",
+            "recommendation": {
+              "schemaVersion": "poc-0.1",
+              "exploratory": true,
+              "productionClaim": false,
+              "moduleStatus": {
+                "faceShape": "insufficient_confidence",
+                "personalColor": "insufficient_confidence",
+                "hairstyle": "available",
+                "outfit": "available",
+                "grooming": "available"
+              },
+              "priorityActions": [
+                {
+                  "module": "hairstyle",
+                  "optionId": "hs-chin-soft-wave",
+                  "title": "Jaw-Level Texture or Soft Fringe",
+                  "source": "general",
+                  "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                },
+                {
+                  "module": "outfit",
+                  "optionId": "out-neutral-navy-teal",
+                  "title": "Soft Teal Top + Warm Navy Outerwear",
+                  "source": "preference",
+                  "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                },
+                {
+                  "module": "grooming",
+                  "optionId": "grm-balanced-lip-balm",
+                  "title": "Unscented Lip Comfort Balm",
+                  "source": "general",
+                  "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                }
+              ],
+              "modules": {
+                "hairstyle": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "hs-chin-soft-wave",
+                      "title": "Jaw-Level Texture or Soft Fringe",
+                      "effort": "medium",
+                      "source": "general",
+                      "rationale": "Adds horizontal softness near the mid-face for balanced framing.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                    },
+                    {
+                      "id": "hs-clean-low-part",
+                      "title": "Natural Side Part (Low Effort)",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple, reversible parting change requiring zero heat tools.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Shift your natural part ~1–2 cm off-center after washing while hair is damp."
+                    },
+                    {
+                      "id": "hs-crown-volume-taper",
+                      "title": "Light Crown Volume with Tapered Sides",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Low-maintenance silhouette that keeps sides tidy and adds balanced top height.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Keep sides neatly tapered and towel-dry top slightly upward before air-drying."
+                    }
+                  ],
+                  "note": "Photo shape signal unavailable or abstained; options rely on explicit preferences or general balance."
+                },
+                "outfit": {
+                  "status": "available",
+                  "source": "preference",
+                  "options": [
+                    {
+                      "id": "out-neutral-navy-teal",
+                      "title": "Soft Teal Top + Warm Navy Outerwear",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Soft Teal",
+                          "hex": "#3F7A7D",
+                          "note": "Mid-temperature teal suitable for side-by-side draping."
+                        },
+                        {
+                          "name": "Warm Navy",
+                          "hex": "#283A52",
+                          "note": "Versatile dark anchor softer than stark black."
+                        }
+                      ],
+                      "rationale": "Honors your stated color preference (navy, teal). Mid-temperature teal and warm navy work reliably across most ambient lighting.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                    },
+                    {
+                      "id": "out-cool-berry-accent",
+                      "title": "Crisp Chalk Shirt + Cool Berry Layer",
+                      "effort": "medium",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Crisp Chalk",
+                          "hex": "#F4F6FA",
+                          "note": "Clean light neutral with slight cool balance."
+                        },
+                        {
+                          "name": "Cool Berry",
+                          "hex": "#8A3E5B",
+                          "note": "Rich cool accent for draping comparison."
+                        }
+                      ],
+                      "rationale": "Clean light base next to a rich cool accent creates clear visual focus.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Start with a chalk-white base layer and test berry as a cardigan or scarf accent."
+                    },
+                    {
+                      "id": "out-cool-slate-monochrome",
+                      "title": "Slate Blue Shirt + Soft Pewter Trousers",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "formal",
+                      "colors": [
+                        {
+                          "name": "Slate Blue",
+                          "hex": "#526A85",
+                          "note": "Cool-muted blue to compare against warm greys."
+                        },
+                        {
+                          "name": "Soft Pewter",
+                          "hex": "#8C929C",
+                          "note": "Neutral-cool grey base layer."
+                        }
+                      ],
+                      "rationale": "Muted cool tonal pairing reads structured for office or formal contexts without harshness.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Pair matte slate blue with mid-grey trousers and neutral shoes."
+                    }
+                  ],
+                  "note": "No photo color signal used; suggestions come from stated preferences or general versatile neutrals."
+                },
+                "grooming": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "grm-balanced-lip-balm",
+                      "title": "Unscented Lip Comfort Balm",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Practical comfort staple suitable for air-conditioned or dry indoor environments.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                    },
+                    {
+                      "id": "grm-clean-water-sun",
+                      "title": "Basic Cleanse & Everyday Sun Shield Habit",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Keeps daily routine fast and practical without multi-step product clutter.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Stick to one gentle wash and one comfortable daytime protector you already tolerate well."
+                    },
+                    {
+                      "id": "grm-matte-blotting",
+                      "title": "Midday Shine Blotting Paper or Tissue",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple comfort habit for humid days without adding leave-on products.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Press a plain tissue lightly on the T-zone midday instead of rubbing."
+                    }
+                  ],
+                  "note": "General practical comfort options without clinical claims or forced purchases."
+                }
+              },
+              "conflicts": [],
+              "ignoredPreferences": [],
+              "guardrails": {
+                "noSensitiveInference": true,
+                "noAttractivenessRating": true,
+                "noHealthOrSkinDiagnosis": true,
+                "noForcedPurchase": true,
+                "photoSignalUsedForShape": false,
+                "photoSignalUsedForColor": false
+              }
+            }
+          },
+          "status": "accepted",
+          "totalMs": 936.3000000119209
+        },
+        "warm": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 18.5,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1138.7999999821186,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 3.800000011920929,
+          "visibilityFields": 0,
+          "modules": {
+            "shapeStatus": "insufficient_confidence",
+            "photoColorUsed": false,
+            "colorFallback": "Preferensi",
+            "recommendation": {
+              "schemaVersion": "poc-0.1",
+              "exploratory": true,
+              "productionClaim": false,
+              "moduleStatus": {
+                "faceShape": "insufficient_confidence",
+                "personalColor": "insufficient_confidence",
+                "hairstyle": "available",
+                "outfit": "available",
+                "grooming": "available"
+              },
+              "priorityActions": [
+                {
+                  "module": "hairstyle",
+                  "optionId": "hs-chin-soft-wave",
+                  "title": "Jaw-Level Texture or Soft Fringe",
+                  "source": "general",
+                  "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                },
+                {
+                  "module": "outfit",
+                  "optionId": "out-neutral-navy-teal",
+                  "title": "Soft Teal Top + Warm Navy Outerwear",
+                  "source": "preference",
+                  "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                },
+                {
+                  "module": "grooming",
+                  "optionId": "grm-balanced-lip-balm",
+                  "title": "Unscented Lip Comfort Balm",
+                  "source": "general",
+                  "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                }
+              ],
+              "modules": {
+                "hairstyle": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "hs-chin-soft-wave",
+                      "title": "Jaw-Level Texture or Soft Fringe",
+                      "effort": "medium",
+                      "source": "general",
+                      "rationale": "Adds horizontal softness near the mid-face for balanced framing.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                    },
+                    {
+                      "id": "hs-clean-low-part",
+                      "title": "Natural Side Part (Low Effort)",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple, reversible parting change requiring zero heat tools.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Shift your natural part ~1–2 cm off-center after washing while hair is damp."
+                    },
+                    {
+                      "id": "hs-crown-volume-taper",
+                      "title": "Light Crown Volume with Tapered Sides",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Low-maintenance silhouette that keeps sides tidy and adds balanced top height.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Keep sides neatly tapered and towel-dry top slightly upward before air-drying."
+                    }
+                  ],
+                  "note": "Photo shape signal unavailable or abstained; options rely on explicit preferences or general balance."
+                },
+                "outfit": {
+                  "status": "available",
+                  "source": "preference",
+                  "options": [
+                    {
+                      "id": "out-neutral-navy-teal",
+                      "title": "Soft Teal Top + Warm Navy Outerwear",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Soft Teal",
+                          "hex": "#3F7A7D",
+                          "note": "Mid-temperature teal suitable for side-by-side draping."
+                        },
+                        {
+                          "name": "Warm Navy",
+                          "hex": "#283A52",
+                          "note": "Versatile dark anchor softer than stark black."
+                        }
+                      ],
+                      "rationale": "Honors your stated color preference (navy, teal). Mid-temperature teal and warm navy work reliably across most ambient lighting.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                    },
+                    {
+                      "id": "out-cool-berry-accent",
+                      "title": "Crisp Chalk Shirt + Cool Berry Layer",
+                      "effort": "medium",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Crisp Chalk",
+                          "hex": "#F4F6FA",
+                          "note": "Clean light neutral with slight cool balance."
+                        },
+                        {
+                          "name": "Cool Berry",
+                          "hex": "#8A3E5B",
+                          "note": "Rich cool accent for draping comparison."
+                        }
+                      ],
+                      "rationale": "Clean light base next to a rich cool accent creates clear visual focus.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Start with a chalk-white base layer and test berry as a cardigan or scarf accent."
+                    },
+                    {
+                      "id": "out-cool-slate-monochrome",
+                      "title": "Slate Blue Shirt + Soft Pewter Trousers",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "formal",
+                      "colors": [
+                        {
+                          "name": "Slate Blue",
+                          "hex": "#526A85",
+                          "note": "Cool-muted blue to compare against warm greys."
+                        },
+                        {
+                          "name": "Soft Pewter",
+                          "hex": "#8C929C",
+                          "note": "Neutral-cool grey base layer."
+                        }
+                      ],
+                      "rationale": "Muted cool tonal pairing reads structured for office or formal contexts without harshness.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Pair matte slate blue with mid-grey trousers and neutral shoes."
+                    }
+                  ],
+                  "note": "No photo color signal used; suggestions come from stated preferences or general versatile neutrals."
+                },
+                "grooming": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "grm-balanced-lip-balm",
+                      "title": "Unscented Lip Comfort Balm",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Practical comfort staple suitable for air-conditioned or dry indoor environments.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                    },
+                    {
+                      "id": "grm-clean-water-sun",
+                      "title": "Basic Cleanse & Everyday Sun Shield Habit",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Keeps daily routine fast and practical without multi-step product clutter.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Stick to one gentle wash and one comfortable daytime protector you already tolerate well."
+                    },
+                    {
+                      "id": "grm-matte-blotting",
+                      "title": "Midday Shine Blotting Paper or Tissue",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple comfort habit for humid days without adding leave-on products.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Press a plain tissue lightly on the T-zone midday instead of rubbing."
+                    }
+                  ],
+                  "note": "General practical comfort options without clinical claims or forced purchases."
+                }
+              },
+              "conflicts": [],
+              "ignoredPreferences": [],
+              "guardrails": {
+                "noSensitiveInference": true,
+                "noAttractivenessRating": true,
+                "noHealthOrSkinDiagnosis": true,
+                "noForcedPurchase": true,
+                "photoSignalUsedForShape": false,
+                "photoSignalUsedForColor": false
+              }
+            }
+          },
+          "status": "accepted",
+          "totalMs": 1162
+        },
+        "cool": {
+          "width": 640,
+          "height": 640,
+          "preprocessMs": 25.799999982118607,
+          "loadMs": 0,
+          "backend": "cpu",
+          "inferenceMs": 1141.2000000178814,
+          "faceCount": 1,
+          "landmarkCount": [
+            478
+          ],
+          "validationMs": 4.199999988079071,
+          "visibilityFields": 0,
+          "modules": {
+            "shapeStatus": "insufficient_confidence",
+            "photoColorUsed": false,
+            "colorFallback": "Preferensi",
+            "recommendation": {
+              "schemaVersion": "poc-0.1",
+              "exploratory": true,
+              "productionClaim": false,
+              "moduleStatus": {
+                "faceShape": "insufficient_confidence",
+                "personalColor": "insufficient_confidence",
+                "hairstyle": "available",
+                "outfit": "available",
+                "grooming": "available"
+              },
+              "priorityActions": [
+                {
+                  "module": "hairstyle",
+                  "optionId": "hs-chin-soft-wave",
+                  "title": "Jaw-Level Texture or Soft Fringe",
+                  "source": "general",
+                  "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                },
+                {
+                  "module": "outfit",
+                  "optionId": "out-neutral-navy-teal",
+                  "title": "Soft Teal Top + Warm Navy Outerwear",
+                  "source": "preference",
+                  "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                },
+                {
+                  "module": "grooming",
+                  "optionId": "grm-balanced-lip-balm",
+                  "title": "Unscented Lip Comfort Balm",
+                  "source": "general",
+                  "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                }
+              ],
+              "modules": {
+                "hairstyle": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "hs-chin-soft-wave",
+                      "title": "Jaw-Level Texture or Soft Fringe",
+                      "effort": "medium",
+                      "source": "general",
+                      "rationale": "Adds horizontal softness near the mid-face for balanced framing.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Test a wispy side-swept section first before committing to a full fringe."
+                    },
+                    {
+                      "id": "hs-clean-low-part",
+                      "title": "Natural Side Part (Low Effort)",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple, reversible parting change requiring zero heat tools.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Shift your natural part ~1–2 cm off-center after washing while hair is damp."
+                    },
+                    {
+                      "id": "hs-crown-volume-taper",
+                      "title": "Light Crown Volume with Tapered Sides",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Low-maintenance silhouette that keeps sides tidy and adds balanced top height.",
+                      "limits": "No validated photo shape signal used; relies on stated preferences/general balance.",
+                      "tryStep": "Keep sides neatly tapered and towel-dry top slightly upward before air-drying."
+                    }
+                  ],
+                  "note": "Photo shape signal unavailable or abstained; options rely on explicit preferences or general balance."
+                },
+                "outfit": {
+                  "status": "available",
+                  "source": "preference",
+                  "options": [
+                    {
+                      "id": "out-neutral-navy-teal",
+                      "title": "Soft Teal Top + Warm Navy Outerwear",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Soft Teal",
+                          "hex": "#3F7A7D",
+                          "note": "Mid-temperature teal suitable for side-by-side draping."
+                        },
+                        {
+                          "name": "Warm Navy",
+                          "hex": "#283A52",
+                          "note": "Versatile dark anchor softer than stark black."
+                        }
+                      ],
+                      "rationale": "Honors your stated color preference (navy, teal). Mid-temperature teal and warm navy work reliably across most ambient lighting.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Wear teal closest to the collar with a navy outer layer for an easy two-piece look."
+                    },
+                    {
+                      "id": "out-cool-berry-accent",
+                      "title": "Crisp Chalk Shirt + Cool Berry Layer",
+                      "effort": "medium",
+                      "source": "preference",
+                      "context": "mixed",
+                      "colors": [
+                        {
+                          "name": "Crisp Chalk",
+                          "hex": "#F4F6FA",
+                          "note": "Clean light neutral with slight cool balance."
+                        },
+                        {
+                          "name": "Cool Berry",
+                          "hex": "#8A3E5B",
+                          "note": "Rich cool accent for draping comparison."
+                        }
+                      ],
+                      "rationale": "Clean light base next to a rich cool accent creates clear visual focus.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Start with a chalk-white base layer and test berry as a cardigan or scarf accent."
+                    },
+                    {
+                      "id": "out-cool-slate-monochrome",
+                      "title": "Slate Blue Shirt + Soft Pewter Trousers",
+                      "effort": "low",
+                      "source": "preference",
+                      "context": "formal",
+                      "colors": [
+                        {
+                          "name": "Slate Blue",
+                          "hex": "#526A85",
+                          "note": "Cool-muted blue to compare against warm greys."
+                        },
+                        {
+                          "name": "Soft Pewter",
+                          "hex": "#8C929C",
+                          "note": "Neutral-cool grey base layer."
+                        }
+                      ],
+                      "rationale": "Muted cool tonal pairing reads structured for office or formal contexts without harshness.",
+                      "limits": "Preference/general color suggestion without photo palette analysis.",
+                      "tryStep": "Pair matte slate blue with mid-grey trousers and neutral shoes."
+                    }
+                  ],
+                  "note": "No photo color signal used; suggestions come from stated preferences or general versatile neutrals."
+                },
+                "grooming": {
+                  "status": "available",
+                  "source": "general",
+                  "options": [
+                    {
+                      "id": "grm-balanced-lip-balm",
+                      "title": "Unscented Lip Comfort Balm",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Practical comfort staple suitable for air-conditioned or dry indoor environments.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Keep a plain balm handy and apply lightly before heading outdoors."
+                    },
+                    {
+                      "id": "grm-clean-water-sun",
+                      "title": "Basic Cleanse & Everyday Sun Shield Habit",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Keeps daily routine fast and practical without multi-step product clutter.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Stick to one gentle wash and one comfortable daytime protector you already tolerate well."
+                    },
+                    {
+                      "id": "grm-matte-blotting",
+                      "title": "Midday Shine Blotting Paper or Tissue",
+                      "effort": "low",
+                      "source": "general",
+                      "rationale": "Simple comfort habit for humid days without adding leave-on products.",
+                      "limits": "General comfort habit only; non-medical everyday routine with no required purchases.",
+                      "tryStep": "Press a plain tissue lightly on the T-zone midday instead of rubbing."
+                    }
+                  ],
+                  "note": "General practical comfort options without clinical claims or forced purchases."
+                }
+              },
+              "conflicts": [],
+              "ignoredPreferences": [],
+              "guardrails": {
+                "noSensitiveInference": true,
+                "noAttractivenessRating": true,
+                "noHealthOrSkinDiagnosis": true,
+                "noForcedPurchase": true,
+                "photoSignalUsedForShape": false,
+                "photoSignalUsedForColor": false
+              }
+            }
+          },
+          "status": "accepted",
+          "totalMs": 1171.7999999821186
+        }
+      },
+      "offline": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 23.80000001192093,
+        "loadMs": 0,
+        "backend": "cpu",
+        "inferenceMs": 962.1999999880791,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 2.5,
+        "visibilityFields": 0,
+        "status": "accepted",
+        "totalMs": 988.5
+      },
+      "fallback": {
+        "width": 640,
+        "height": 640,
+        "preprocessMs": 23.80000001192093,
+        "loadMs": 93.5,
+        "backend": "cpu",
+        "fallback": true,
+        "inferenceMs": 990.8000000119209,
+        "faceCount": 1,
+        "landmarkCount": [
+          478
+        ],
+        "validationMs": 3.0999999940395355,
+        "visibilityFields": 0,
+        "status": "accepted",
+        "totalMs": 1112.4000000059605
+      },
+      "realPhotos": {
+        "portraitA": {
+          "sha256": "744dd848fbb0584229169e01c4944664957c62495fb9e8af514a088ebca43e19",
+          "variants": {
+            "portraitA": {
+              "width": 1025,
+              "height": 1280,
+              "preprocessMs": 205.40000000596046,
+              "loadMs": 128.69999998807907,
+              "backend": "cpu",
+              "fallback": false,
+              "inferenceMs": 1493.9000000059605,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 4.699999988079071,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1834.300000011921,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitAwarm": {
+              "width": 960,
+              "height": 1199,
+              "preprocessMs": 17.700000017881393,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 976.6999999880791,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 2.7000000178813934,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 997.7000000178814,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitAcool": {
+              "width": 960,
+              "height": 1199,
+              "preprocessMs": 17.700000017881393,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1050.4000000059605,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 3.899999976158142,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1072.6000000238419,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitAunderexposed": {
+              "width": 960,
+              "height": 1199,
+              "preprocessMs": 15.300000011920929,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 973.3000000119209,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 2.699999988079071,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 991.8000000119209,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitAroll": {
+              "width": 960,
+              "height": 1199,
+              "preprocessMs": 21.400000005960464,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 968.0999999940395,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 0.09999999403953552,
+              "visibilityFields": 0,
+              "status": "rejected",
+              "reason": "non-frontal",
+              "totalMs": 989.6999999880791,
+              "ruleDigest": null
+            },
+            "portraitAtextured": {
+              "width": 960,
+              "height": 1199,
+              "preprocessMs": 25.799999982118607,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1238.7000000178814,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 4.0999999940395355,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1269.199999988079,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            }
+          }
+        },
+        "portraitB": {
+          "sha256": "fa3d0588071df873142d916328e16fd856d7d96dcd4d8dbffb7c28b1bf7f1cde",
+          "variants": {
+            "portraitB": {
+              "width": 851,
+              "height": 1280,
+              "preprocessMs": 246.89999997615814,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1151.300000011921,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 3.5,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1402.5,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitBwarm": {
+              "width": 850,
+              "height": 1280,
+              "preprocessMs": 20.69999998807907,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1224.199999988079,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 3.4000000059604645,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1248.8999999761581,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitBcool": {
+              "width": 850,
+              "height": 1280,
+              "preprocessMs": 27,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1288,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 3.800000011920929,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1319.300000011921,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitBunderexposed": {
+              "width": 850,
+              "height": 1280,
+              "preprocessMs": 46.80000001192093,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1371.7999999821186,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 4.200000017881393,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1423.300000011921,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            },
+            "portraitBroll": {
+              "width": 850,
+              "height": 1280,
+              "preprocessMs": 36.19999998807907,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1308.4000000059605,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 0.19999998807907104,
+              "visibilityFields": 0,
+              "status": "rejected",
+              "reason": "non-frontal",
+              "totalMs": 1344.7999999821186,
+              "ruleDigest": null
+            },
+            "portraitBtextured": {
+              "width": 850,
+              "height": 1280,
+              "preprocessMs": 34.20000001788139,
+              "loadMs": 0,
+              "backend": "cpu",
+              "inferenceMs": 1208.9000000059605,
+              "faceCount": 1,
+              "landmarkCount": [
+                478
+              ],
+              "validationMs": 4,
+              "visibilityFields": 0,
+              "status": "accepted",
+              "totalMs": 1247.6000000238419,
+              "shape": "insufficient_confidence",
+              "colorFromPhoto": false,
+              "colorFallback": "Preferensi",
+              "ruleDigest": "a9262590c0f6b406c5e8646ec56ae4c44839ca188cca1a2456eeadecbee48ec8"
+            }
+          }
+        }
+      },
+      "reset": true,
+      "memoryDisposed": {
+        "heap": 54102925,
+        "tf": {
+          "unreliable": true,
+          "reasons": [
+            "The reported memory is an upper bound. Due to automatic garbage collection, the true allocated memory may be less."
+          ],
+          "numTensors": 0,
+          "numDataBuffers": 0,
+          "numBytes": 0
+        }
+      },
+      "afterStorage": {
+        "local": 0,
+        "session": 0,
+        "cookie": 0,
+        "db": 0,
+        "cache": 0,
+        "workers": 0,
+        "urls": {
+          "created": 0,
+          "revoked": 0
+        }
+      },
+      "audit": {
+        "urls": {
+          "created": 0,
+          "revoked": 0
+        },
+        "api": [
+          [
+            "fetch",
+            "/assets/mesh/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/detector/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/detector/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/detector/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/detector/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/mesh/group1-shard1of1.bin"
+          ],
+          [
+            "fetch",
+            "/assets/detector/model.json"
+          ],
+          [
+            "fetch",
+            "/assets/detector/group1-shard1of1.bin"
+          ]
+        ],
+        "violations": [],
+        "long": [
+          141,
+          62,
+          1746,
+          1433,
+          1384,
+          1393,
+          1413,
+          1407,
+          1543,
+          1450,
+          1375,
+          1285,
+          1224,
+          1392,
+          1384,
+          1257,
+          1119,
+          1253,
+          1187,
+          1382,
+          1371,
+          1324,
+          1261,
+          1121,
+          984,
+          353,
+          352,
+          1473,
+          1353,
+          340,
+          297,
+          978,
+          838,
+          302,
+          294,
+          893,
+          906,
+          983,
+          1058,
+          1181,
+          1043,
+          1728,
+          1694,
+          926,
+          1019,
+          1184,
+          1198,
+          1199,
+          1088,
+          358,
+          423,
+          1006,
+          1087,
+          1006,
+          933,
+          1021,
+          917,
+          900,
+          1148,
+          1152,
+          969,
+          1000,
+          115,
+          107,
+          1502,
+          986,
+          1061,
+          983,
+          975,
+          1253,
+          129,
+          1263,
+          1235,
+          1302,
+          1390,
+          1322,
+          1225,
+          437,
+          142,
+          1409,
+          1549
+        ]
+      },
+      "network": [
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/",
+          "query": true,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 609
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/app.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2501
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "startup",
+          "path": "/photo.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 1971
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/tf.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 272206
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/face.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 6161
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/mesh.js",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 43097
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 35615
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2196819
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 4412
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "cold",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 188942
+        },
+        {
+          "phase": "module checks",
+          "path": "/algorithms.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "module checks",
+          "path": "/algorithms.mjs",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 15864
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 35615
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2196819
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 4412
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "fallback",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 188942
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/mesh/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 35615
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/mesh/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 2196819
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/detector/model.json",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 4412
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "request"
+        },
+        {
+          "phase": "real photo smoke",
+          "path": "/assets/detector/group1-shard1of1.bin",
+          "query": false,
+          "method": "GET",
+          "body": false,
+          "kind": "response",
+          "status": 200,
+          "bytes": 188942
+        }
+      ],
+      "errors": []
+    }
+  }
+}

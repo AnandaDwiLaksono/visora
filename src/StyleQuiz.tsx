@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { conflicts, fields, normalize, pages, swatches } from './profile';
+import { conflicts, fields, normalize, pages } from './profile';
 import type { Field, Profile } from './profile';
-import './style-quiz.css';
+import { Model } from './StudioHome';
 
 type Props = { answers: Profile; onChange: (value: Profile) => void; onBack: () => void; onFinish: () => void };
 
@@ -22,43 +22,47 @@ export function StyleQuiz({answers, onChange, onBack, onFinish}: Props) {
     const next = values.includes(value) ? values.filter(v => v !== value) : fields[key].multi ? [...values, value] : [value];
     onChange(normalize({...answers, [key]: next}));
   }
-  return <section className="quiz-card style-quiz" aria-labelledby="quiz-title">
-    <div className="quiz-progress"><span>{group ? 'Preferensi gaya' : 'Tinjau jawaban'}</span><span>{index + 1} / {groups.length + 1}</span></div>
-    <progress aria-label="Progres kuis" value={index + 1} max={groups.length + 1}/>
-    <h1 id="quiz-title" tabIndex={-1} ref={title}>{group?.title ?? 'Sudah sesuai?'}</h1>
-    <p className="intro">{group?.note ?? 'Periksa prioritas dan batasan Anda. Bagian yang kosong memakai panduan umum.'}</p>
-    {group ? group.keys.map(key => {
+  function question(key:Field) {
       const {label, hint, multi, options} = fields[key];
       const values = answers[key] ?? [];
+      if (['favorite','reject','frameColor'].includes(key)) return <label key={key}>{label}
+        <select name={key} value={multi?'':values[0]??''} onChange={e=>{if(e.target.value) toggle(key,e.target.value);else if(!multi)onChange(normalize({...answers,[key]:[]}));}}>
+          <option value="">{multi?'Tambahkan warna':'Bantu pilihkan'}</option>
+          {options.map(c=><option key={c} disabled={!!multi && (values.includes(c)||values.length>=multi)}>{c}</option>)}
+        </select>{multi && values.map(c=><button key={c} onClick={()=>toggle(key,c)} aria-label={`Hapus ${c}`}>{c} ×</button>)}</label>;
       return <fieldset key={key} aria-describedby={hint ? `hint-${key}` : undefined}>
         <legend>{label}{multi && <small> · hingga {multi}</small>}</legend>
         {hint && <p id={`hint-${key}`}>{hint}</p>}
         <div className="style-options">{options.map(option => {
           if (key === 'goals' && ((option === 'Rambut' && !visible.has('hair')) || (option === 'Hijab' && !visible.has('veil')))) return null;
           const checked = values.includes(option);
-          const color = ['favorite','reject','frameColor'].includes(key) && swatches[option];
+          if(key==='hairAvoid' && option==='Memotong') return null;
           return <label key={option}>
             <input type={multi ? 'checkbox' : 'radio'} name={key} value={option} checked={checked}
               disabled={!!multi && !checked && values.length >= multi}
               onClick={() => { if (!multi && checked) toggle(key, option); }}
               onChange={() => { if (multi || !checked) toggle(key, option); }}/>
-            {color && <svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill={color} stroke="currentColor" strokeOpacity=".24"/></svg>}
+            {key==='head' && option==='Rambut terlihat' && <><Model index={0}/><Model index={1}/></>}
+            {key==='head' && option==='Hijab' && <Model index={2}/>}
             <span>{option}{key === 'goals' && values[0] === option && <small> · Utama</small>}</span>
           </label>;
         })}</div>
         {values.length > 0 && <button className="text-action" aria-label={`Kosongkan: ${label}`} onClick={() => onChange(normalize({...answers,[key]:[]}))}>Kosongkan</button>}
       </fieldset>;
-    }) : <>
-      {!!issues.length && <div className="style-conflicts" role="alert"><strong>Ada pilihan yang bertentangan</strong>{issues.map(issue => <p key={issue}>{issue}</p>)}</div>}
-      {groups.map(({title,keys},i) => <section className="style-summary" key={title}>
-        <div><h2>{title}</h2>{keys.some(key => answers[key]) ? <dl>{keys.map(key => answers[key] && <div key={key}><dt>{fields[key].label}</dt><dd>{answers[key]!.join(' · ')}</dd></div>)}</dl> : <p>Tanpa preferensi</p>}</div>
-        <button className="text-action" aria-label={`Ubah: ${title}`} onClick={() => setIndex(i)}>Ubah</button>
-      </section>)}
-    </>}
+  }
+  const essential:Field[]=['head','goals','occasion','time','cut','drape','coverage','glasses'];
+  const more:[string,Field[]][]=[['Profil lokal dan ekspresi',['gender','expression']],['Gaya dan warna',['styles','palette','favorite','reject']],['Rambut',['length','tie','texture','hair','hairAvoid','target']],['Hijab',['veil','fabric','pattern']],['Bingkai',['frame','thickness','frameColor']],['Pakaian dan aksesori',['layer','avoid','fit','comfort','top','bottom','shoes','size','accessory']],['Perawatan',['care']]];
+  const last=index===groups.length-1;
+  return <section className="questions" aria-labelledby="quiz-title">
+    <div className="progress-line"><span>Preferensi · {index+1} dari {groups.length}</span><progress aria-label="Progres kuis" value={index+1} max={groups.length}/></div>
+    <h1 id="quiz-title" tabIndex={-1} ref={title}>{group.title}</h1><p>{group.note}</p>
+    {group.keys.filter(k=>essential.includes(k)).map(question)}
+    {more.map(([name,keys])=>{const list=keys.filter(k=>group.keys.includes(k));return list.length>0 && <details key={name}><summary>{name} · opsional</summary>{list.map(question)}</details>;})}
+    {!!issues.length && <div role="alert">{issues.map(issue=><p key={issue}>{issue}</p>)}</div>}
     <div className="style-actions">
       <button className="secondary" onClick={() => index ? setIndex(index - 1) : onBack()}>Kembali</button>
-      {group && index < groups.length - 1 && <button className="text-action" data-review onClick={() => setIndex(groups.length)}>Tinjau sekarang</button>}
-      <button className="primary" data-next disabled={!group && !!issues.length} onClick={() => group ? setIndex(index + 1) : onFinish()}>{!group ? 'Gunakan jawaban' : index === groups.length - 1 ? 'Tinjau' : 'Lanjut'}</button>
+      {!last && <button disabled={!!issues.length} onClick={onFinish}>Bantu pilihkan</button>}
+      <button className="primary" data-next disabled={last && !!issues.length} onClick={() => last ? onFinish() : setIndex(index + 1)}>{last?'Lihat hasil':'Lanjut'}</button>
     </div>
   </section>;
 }

@@ -27,7 +27,14 @@ export type MainLiveAdapter = {
   image: (slot: 'outfit' | MainPortrait, advice: StyleAdvice, signal: AbortSignal, parentSha?: string) => Promise<{ png: Buffer; width: number; height: number; outputSha256: string; prompt: string }>;
 };
 
-export function mainAiStub(live?: MainLiveAdapter, personal?: PersonalTestAdapter): Plugin {
+type OfflineFixtures = {
+  vision: typeof offlineVision;
+  portrait: (slot: MainPortrait) => ReturnType<MainLiveAdapter['image']>;
+  outfit: typeof offlineOutfit;
+};
+const archivedFixtures: OfflineFixtures = { vision: offlineVision, portrait: mainPortraitFixture, outfit: offlineOutfit };
+
+export function mainAiStub(live?: MainLiveAdapter, personal?: PersonalTestAdapter, fixtures: OfflineFixtures = archivedFixtures): Plugin {
   const base = live ? mainLiveBase : personal ? mainPersonalBase : mainAiBase;
   const notice = live ? mainLiveNotice : personal ? mainPersonalNotice : mainAiNotice;
   return {
@@ -108,7 +115,7 @@ export function mainAiStub(live?: MainLiveAdapter, personal?: PersonalTestAdapte
               signal.throwIfAborted();
               if (stale()) return deny(403);
             }
-            const advice = live ? await live.vision(signal, sha256(Buffer.from(session!))) : personal ? await personal.vision(input!, signal) : await offlineVision();
+            const advice = live ? await live.vision(signal, sha256(Buffer.from(session!))) : personal ? await personal.vision(input!, signal) : await fixtures.vision();
             if (!advice) throw Error('fixture');
             if (stale()) return deny(403);
             const canonical = canonicalJson(advice.outfit), brief = outfitPrompt(advice.outfit, 'face-only');
@@ -146,7 +153,7 @@ export function mainAiStub(live?: MainLiveAdapter, personal?: PersonalTestAdapte
           delete previous.receipt;
           const signal = start();
           try {
-            const { png, width, height, outputSha256, prompt } = live ? await live.image(slot, recommendation.advice, signal, typeof parentSha === 'string' ? parentSha : undefined) : personal ? await personal.image(slot, recommendation.advice, run.face!, signal) : await mainPortraitFixture(slot);
+            const { png, width, height, outputSha256, prompt } = live ? await live.image(slot, recommendation.advice, signal, typeof parentSha === 'string' ? parentSha : undefined) : personal ? await personal.image(slot, recommendation.advice, run.face!, signal) : await fixtures.portrait(slot);
             if (stale() || slots[slot] !== previous || !hasParent()) return deny(403);
             previous.output = outputSha256;
             return res.writeHead(200, { 'Content-Type': 'image/png', 'Content-Length': png.length,
@@ -174,7 +181,7 @@ export function mainAiStub(live?: MainLiveAdapter, personal?: PersonalTestAdapte
         delete run.imageReceipt;
         const signal = start();
         try {
-          const { png, width, height, outputSha256 } = live ? await live.image('outfit', recommendation.advice, signal) : personal ? await personal.image('outfit', recommendation.advice, run.face!, signal) : await offlineOutfit(recommendation);
+          const { png, width, height, outputSha256 } = live ? await live.image('outfit', recommendation.advice, signal) : personal ? await personal.image('outfit', recommendation.advice, run.face!, signal) : await fixtures.outfit(recommendation);
           if (stale() || run.imageRevoked) return deny(403);
           return res.writeHead(200, {
             'Content-Type': 'image/png', 'Content-Length': png.length,

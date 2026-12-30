@@ -3,6 +3,10 @@ dist/
 artifacts/visora-local/
 public/generated/
 .npm-cache-visora/
+**/.npm-cache/
+**/npm-debug.log*
+**/*-debug-*.log
+**/.obsidian/workspace*.json
 .env
 .env.*
 !.env.example

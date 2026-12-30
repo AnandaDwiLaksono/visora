@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { quizSchema } from '../src/quiz.ts';
 import { localOutfit, outfitPrompt, outfitSchema } from '../src/outfit.ts';
 import { portraitDimensions } from '../backend/outfit-review.ts';
-import { readFile } from 'node:fs/promises';
+import { testPng } from './fixtures.ts';
 
 test('body and outfit profile permits no answers, validates bounded measurements and rejects extra data', () => {
   assert.deepEqual(quizSchema.parse({}), {});
@@ -30,9 +30,9 @@ test('outfit preferences independently change useful guidance; contract rejects 
   }
 });
 
-test('portrait verification accepts original 2:3 and rejects square outputs', async () => {
-  assert.deepEqual(portraitDimensions(await readFile('artifacts/visora-mvp33/benchmark-04B/input-body.png')), { width: 640, height: 960 });
+test('portrait verification accepts 2:3 and rejects square outputs', () => {
+  assert.deepEqual(portraitDimensions(testPng(640, 960)), { width: 640, height: 960 });
   assert.throws(() => portraitDimensions(Buffer.alloc(100)), /invalid_response/);
-  const square = await readFile('artifacts/visora-mvp33/benchmark-01/input.png');
+  const square = testPng(24, 24);
   assert.throws(() => portraitDimensions(square), /invalid_portrait_dimensions/);
 });

@@ -12,6 +12,8 @@ import { BaselineSample } from './BaselineSample';
 import { Quiz } from './Quiz.tsx';
 import { StyleQuiz } from './StyleQuiz';
 import { StyleReport } from './StyleReport';
+import { StudioHome } from './StudioHome';
+import './studio.css';
 import type { Profile } from './profile';
 import { conflicts } from './profile';
 import type { QuizAnswers } from './quiz';
@@ -20,7 +22,7 @@ import type { Transfer } from './session-status';
 
 const outcomes: Record<string, string> = {
   'no-face': 'Tidak ada wajah terdeteksi. Ambil ulang dengan wajah menghadap kamera.',
-  multiple: 'Lebih dari satu wajah terdeteksi. Gunakan foto Anda sendiri.',
+  multiple: 'Lebih dari satu wajah terdeteksi. Gunakan foto kamu sendiri.',
   cropped: 'Wajah terlalu dekat dengan tepi. Sisakan ruang di sekeliling wajah.',
   small: 'Wajah terlalu kecil. Dekatkan kamera tanpa memotong wajah.',
   pose: 'Posisi wajah kurang frontal. Tatap kamera dengan kepala tegak.',
@@ -74,7 +76,7 @@ export function App() {
       if (current !== bodyRevision.current) { releasePhoto(selected.canvas); return; }
       bodyImage.current = selected; setBody(selected); setBodyNotice('Foto seluruh tubuh terpilih. Referensi tersedia di perangkat ini.');
     } catch (error) {
-      if (current === bodyRevision.current) setBodyNotice(`${error instanceof PhotoError ? error.message : 'Foto tidak dapat dibaca.'} Anda dapat lanjut dengan foto wajah saja.`);
+      if (current === bodyRevision.current) setBodyNotice(`${error instanceof PhotoError ? error.message : 'Foto tidak dapat dibaca.'} Kamu bisa lanjut dengan foto wajah saja.`);
     }
   }
 
@@ -163,7 +165,10 @@ export function App() {
       if (current !== revision.current) return;
       window.clearTimeout(timer.current); setBusy(false);
       if (typeof result === 'string') { setNotice(outcomes[result] ?? result); setTone('error'); }
-      else { setResult(result); setNotice('Pemeriksaan selesai. Panduan gaya lokal tersedia.'); }
+      else {
+        setResult(result); setNotice('Pemeriksaan selesai. Panduan gaya lokal tersedia.');
+        if (!legacy) { history.replaceState(null,'','/report'); setRoute('/report'); }
+      }
     }
     function fail(message = 'runtime-error') {
       if (current !== revision.current) return;
@@ -184,6 +189,7 @@ export function App() {
 
   function start() {
     if (!image.current || !permission) { go('/upload'); return; }
+    if (result && !legacy) { go('/report'); return; }
     go('/analysis');
     if (!result) void check(image.current);
   }
@@ -192,20 +198,22 @@ export function App() {
   const localOnly = <details className="privacy"><summary>Bagaimana foto digunakan?</summary><p>Pemeriksaan TF.js berjalan di browser. Izin ini hanya untuk analisis lokal, bukan transfer ke AI. Reset sesi atau cabut izin untuk mengosongkan data lokal. PDF yang sudah disimpan tidak ikut dihapus.</p></details>;
   const needsPhoto = <section className="flow-card"><p className="kicker">Studio lokal</p><h1 tabIndex={-1}>Mulai dengan foto.</h1><p className="intro">Belum ada foto dalam sesi ini. Pilih foto untuk melanjutkan.</p><a href="/upload" className="primary">Siapkan foto <Arrow/></a> <a href="/sample-report" className="secondary">Buka contoh</a></section>;
   const reportRoute = route === '/sample-report' || route === '/report' && result && photo;
-  return <div className={`baseline experience${step >= 0 ? ' studio-flow' : ''}`} onClick={navigate}>
+  return <div className={legacy ? `baseline experience${step >= 0 ? ' studio-flow' : ''}` : 'atelier'} onClick={navigate}>
     <a className="skip" href="#main">Lewati ke konten</a>
-    <header className="nav"><div className="container nav-inner">
+    {!legacy ? <header className="mast"><a href="/" aria-label="Visora, beranda"><img width="124" src="/design-baseline/brand-1.svg" alt="Visora"/></a>
+      {step<0 ? <a href={route==='/'?'/sample-report':'/'}>{route==='/'?'Contoh hasil':'Beranda'}</a> : <><span>Studio gaya</span>{permission && <button onClick={reset}>Reset sesi</button>}</>}
+    </header> : <header className="nav"><div className="container nav-inner">
       <a href="/" aria-label="Visora, beranda"><img className="logo" src="/design-baseline/brand-1.svg" alt="Visora"/></a>
       <nav className="main-links" aria-label="Navigasi utama"><a href="/#features">Fitur</a><a href="/#how">Cara kerja</a><a href="/#faq">FAQ</a></nav>
       <div className="nav-cta"><a className="btn light sample-nav" href="/sample-report" aria-current={route === '/sample-report' ? 'page' : undefined}>Contoh laporan</a><a className="btn dark" href="/upload">Mulai analisis <span className="arrow" aria-hidden="true">↗</span></a></div>
     </div>
-    </header>
+    </header>}
     <main id="main" tabIndex={-1} className={reportRoute || route === '/' ? undefined : 'flow-shell'}>
-      {step >= 0 && <nav className={`journey${reportRoute ? ' personal-steps' : ''}`} aria-label="Tahapan studio"><ol>{steps.map((path, i) => <li key={path} aria-current={step === i ? 'step' : undefined}><span>{i + 1}</span>{routes[path]}</li>)}</ol>{(photo || permission || Object.keys(answers).length > 0) && <button type="button" className="text-action" onClick={reset}>Reset sesi</button>}</nav>}
-      {route === '/' && <BaselineLanding/>}
+      {legacy && step >= 0 && <nav className={`journey${reportRoute ? ' personal-steps' : ''}`} aria-label="Tahapan studio"><ol>{steps.map((path, i) => <li key={path} aria-current={step === i ? 'step' : undefined}><span>{i + 1}</span>{routes[path]}</li>)}</ol>{(photo || permission || Object.keys(answers).length > 0) && <button type="button" className="text-action" onClick={reset}>Reset sesi</button>}</nav>}
+      {route === '/' && (legacy?<BaselineLanding/>:<StudioHome/>)}
       {route === '/upload' && <><section className="studio upload-studio" id="studio" aria-labelledby="studio-title">
         <div className="studio-copy">
-          <p className="kicker">01 / Foto</p>
+          <p className="kicker">Foto · Di perangkat ini</p>
           <h1 id="studio-title" tabIndex={-1}>Siapkan satu foto wajah.</h1>
           <p className="studio-note">Untuk pengguna dewasa (18+). Hijab boleh tetap dikenakan. Foto diperiksa di perangkat ini.</p>
           <ul className="guides">
@@ -215,8 +223,7 @@ export function App() {
           </ul>
         </div>
         <div className="intake">
-          <h2>Foto untuk analisis</h2>
-          <p className="studio-note">Pilih satu foto frontal dari perangkat Anda.</p>
+          <h2>{photo?'Foto pilihanmu':'Pilih dari perangkat'}</h2>
           {photo && <PhotoPreview source={photo.canvas} className="preview" label="Pratinjau foto terpilih"/>}
           <div className="picker">
             <label className="permission"><input id="photo-permission" type="checkbox" checked={permission} onChange={e => e.target.checked ? setPermission(true) : clear()}/> Ini foto saya, atau saya punya izin eksplisit dari pemiliknya untuk analisis lokal.</label>
@@ -236,7 +243,7 @@ export function App() {
               <p role="status">{bodyNotice}</p>
             </div></details>}
           {(photo || busy) && <div className="actions">
-            {photo && <><button type="button" className="primary" onClick={() => go('/quiz')}>Lanjut ke kuis <Arrow/></button><button type="button" className="secondary" onClick={start}>Analisis tanpa kuis</button></>}
+            {photo && <><button type="button" className="primary" onClick={() => go('/quiz')}>Lanjut ke kuis <Arrow/></button><button type="button" className="secondary" onClick={()=>{if(!legacy){setDraft({});setProfile({});}start();}}>Analisis tanpa kuis</button></>}
             <button type="button" className="text-action" onClick={() => { clear(); document.getElementById('photo-permission')?.focus(); }}>Hapus foto</button>
           </div>}
           <div className="status" role="status" aria-live="polite" aria-atomic="true" data-tone={tone}>{notice}</div>
@@ -246,12 +253,18 @@ export function App() {
         if (conflicts(draft).length) return;
         setProfile(draft); if (result) go('/report'); else start();
       }} onBack={() => { setDraft(profile); go(result ? '/report' : '/upload'); }}/> : needsPhoto)}
-      {route === '/analysis' && (photo ? <section className="flow-card analysis-card"><p className="kicker">03 / Analisis lokal</p><h1 tabIndex={-1}>{result ? 'Laporan Anda siap.' : busy ? 'Memeriksa foto.' : 'Pemeriksaan foto'}</h1><p className="intro">Visora memeriksa kejelasan foto dan proporsi wajah 2D di browser.</p>{busy && <progress aria-label="Analisis sedang berjalan"/>}<p className="status" role="status" aria-atomic="true" data-tone={tone}>{notice}</p><div className="actions"><a className="secondary" href="/upload">Kembali ke foto</a>{!result && <button className="primary" disabled={busy} onClick={() => { if (image.current) void check(image.current); }}>{tone === 'error' ? 'Analisis ulang' : 'Mulai pemeriksaan'}</button>}{result && <a className="primary" href="/report">Buka laporan <Arrow/></a>}</div></section> : needsPhoto)}
+      {route === '/analysis' && (photo ? <section className="flow-card analysis-card">
+        <p className="kicker">Analisis lokal</p><h1 tabIndex={-1}>{result ? 'Laporan kamu siap.' : busy ? 'Memeriksa foto.' : 'Pemeriksaan foto'}</h1>
+        <p className="intro">Visora memeriksa kejelasan foto dan proporsi wajah 2D di browser.</p>
+        {busy && <progress aria-label="Analisis sedang berjalan"/>}<p className="status" role="status" aria-atomic="true" data-tone={tone}>{notice}</p>
+        <div className="actions"><a className="secondary" href="/upload">Kembali ke foto</a>
+          {!result && !busy && <button className="primary" onClick={() => { if (image.current) void check(image.current); }}>{tone === 'error' ? 'Analisis ulang' : 'Mulai pemeriksaan'}</button>}
+          {result && <a className="primary" href="/report">Buka laporan <Arrow/></a>}</div></section> : needsPhoto)}
       {route === '/report' && (result && photo ? legacy ? <Report photo={photo.canvas} bodyReference={bodyConsent && !!body} vision={result} answers={answers} confirmed={confirmed} transfer={transfer} onTransfer={next => setTransfer(current => nextTransfer(current, next))} onConfirm={setConfirmed} onReanalyze={() => { if (image.current && permission) { go('/analysis'); void check(image.current); } }}/>
         : <StyleReport photo={photo.canvas} body={bodyConsent ? body?.canvas : undefined} vision={result} profile={profile} reanalyze={() => { if(image.current && permission){go('/analysis'); void check(image.current);} }}/> : needsPhoto)}
-      {route === '/sample-report' && <BaselineSample/>}
+      {route === '/sample-report' && (legacy?<BaselineSample/>:<StudioHome sample/>)}
       {route === null && <section className="flow-card"><p className="kicker">404 / Visora</p><h1 tabIndex={-1}>Halaman tidak ditemukan.</h1><a className="primary" href="/">Kembali ke beranda <Arrow/></a></section>}
     </main>
-    <footer className="container footer"><a href="/" aria-label="Visora, beranda"><img className="logo" src="/design-baseline/brand-1.svg" alt="Visora"/></a><small>Visora · Visual contoh fiktif · Pemeriksaan TF.js lokal.</small><a href="/">Kembali ke beranda ↑</a></footer>
+    {legacy && <footer className="container footer"><a href="/" aria-label="Visora, beranda"><img className="logo" src="/design-baseline/brand-1.svg" alt="Visora"/></a><small>Visora · Visual contoh fiktif · Pemeriksaan TF.js lokal.</small><a href="/">Kembali ke beranda ↑</a></footer>}
   </div>;
 }

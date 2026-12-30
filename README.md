@@ -242,3 +242,48 @@ Lab hanya dimuat pada Vite dev dengan opt-in dan bind `127.0.0.1`. Relay tidak m
 Gunakan studio di `/` tanpa backend, dengan foto diri sendiri atau izin eksplisit pemilik untuk analisis lokal. Semua transfer eksternal tetap diblokir; centang izin lokal bukan persetujuan mengirim data. Untuk protokol holdout, audit provider sebelum transfer, dan matriks Android Chrome/iOS Safari, baca `knowledge/08 - Testing/Local Photo and Device UAT.md`. Jangan gunakan tunnel atau publikasikan server untuk membuka akses perangkat.
 
 Catatan proyek: `knowledge/00 - Project Overview/Visora Home.md`. Tidak ada production deploy.
+
+## Verifikasi Git bersih: inti dan bukti historis
+
+- `npm test`: menemukan `tests/**/*.test.ts` otomatis. Test baru masuk suite inti kecuali baris pertama `// @historical: <alasan>`. Inti tidak membaca arsip, kredensial, atau `.env`. Transport memakai mock atau HTTP loopback milik tes. PNG sintetis dibuat dari piksel RGB, bukan foto.
+- `npm run test:historical`: replay dan validasi bukti yang dipin; tetap offline, bukan verifikasi model live. Gunakan Node v26.7.0 (versi teruji dengan pembatasan network); EP dijalankan terpisah dengan `--permission` tanpa `--allow-net`. Tidak perlu API key. Jalankan dari root workspace yang sudah memiliki bukti asli; jangan unduh atau unggah arsip. Bila arsip hilang atau byte berubah, suite historis gagal, bukan dilewati diam-diam.
+
+Prasyarat historis di bawah `artifacts/visora-mvp33/`:
+
+| Suite | Input asli yang diperlukan |
+| --- | --- |
+| G1, EP, dan main synthetic replay | `benchmark-01/input.png`; untuk G1 juga `benchmark-04B/review.json` dan `benchmark-04B/face-only/vision-selection.json`; G1, EP, dan main juga memakai `benchmark-04B/face-only/live/output.png` |
+| Main AI replay | `benchmark-04B/vision/results.json`, `benchmark-04B/face-only/live/results.json` dan PNG-nya; `results.json`, `review.json`, `output.png` di `benchmark-01/retry-01/`, `benchmark-03/live/`, `benchmark-05/live/`, `benchmark-06/live/`, serta input Benchmark 01 |
+| Benchmark 01/03/06, Outfit, Vision fotorealistik | `benchmark-01/input.png`; Outfit juga `benchmark-04/live/` dan `benchmark-04B/input-body.png`; Vision juga `vision-photorealistic/{wider,narrower,control}.png` |
+
+Reproduksi baseline dari Git Bash menggunakan direktori baru (contoh Windows). `node_modules` harus sudah tersedia dengan versi yang sesuai dengan lockfile; jangan hubungkan atau salin arsip:
+
+```bash
+set -o pipefail
+mkdir -p artifacts
+mkdir artifacts/clean-v2-repro &&
+  git archive d27b074 .gitignore README.md Visora-Brand-Kit backend index.html \
+    package-lock.json package.json public scripts src tests tsconfig.json vite.config.ts .env.example \
+    experiments/ai-feasibility/algorithms.ts experiments/tfjs-feasibility/assets \
+    experiments/tfjs-feasibility/evidence/model-inventory.json | tar -xf - -C artifacts/clean-v2-repro
+# Salin dependensi terpasang lokal saja. Jangan jalankan npm install atau npm ci.
+cp -R node_modules artifacts/clean-v2-repro/node_modules
+cd artifacts/clean-v2-repro
+npm test
+npm run typecheck
+npm run build
+node.exe --test tests/style-plan.test.ts tests/style-session.test.ts tests/vision-style.test.ts
+node.exe --test tests/main-ai.test.ts
+```
+
+Baseline `d27b074`, Windows, Node v26.7.0: build dan typecheck lulus; style 23/23; suite lama 54 lulus, 74 gagal. Penyebab: 31 kegagalan `mkdtemp` karena direktori induk belum ada; 38 kegagalan I/O yang melaporkan input hilang; 3 kegagalan lain akibat input arsip hilang (dua modul tidak bisa dimuat dan satu `fixture_blocked`); satu kegagalan induk G1 merangkum subtes gagal; satu pengujian main AI menerima `[403, 503]`, bukan `[200, 403]`.
+
+`503` berasal dari pembacaan server untuk `benchmark-04B/vision/results.json` yang tidak ada di salinan Git bersih. Satu receipt tetap hanya bisa dipakai sekali. Suite inti menyuntikkan fixture sintetis ke middleware yang sama; replay historis tetap memverifikasi file, hash, dan lineage asli. Mode replay tetap menolak bukti hilang atau berubah; tidak ada pengganti sintetis untuk arsip.
+
+Verifikasi pemisahan pada baseline dengan perubahan tes ini saja, tanpa arsip: inti 59/59, main AI 2/2, typecheck dan build lulus. Replay terpisah dari workspace dengan bukti asli: 74/74 dan EP 14/14. Log lokal: `artifacts/clean-v2/` (diabaikan Git).
+
+### Studio v2 · alur utama lokal
+
+- Dari root tanpa flag lab: `npm run build`, lalu `npm run preview -- --port 5182`. Buka `http://127.0.0.1:5182/`. Untuk development gunakan `npm run dev`. Pemeriksaan foto di browser, bukan generasi gambar personal.
+- `npm test` mencakup aturan A–D, T01–T15 dan adapter offline. `node tests/studio-browser.mjs` setelah build memerlukan Chrome dan `pdftotext` di PATH. Screenshot, PDF dan metrik di `artifacts/studio-v2/<id>/`. Gunakan checkout di luar folder bernama `artifacts` karena Vite memblokir penyajian arsip.
+- `npm run test:historical` dan `node tests/style-browser.mjs` terpisah, memerlukan bukti lokal terverifikasi. Replay ini memakai respons tiruan dan gambar lama sebagai kontrol negatif. Penolakan gambar yang tidak cocok bukan bukti bahwa model menghasilkan visual yang benar.

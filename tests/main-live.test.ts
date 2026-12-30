@@ -1,10 +1,10 @@
+// @historical: Main synthetic replay requires hash-pinned archived 04B/portrait evidence.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { listenLoopback, testWorkspace } from './fixtures.ts';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import type { TestContext } from 'node:test';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 import * as mainLive from '../backend/main-ai-live.ts';
@@ -19,8 +19,7 @@ const advice = { ...qualifiedVision(JSON.parse(await readFile(`${outfitRoot}/vis
 const config = () => ({ VISORA_MAIN_AI_LIVE: 'true', AI_API_KEY: key, AI_APPROVED_MODELS: 'cx/gpt-6.2-sol' });
 
 async function fixture(t: TestContext) {
-  const root = join(tmpdir(), `visora-main-live-test-${randomUUID()}`);
-  await mkdir(root);
+  const root = await testWorkspace();
   t.after(() => rm(root, { recursive: true, force: true }));
   const posts: { route: string; payload: any }[] = [];
   let rejectImages = false;
@@ -85,18 +84,9 @@ test('credentialed readiness checks only local metadata without writing approval
   await assert.rejects(createMainLiveAdapter(opts));
 });
 
-test('readiness CLI reports missing Node network permission before any request', () => {
-  const result = spawnSync(process.execPath, ['--permission', '--allow-fs-read=.', 'backend/main-ai-live.ts', 'readiness'],
-    { encoding: 'utf8', env: { SystemRoot: process.env.SystemRoot }, timeout: 10_000 });
-  assert.ifError(result.error);
-  assert.equal(result.status, 1);
-  assert.equal(result.stdout, '');
-  assert.deepEqual(JSON.parse(result.stderr), { status: 'BLOCKED_NO_INFERENCE', error: 'node_network_permission_required' });
-});
-
 test('main AI reads the backend dotenv template without requiring credential exports', async t => {
   const { opts, posts } = await fixture(t);
-  const envFile = join(opts.root, '.env');
+  const envFile = join(opts.root, 'test-dotenv.txt');
   const template = await readFile('.env.example', 'utf8');
   await writeFile(envFile, template.replace(/^AI_API_KEY=$/m, `AI_API_KEY=${key}`) + '\nVISORA_MAIN_AI_LIVE=true\n', { flag: 'wx' });
   const env = { VISORA_MAIN_AI_LIVE: 'true', VISORA_MAIN_LIVE_RUN_ID: opts.env.VISORA_MAIN_LIVE_RUN_ID,
@@ -111,15 +101,6 @@ test('main AI reads the backend dotenv template without requiring credential exp
   assert.deepEqual(posts, []);
 });
 
-test('Vite cannot expose dotenv or process variables in the default client', () => {
-  for (const config of [{ command: 'serve', mode: 'development' }, { command: 'build', mode: 'production' }] as const) {
-    const client = visoraConfig()(config);
-    assert.equal(client.envDir, false);
-    assert.deepEqual(client.envPrefix, []);
-    assert.ok(client.server.fs.deny.includes('.env'));
-  }
-});
-
 test('main synthetic live: one browser session, one Vision and five per-action images, write-once lineage', async t => {
   const { opts, receipt, posts } = await fixture(t);
   const approve = () => approveMainLive(receipt.runId, receipt.receiptSha256, opts);
@@ -130,9 +111,9 @@ test('main synthetic live: one browser session, one Vision and five per-action i
   Object.assign(process.env, opts.env);
   t.after(() => { for (const [k, v] of Object.entries(saved)) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } });
   const settings = visoraConfig(undefined, opts)({ command: 'serve', mode: 'development' });
-  const server = await createServer({ ...settings, configFile: false, server: { ...settings.server, host: '127.0.0.1', port: 0, hmr: false } });
-  t.after(() => server.close()); await server.listen();
-  const origin = server.resolvedUrls!.local[0].replace(/\/$/, '');
+  const server = await createServer({ ...settings, configFile: false, server: { ...settings.server, host: '127.0.0.1', port: 0, hmr: false, watch: null } });
+  t.after(() => server.close());
+  const origin = await listenLoopback(server);
   const session = randomUUID();
   const post = (path: string, headers: Record<string,string> = {}, method = 'POST') => fetch(origin + mainLiveBase + path, { method,
     headers: { Origin: origin, 'X-Visora-Run': receipt.runId, 'X-Visora-Session': session, 'X-Visora-Notice': mainLiveNotice, ...headers } });

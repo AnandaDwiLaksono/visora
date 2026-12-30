@@ -12,7 +12,8 @@
     "preview": "vite preview --host 127.0.0.1 --strictPort",
     "backend": "node --env-file-if-exists=.env backend/server.ts",
     "probe": "node --env-file-if-exists=.env backend/probe.ts",
-    "test": "node --test tests/*.test.ts",
+    "test": "node tests/run-tests.ts",
+    "test:historical": "node tests/run-tests.ts historical",
     "test:browser": "node tests/browser.mjs",
     "test:main": "node tests/main-ai-browser.mjs",
     "test:synthetic": "node tests/synthetic-browser.mjs"

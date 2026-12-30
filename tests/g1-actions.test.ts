@@ -1,11 +1,12 @@
+// @historical: G1/04B pinned input and reviewed metadata.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { testWorkspace } from './fixtures.ts';
+import { readFile, readdir, rm } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { readinessG1 } from '../backend/g1-live.ts';
 import { localOutfit } from '../src/outfit.ts';
 
-const rootPath = 'artifacts/visora-g1/offline';
 const env = { VISORA_G1_LAB: 'true', VISORA_G1_SESSION_ID: 'aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa', AI_API_KEY: 'offline-g1-canary-do-not-expose', AI_APPROVED_MODELS: 'cx/gpt-6.2-sol' };
 const visionId = 'cx/gpt-6.2-sol', imageId = 'cx/gpt-image-2';
 const vision = '/v1/chat/completions', image = '/v1/images/generations';
@@ -20,7 +21,7 @@ test('G1 bodyless action handshake: exact wire, persistent cap, faults, cancella
   const api = await import('../backend/g1-live.ts');
   assert.equal(typeof api.g1Actions, 'function', 'one-shot action guard not implemented');
   for (const mode of ['success-a', 'success-b', 'unsafe', 'inconsistent', 'unknown-key', 'secret-echo', 'refusal', 'wrong-model', 'bad-json', 'access', 'policy', 'quota', 'server-error', 'network', 'redirect', 'vision-timeout', 'image-timeout', 'vision-abort', 'reset', 'image-reset', 'bad-catalog-version', 'expired', 'bad-image', 'multiple-images', 'wrong-image-model', 'truncated', 'bad-dimensions', 'oversized'] as const) await t.test(mode, async () => {
-    const root = await mkdtemp(`${rootPath}/dispatch-test-`);
+    const root = await testWorkspace();
     const original = globalThis.fetch;
     const servers: ReturnType<typeof createServer>[] = [];
     const posts: { path: string; body: Record<string, unknown> }[] = [];

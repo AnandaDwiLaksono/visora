@@ -1,3 +1,4 @@
+// @historical: Pinned face and approved 04B PNG; must run without Node network permission.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { lstat, mkdir, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';

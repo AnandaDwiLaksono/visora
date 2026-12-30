@@ -24,11 +24,13 @@ for (const slot of ['hair','glasses','outfit','future10','future20']) {
   const png=await readFile(`${archive}/image-${slot}.png`);
   assert.equal(sha(png),JSON.parse(data).slots[slot].outputSha256);outputs[slot]=png.toString('base64');
 }
-const dir=`artifacts/visora-local-mvp/style-${randomUUID()}`;
-await mkdir(dir);console.log(dir);
+const studio=await readFile('public/studio-models.webp');
+assert.equal(sha(studio),'d902f9d9074b4543a500d11fdc7eedb7880635751d68f0e3ecf2a989ff1cb231');
+const dir=`artifacts/studio-v2/replay-${randomUUID()}`;
+await mkdir(dir,{recursive:true});console.log(dir);
 const profiles={
   T03:{gender:['Pria'],head:['Rambut terlihat'],goals:['Rambut','Outfit'],hair:['Comma hair'],target:['Pendek'],time:['<5 menit'],styles:['Formal'],fit:['Slim'],occasion:['Kantor']},
-  T04:{gender:['Wanita'],head:['Rambut terlihat'],goals:['Warna','Rambut'],expression:['Feminin'],length:['Panjang'],hair:['Layer lembut'],styles:['Elegan'],palette:['Pastel'],makeup:['Natural']},
+  T04:{gender:['Wanita'],head:['Rambut terlihat'],goals:['Warna','Rambut'],expression:['Feminin'],length:['Panjang'],hair:['Layer lembut'],styles:['Elegan'],palette:['Pastel']},
   T08:{gender:['Wanita'],head:['Hijab'],goals:['Hijab','Outfit','Kacamata'],veil:['Pashmina'],fabric:['Katun'],drape:['Menutup dada'],glasses:['Harian'],frame:['Persegi lembut'],frameColor:['Grafit'],styles:['Modest'],palette:['Pastel'],top:['Blus'],bottom:['Celana lebar'],fit:['Loose'],size:['XL']},
   T11:{expression:['Netral'],goals:['Gaya personal'],glasses:['Tidak']},
 };
@@ -51,7 +53,9 @@ const mock=async (url,init)=>{
   assert.equal(payload.image,reference);
   if(failure==='image') return new Response(null,{status:503});
   assert.ok(payload.prompt.includes(imageBrief(buildPlan(active,null,variant),slot)));
-  return Response.json({model:imageModel,data:[{b64_json:outputs[slot]}]});
+  const checks=Object.fromEntries(['subject','headCoverage','hairTexture','colors','eyewear','accessories','outfitCoverage','constraints'].map(k=>[k,k==='subject'?'mismatch':'not-visible']));
+  const review={slot,request:new Headers(init.headers).get('x-visora-style-request'),reference:sha(Buffer.from(reference.split(',')[1],'base64')),brief:sha(payload.prompt),output:sha(Buffer.from(outputs[slot],'base64')),checks};
+  return Response.json({model:imageModel,data:[{b64_json:outputs[slot]}]},{headers:{'x-visora-style-review':JSON.stringify(review)}});
 };
 let reference;
 globalThis.fetch=()=>{throw Error('Unexpected server fetch');};
@@ -94,24 +98,28 @@ try {
   await page.getByText(/Foto seluruh tubuh terpilih/).waitFor();await page.locator('.body-reference input[type=checkbox]').uncheck();
   assert.equal(await page.locator('.body-preview').count(),0);
   const next=()=>page.locator('[data-next]').click();
-  const set=async(key,val)=>page.locator(`input[name="${key}"][value="${val}"]`).check();
+  const set=async(key,val)=>{
+    const field=page.locator(`[name="${key}"]`).first();const details=field.locator('xpath=ancestor::details');
+    if(await details.count() && !await field.isVisible()) await details.locator('summary').click();
+    if(key==='frameColor')await field.selectOption(val);else await page.locator(`input[name="${key}"][value="${val}"]`).check();
+  };
   const report=page.locator('#report');
   for(const [id,p] of Object.entries(profiles)) {
     console.log(id);
-    if(id==='T04'||id==='T08'){
+    if(id!=='T03'){
       await button('Reset sesi').click();assert.equal(await report.count(),0);
-      const portrait=await page.evaluate(async({data,covered})=>{
+      const portrait=await page.evaluate(async({data,covered,masked})=>{
         const img=await createImageBitmap(new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type:'image/webp'}));
         const c=document.createElement('canvas');c.width=c.height=836;
-        const g=c.getContext('2d',{alpha:false});g.scale(2,2);g.translate(209,209);g.rotate(-10*Math.PI/180);g.translate(-209,-209);
-        g.drawImage(img,836,836,418,418,0,0,418,418);img.close();
+        const g=c.getContext('2d',{alpha:false});g.scale(2,2);g.translate(209,209);g.rotate((masked?-10:12)*Math.PI/180);g.translate(-209,-209);
+        g.drawImage(img,masked||covered?836:418,masked?836:0,418,418,0,0,418,418);img.close();
         // Occlusion stress test, not a generated hijab or a quality reference.
-        if(covered){g.beginPath();g.rect(0,0,418,418);g.ellipse(250,143,90,110,0,0,Math.PI*2);g.fillStyle='#474568';g.fill('evenodd');}
+        if(masked){g.beginPath();g.rect(0,0,418,418);g.ellipse(250,143,90,110,0,0,Math.PI*2);g.fillStyle='#474568';g.fill('evenodd');}
         return c.toDataURL().split(',')[1];
-      },{data:atlas.toString('base64'),covered:id==='T08'});
+      },{data:(id==='T11'?atlas:studio).toString('base64'),covered:id==='T08',masked:id==='T11'});
       await page.locator('#photo-permission').check();await page.locator('#photo').setInputFiles({name:'atlas.png',mimeType:'image/png',buffer:Buffer.from(portrait,'base64')});
     }
-    if(id!=='T11') await button('Lanjut ke kuis').click();else await page.getByRole('link',{name:'Ubah preferensi'}).click();
+    await button('Lanjut ke kuis').click();
     await page.setViewportSize({width:390,height:844});
     for(const [index,group] of pages(p).entries()){
       for(const key of group.keys){
@@ -124,15 +132,12 @@ try {
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if(id==='T08') await page.screenshot({path:`${dir}/quiz-${index}.png`,fullPage:true});await next();
     }
-    await next();
-    if(id!=='T11') {
-      await page.locator('.analysis-card .status[data-tone=error],.analysis-card a[href="/report"]').first().waitFor({timeout:45000});
-      assert.equal(await page.locator('.analysis-card .status[data-tone=error]').count(),0,await page.locator('.analysis-card .status').innerText());
-      await page.getByRole('link',{name:'Buka laporan'}).click();
-    }
+    await page.locator('.analysis-card .status[data-tone=error],#report').first().waitFor({timeout:45000});
+    assert.equal(await page.locator('.analysis-card .status[data-tone=error]').count(),0,await page.locator('body').innerText());
     await report.waitFor();assert.equal(posts.length,0);
-    const plan=buildPlan(p);assert.equal(await page.locator('#overview strong').first().innerText(),plan.cards[plan.primary].title);
-    for(const k of ['hair','glasses','outfit','grooming']) assert.equal(await page.locator(`#${k} h3`).innerText(),plan.cards[k].title);
+    const plan=buildPlan(p);assert.equal(await page.locator('#overview h1').innerText(),plan.cards[plan.primary].title);
+    const shown=['outfit','profile','grooming',...plan.slots.filter(x=>x==='hair'||x==='glasses')];
+    for(const k of shown)assert.equal(await page.locator(`#${k} :is(h1,h2)`).textContent(),plan.cards[k].title);
     for(const width of [390,1440]){
       await page.setViewportSize({width,height:width===390?844:900});await page.evaluate(()=>window.scrollTo(0,0));
       await page.screenshot({path:`${dir}/${id}-${width}.png`,fullPage:true,mask:[report.locator('canvas')],maskColor:'#dfe4f1'});
@@ -142,7 +147,7 @@ try {
     const text=execFileSync('pdftotext',['-enc','UTF-8',file,'-'],{encoding:'utf8'});
     assert.doesNotMatch(pdf.toString('latin1'),/\/Subtype\s*\/Image\b/);
     assert.doesNotMatch(text,/Izinkan|Simpan PDF|Analisis ulang|UUID|landmark|hanya foto sintetis|persetujuan|server komputer/i);
-    for(const k of ['hair','glasses','outfit','profile','grooming'])assert.ok(text.replace(/\s+/g,' ').includes(plan.cards[k].title),k);
+    for(const k of shown)assert.ok(text.replace(/\s+/g,' ').includes(plan.cards[k].title),k);
     assert.match(pdf.toString('latin1'),/\/MediaBox\s*\[0 0 59[45][.\d]* 84[12][.\d]*\]/);
     const sections=text.trim().split('\f');assert.ok(sections.every(s=>s.trim().length>100));
     summary.push({id,pages:sections.length,primary:plan.primary,sha:sha(pdf)});
@@ -157,7 +162,7 @@ try {
     }
   }
   const second=await ctx.newPage();await second.goto(origin+'/report');await second.locator('h1').waitFor();assert.equal(await second.locator('#report').count(),0);await second.close();
-  await page.getByRole('link',{name:'Ubah preferensi'}).click();await set('head','Hijab');await next();await set('goals','Hijab');await next();await set('veil','Pashmina');await set('drape','Menutup dada');await next();await next();await next();await set('glasses','Harian');await page.locator('[data-review]').click();await next();
+  await page.getByRole('link',{name:'Ubah preferensi'}).click();await set('head','Hijab');await set('goals','Hijab');await next();await next();await set('veil','Pashmina');await set('drape','Menutup dada');await set('glasses','Harian');await next();
   active={...profiles.T11,head:['Hijab'],goals:['Gaya personal','Hijab'],veil:['Pashmina'],drape:['Menutup dada'],glasses:['Harian']};
   const consent=page.getByRole('checkbox',{name:/Simulasikan persetujuan/}), grant=button('Izinkan satu analisis Vision');
   assert.equal(await grant.isDisabled(),true);await consent.check();await consent.uncheck();assert.equal(posts.length,0);
@@ -165,21 +170,22 @@ try {
   failure='timeout';await consent.check();await grant.click();await button('Batalkan permintaan').click();await page.locator('[role=alert]').waitFor();
   failure='';await consent.check();await grant.click();await page.getByText(/Rekomendasi siap/).waitFor();
   const aiPlan=buildPlan(active,null,variant);
-  assert.equal(await page.locator('#outfit h3').innerText(),aiPlan.cards.outfit.title);
+  assert.equal(await page.locator('#outfit h1').innerText(),aiPlan.cards.outfit.title);
   const simulated=await page.pdf({path:`${dir}/Visora-Simulasi.pdf`,format:'A4',preferCSSPageSize:true});
   const simulatedText=execFileSync('pdftotext',['-enc','UTF-8',`${dir}/Visora-Simulasi.pdf`,'-'],{encoding:'utf8'}).replace(/\s+/g,' ');
-  assert.ok(simulatedText.includes(aiPlan.cards.outfit.title));assert.match(simulatedText,/Pilihan simulasi Vision/);
+  assert.ok(simulatedText.includes(aiPlan.cards.outfit.title));assert.match(simulatedText,/Simulasi dengan panduan gaya/);
   assert.doesNotMatch(simulatedText,/Izinkan|Simpan PDF|hanya foto sintetis|persetujuan/i);
   assert.doesNotMatch(simulated.toString('latin1'),/\/Subtype\s*\/Image\b/);
-  for(slot of ['hair','glasses','outfit','future10','future20']){
+  // A male archive cannot establish a match for this covered reference. Never display it.
+  for(slot of ['hair','glasses','outfit','future10']){
+    await button(({hair:'Hijab',glasses:'Kacamata',outfit:'Outfit',future10:'Future Look'})[slot]).click();
     const section=page.locator(`[data-slot="${slot}"]`);
     if(slot==='glasses'){
-      failure='image';await section.locator('button').first().click();await page.locator('[role=alert]').waitFor();assert.equal(await page.locator('[data-slot=hair] img').count(),1);failure='';
+      failure='image';await section.locator('button').first().click();await page.locator('[role=alert]').waitFor();assert.equal(await report.locator('img').count(),0);failure='';
     }
-    await section.locator('button').first().click();await section.locator('img').waitFor();assert.match(await section.innerText(),/NOT VERIFIED/);
-    if(slot!=='hair') {await section.getByRole('button',{name:/Tidak sesuai/}).click();assert.equal(await section.locator('img').count(),0);}
+    await section.locator('button').first().click();await section.getByText(/tidak sesuai dan disembunyikan/).waitFor();assert.equal(await section.locator('img').count(),0);
   }
-  await page.locator('[data-slot=hair]').getByRole('button',{name:/Tidak sesuai/}).click();
+  assert.equal(await page.locator('[data-slot=future20] button').count(),0);
   assert.equal(await page.locator('[data-slot] img').count(),0);
   await button('Reset sesi').click();assert.equal(await report.count(),0);assert.deepEqual(errors,[]);
   const pdfPage=await browser.newPage();

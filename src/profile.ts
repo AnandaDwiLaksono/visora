@@ -10,16 +10,18 @@ const shoes='Sneakers|Loafers|Derby|Sandal|Flat shoes';
 const layers='Blazer|Kardigan|Jaket ringan';
 const items=`${tops}|Rok|Celana|${layers}|${shoes}`;
 const catalog = {
-  gender:ask('Gender Anda (opsional)','Pria|Wanita|Lainnya|Memilih tidak menjawab',undefined,'Hanya untuk ringkasan profil di perangkat. Tidak menentukan gaya, tidak dikirim ke AI.'),
-  expression:ask('Kesan yang ingin Anda tampilkan','Maskulin|Feminin|Netral|Kombinasi|Terbuka'),
+  gender:ask('Gender (opsional)','Pria|Wanita|Lainnya|Memilih tidak menjawab',undefined,'Hanya di profil lokal. Tidak menentukan gaya atau dikirim ke AI.'),
+  expression:ask('Kesan yang ingin kamu tampilkan','Maskulin|Feminin|Netral|Kombinasi|Terbuka'),
   head:ask('Bagaimana bagian kepala ditampilkan?','Rambut terlihat|Hijab|Tergantung aktivitas|Seperti foto|Lainnya',undefined,'Pilih rambut terlihat hanya untuk foto dengan rambut terbuka. Untuk aktivitas berbeda, panduan hijab tetap menjaga penutup pada foto.'),
-  goals:ask('Apa yang ingin Anda tingkatkan?','Rambut|Hijab|Warna|Kacamata|Outfit|Profesional|Lebih segar|Lebih rapi|Percaya diri|Gaya personal|Future Look',3,'Pilihan pertama menjadi prioritas. Pilih tampilan kepala yang sesuai untuk saran rambut atau hijab.'),
+  goals:ask('Fokus utama','Rambut|Hijab|Outfit|Warna|Kacamata|Lebih rapi|Profesional|Lebih segar|Percaya diri|Gaya personal',3,'Pilihan pertama jadi prioritas.'),
   occasion:ask('Aktivitas utama','Kuliah|Kantor|Lapangan|Harian|Bisnis|Acara formal|Hangout|Kencan|Olahraga|Acara khusus|Lainnya'),
   styles:ask('Gaya yang disukai','Kasual|Smart casual|Formal|Business casual|Minimalis|Klasik|Elegan|Streetwear|Sporty|Korean style|Modest|Edgy',2,'Smart casual: santai tetapi rapi. Modest: siluet tertutup. Edgy: aksen kontras.'),
   length:ask('Panjang saat ini',lengths), target:ask('Panjang tujuan',`${lengths}|Pertahankan`),
   texture:ask('Tekstur alami','Lurus|Bergelombang|Keriting|Keriting rapat|Tidak yakin'),
   hair:ask('Bentuk yang disukai','Belahan 60:40|Comma hair|Layer lembut|Poni tirai|Ikuti arah tumbuh'),
   hairAvoid:ask('Yang ingin dihindari','Memotong|Poni|Belahan samping',3),
+  cut:ask('Boleh mengubah potongan?','Boleh potong|Tidak mau potong'),
+  tie:ask('Perlu bisa diikat?','Bisa diikat'),
   veil:ask('Bentuk hijab','Segi empat|Pashmina|Instan|Khimar|Sport hijab'),
   drape:ask('Panjang penutup','Menutup leher|Menutup dada|Lebih panjang|Seperti foto'),
   fabric:ask('Bahan hijab','Voal|Katun|Jersey|Ceruty|Satin'), pattern:ask('Motif hijab','Polos|Motif kecil|Geometris'),
@@ -36,7 +38,7 @@ const catalog = {
   frame:ask('Bentuk bingkai','Persegi lembut|Bulat|Oval|Cat eye|Aviator'),
   thickness:ask('Ketebalan bingkai','Tipis|Sedang|Tebal'), frameColor:ask('Warna bingkai',colors),
   accessory:ask('Aksesori','Tanpa aksesori|Jam tangan|Tas selempang|Bros'),
-  care:ask('Rutinitas yang diminati','Perawatan pakaian|Alis|Janggut atau kumis|Rutinitas sederhana',2),
+  care:ask('Rutinitas yang diminati','Perawatan pakaian|Alis|Rutinitas sederhana',2),
   makeup:ask('Makeup','Tanpa makeup|Natural|Harian|Soft glam|Formal|Terbuka'),
   time:ask('Waktu menata diri','<5 menit|5–10 menit|10–20 menit|>20 menit'),
 };
@@ -50,18 +52,16 @@ export const profileSchema = z.strictObject(Object.fromEntries(Object.entries(fi
 export function pages(p:Profile) {
   const result:{title:string; note:string; keys:Field[]}[]=[];
   const add=(title:string,note:string,...keys:Field[])=>result.push({title,note,keys});
-  add('Gaya Anda, pilihan Anda','Semua jawaban opsional. Kosongkan jika belum tahu.','gender','expression','head');
-  add('Tentukan prioritas','Pilih sesuai kebutuhan saat ini, bukan apa yang biasanya Anda pakai.','goals','occasion','styles');
-  if (p.head?.[0]==='Rambut terlihat') add('Rambut yang mudah ditata','Tanpa pewarnaan atau perubahan permanen secara otomatis.','length','target','texture','hair','hairAvoid');
-  if (['Hijab','Tergantung aktivitas'].includes(p.head?.[0] ?? '')) add('Hijab untuk aktivitas Anda','Tidak perlu melepas hijab. Jika ragu, panjang mengikuti foto.','veil','drape','fabric','pattern');
-  add('Pilih siluet','Mulai dari kenyamanan. Detail pakaian bisa dilewati.','coverage','fit','comfort','avoid');
-  if (p.goals?.includes('Outfit') || p.goals?.includes('Profesional') || p.styles?.length || p.fit || p.coverage || p.avoid) {
-    const details:Field[]=['top']; if(p.top?.[0]!=='Dress') details.push('bottom');
-    add('Lengkapi kombinasi','Gunakan isi lemari Anda. Ukuran hanya acuan, bukan hasil pengukuran.',...details,'layer','shoes','size');
-  }
-  add('Warna untuk dicoba','Preferensi Anda, bukan penentuan undertone dari foto.','palette','favorite','reject');
-  add('Bingkai dan aksesori','Pilih Tidak bila tidak ingin saran kacamata.','glasses',...(['Harian','Untuk gaya'].includes(p.glasses?.[0] ?? '') ? ['frame','thickness','frameColor'] as const : []),'accessory');
-  add('Rutinitas sehari-hari','Pilih hanya yang Anda minati. Makeup tidak ditambahkan secara otomatis.','time','care','makeup');
+  add('Mau mulai dari mana?', 'Pilih satu fokus atau lewati. Kamu bisa mengubahnya setelah melihat hasil.', 'head','goals','gender','expression');
+  add('Untuk kegiatan apa?', 'Pilih yang paling mendekati harimu.', 'occasion','time','styles','palette','favorite','reject');
+  const details:Field[]=[];
+  if(p.head?.[0]==='Rambut terlihat') details.push('cut','length','tie','texture','hair','hairAvoid','target');
+  if(['Hijab','Tergantung aktivitas'].includes(p.head?.[0] ?? '')) details.push('drape','veil','fabric','pattern');
+  details.push('coverage','glasses');
+  if(['Harian','Untuk gaya'].includes(p.glasses?.[0] ?? '')) details.push('frame','thickness','frameColor');
+  details.push('layer','avoid','fit','comfort','top');
+  if(p.top?.[0]!=='Dress') details.push('bottom');
+  add('Apa yang perlu dijaga?', 'Isi hanya batas yang penting buat kamu.',...details,'shoes','size','accessory','care','makeup');
   return result;
 }
 export function normalize(input:Profile):Profile {
@@ -76,6 +76,9 @@ export function normalize(input:Profile):Profile {
 }
 export function conflicts(p:Profile) {
   const issues:string[]=[];
+  if(p.cut && p.hairAvoid?.includes('Memotong') && p.cut[0]==='Boleh potong') issues.push('Pilih satu batas potongan rambut.');
+  if(p.cut?.[0]==='Tidak mau potong' && !p.hairAvoid?.includes('Memotong')) return conflicts({...p,hairAvoid:[...p.hairAvoid ?? [],'Memotong']});
+  if(p.tie && p.target?.[0]==='Pendek') issues.push('Pilih panjang yang masih bisa diikat.');
   for (const key of ['top','bottom','layer','shoes'] as const) if(p.avoid?.some(item=>p[key]?.[0].startsWith(item))) issues.push(`${p[key]?.[0]} juga ingin dihindari. Ubah salah satu pilihan pakaian.`);
   if(p.avoid?.includes('Celana') && p.avoid.includes('Rok') && p.top?.[0]!=='Dress' && (p.top || p.avoid.includes('Dress'))) issues.push('Pilih dress atau izinkan salah satu bawahan.');
   if (p.reject?.some(color=>color===p.favorite?.[0] || color===p.frameColor?.[0])) issues.push('Warna favorit atau bingkai juga dihindari. Pilih warna lain.');

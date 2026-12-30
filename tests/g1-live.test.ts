@@ -1,7 +1,8 @@
+// @historical: G1/04B pinned input and reviewed metadata.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { testWorkspace } from './fixtures.ts';
+import { readdir, readFile, rm } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const canary = 'offline-g1-fake-key-never-use';
@@ -55,7 +56,7 @@ test('offline preflight verifies fixed fixture without network, key or reservati
 
 test('readiness issues only a redacted receipt after exact metadata checks; blockers never reserve', async () => {
   const { readinessG1 } = await load();
-  const root = await mkdtemp(resolve('artifacts/visora-g1/offline/readiness-test-'));
+  const root = await testWorkspace();
   try {
     for (const bad of [{ AI_API_KEY: '' }, { AI_FALLBACK_MODEL: 'other' }, { AI_BASE_URL: 'http://localhost:20129/v1' }, { AI_MODEL: 'gpt-6.2-sol' }, { VISORA_G0_LAB: 'true' }, { VITE_AI_API_KEY: canary }]) {
       await assert.rejects(readinessG1({ env: { ...env, ...bad }, root, request: async () => assert.fail('Blocked config must not use gateway') }), /blocked/);

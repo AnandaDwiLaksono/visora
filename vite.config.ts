@@ -73,6 +73,8 @@ export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions,
   if (g0 && (lab || hybrid)) throw new Error('Run G0 without other lab flags.');
   return {
     envDir: false as const, envPrefix: [],
+    // Keep bundled fonts on the same origin, as required by the preview CSP.
+    build: { assetsInlineLimit: 0 },
     define: { 'import.meta.env.VISORA_STYLE_MODE': JSON.stringify(styleMode ? 'offline' : false), 'import.meta.env.VISORA_MAIN_AI_STUB': JSON.stringify(mainAi || live || Boolean(personal)), 'import.meta.env.VISORA_MAIN_PERSONAL_TEST': JSON.stringify(Boolean(personal)), 'import.meta.env.VISORA_MAIN_LIVE_ID': JSON.stringify(liveId || ''), 'import.meta.env.VISORA_SYNTHETIC_LAB': JSON.stringify(lab), 'import.meta.env.VISORA_HYBRID_EXPERIMENT': JSON.stringify(hybrid), 'import.meta.env.VISORA_G0_LAB': JSON.stringify(g0), 'import.meta.env.VISORA_G1_LAB': JSON.stringify(g1) },
     plugins: [tailwindcss(), ...(mainAi ? [mainAiStub()] : []), ...(personal ? [mainAiStub(undefined, createPersonalTestAdapter(personal))] : []), ...(live ? [{ name: 'visora-main-synthetic-live', apply: 'serve', async configureServer(server) {
       if (server.config.server.host !== '127.0.0.1') throw Error('Live synthetic UAT requires loopback.');

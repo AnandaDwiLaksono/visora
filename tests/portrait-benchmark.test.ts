@@ -1,7 +1,9 @@
+// @historical: Pinned Stage 01 fictional input required even with mock transport.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { testWorkspace } from './fixtures.ts';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test, { type TestContext } from 'node:test';
 import { quadrantPng } from '../backend/fixture.ts';
@@ -38,7 +40,7 @@ const stub = `globalThis.fetch = async (url, init) => {
 async function workspace(t: TestContext, { changes, badResult, badPng, missingOutput }: {
   changes?: object | null; badResult?: boolean; badPng?: boolean; missingOutput?: boolean;
 } = {}) {
-  const cwd = await mkdtemp(resolve('artifacts/visora-portrait-test-'));
+  const cwd = await testWorkspace();
   t.after(() => rm(cwd, { recursive: true, force: true }));
   const path = (file: string) => join(cwd, file);
   await mkdir(join(path(faceFixture), '..'), { recursive: true });

@@ -15,10 +15,12 @@ type Choice = keyof typeof options;
 const choices = Object.fromEntries(Object.entries(options).map(([key,values])=>[key,z.enum(values).optional()])) as unknown as {[K in Choice]:z.ZodOptional<z.ZodType<typeof options[K][number]>>};
 const draftSchema=z.strictObject({...choices,age:z.int().min(18).max(125).optional(),height:z.number().positive().max(300).optional(),weight:z.number().positive().max(700).optional(),limits:z.string().trim().max(240).optional()});
 export type Intake=z.infer<typeof draftSchema>;
+export const bare=(p:Intake)=>p.hijab==='Tidak'||p.gender==='Pria';
 export const covered=(p:Intake)=>p.hijab==='Ya'||p.hijab==='Tergantung aktivitas';
 export const eyewear=(p:Intake)=>!!p.glasses&&p.glasses!=='Tidak'&&!/(tanpa|hindari|tidak (?:mau|pakai|ingin)) kacamata/i.test(p.limits??'');
 export function normalizeIntake(input:Intake){
   const p={...input};
+  if(p.gender==='Pria') delete p.hijab;
   if(covered(p)){delete p.texture;delete p.length;delete p.density;} else delete p.coverage;
   if(p.length==='Tidak terlihat'){delete p.texture;delete p.density;}
   if(p.gender==='Pria') delete p.makeup;

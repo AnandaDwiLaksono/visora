@@ -13,3 +13,4 @@ public/generated/
 artifacts/
 *.md
 !README.md
+!AGENTS.md

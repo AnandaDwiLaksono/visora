@@ -70,7 +70,9 @@
   border: 1px solid var(--iq-line);
   border-radius: 16px;
 }
-.intake-quiz .iq-inset legend { padding-inline: 6px; margin: 0; }
+.intake-quiz .iq-inset > legend { padding-inline: 6px; margin: 0; }
+.intake-quiz .iq-inset .iq-group { margin-bottom: 14px; }
+.intake-quiz .iq-inset .iq-group legend { font-size: 16px; margin-bottom: 8px; }
 .intake-quiz .iq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
 .intake-quiz .iq-profile { grid-template-columns: minmax(116px, .6fr) minmax(0, 1fr); }
 .intake-quiz .iq-field { display: grid; min-width: 0; grid-auto-rows: min-content; gap: 5px; align-content: end; }

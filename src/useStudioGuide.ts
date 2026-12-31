@@ -6,12 +6,12 @@ import {guideSchema,slotSchema,type Evidence,type Intake,type Slot} from './stud
 import {imagePrompt,validateGuide} from './guide-validation';
 
 const analysis=z.strictObject({...binding,guide:guideSchema});
-const visual=z.strictObject({...binding,slot:slotSchema,head:z.int(),look:z.int(),brief:z.string().max(6000),output:binding.reference,png:z.base64().max(5334000)});
+const visual=z.strictObject({...binding,slot:slotSchema,head:z.int(),look:z.int(),brief:z.string().max(6000),output:binding.reference,png:z.base64().max(8000000)});
 const send=(body:object,signal?:AbortSignal)=>fetch('/_visora/studio-v3',{method:'POST',headers:{'Content-Type':'application/json','x-visora-intent':'studio-v3'},credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'same-origin',body:JSON.stringify(body),signal,keepalive:!signal});
 export const keyFor=(slot:Slot,head:number,look:number)=>`${slot}:${head}:${look}`;
 
 export function useStudioGuide(profile:Intake,evidence:Evidence,photo?:HTMLCanvasElement,body?:HTMLCanvasElement){
-  const enabled=Boolean(import.meta.env.VISORA_STUDIO_TEST&&photo&&profile.age&&profile.age>=18);
+  const enabled=Boolean((import.meta.env.VISORA_STUDIO_TEST||import.meta.env.VISORA_STUDIO_LIVE)&&photo&&profile.age&&profile.age>=18);
   const [result,setResult]=useState<z.infer<typeof analysis>>();
   const [busy,setBusy]=useState<Slot|'vision'>(), [error,setError]=useState('');
   const [remaining,setRemaining]=useState(maxImages);
@@ -35,7 +35,7 @@ export function useStudioGuide(profile:Intake,evidence:Evidence,photo?:HTMLCanva
   async function request(slot:'vision'|Slot,head=0,look=0){
     if(!enabled||!photo||active.current||(slot==='vision'?attempted:!result||remaining<=0))return;
     const ctrl=active.current=new AbortController();
-    const signal=AbortSignal.any([ctrl.signal,AbortSignal.timeout(slot==='vision'?65000:130000)]);
+    const signal=AbortSignal.any([ctrl.signal,AbortSignal.timeout(slot==='vision'?160000:130000)]);
     setBusy(slot);setError('');
     try{
       if(slot==='vision'){
@@ -65,7 +65,7 @@ export function useStudioGuide(profile:Intake,evidence:Evidence,photo?:HTMLCanva
     }catch{
       if(active.current===ctrl){
         if(slot==='vision')clear();
-        setError(slot==='vision'?'Panduan uji tidak dapat digunakan. Panduan lokal tetap tersedia.':'Ilustrasi tidak dapat digunakan. Permintaan tetap dihitung.');
+        setError(slot==='vision'?'Panduan AI tidak dapat digunakan. Yang tampil adalah panduan lokal. Pilih “Analisis ulang” untuk mencoba lagi.':'Ilustrasi tidak dapat digunakan. Permintaan tetap dihitung.');
       }
     }finally{if(active.current===ctrl){setBusy(undefined);active.current=null;}}
   }

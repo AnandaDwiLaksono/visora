@@ -24,6 +24,17 @@ const strands = [
   'M21 7c-6 0-7 7-2 8s6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9',
 ];
 
+// Hair end points: ears, shoulders, below shoulders, hidden.
+const lengths = ['M22 22c0-16 24-16 24 0', 'M22 40V22c0-16 24-16 24 0v18', 'M18 53V22c0-20 32-20 32 0v31'];
+
+function LengthExample({ index }: { index: number }) {
+  return <svg aria-hidden="true" viewBox="0 0 68 54" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" focusable="false">
+    <circle cx="34" cy="22" r="9" opacity=".45" />
+    <path d="M14 53c2-12 10-17 20-17s18 5 20 17" opacity=".45" />
+    <path d={lengths[index] ?? 'M22 22c0-16 24-16 24 0'} strokeWidth="3" strokeDasharray={index < lengths.length ? undefined : '1 6'} />
+  </svg>;
+}
+
 function TextureExample({ index }: { index: number }) {
   return <svg aria-hidden="true" viewBox="0 0 68 54" fill="none" focusable="false">
     {index < strands.length
@@ -99,13 +110,13 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
     </label>;
   }
 
-  function cards<K extends 'gender' | 'texture'>(key: K, label: string) {
-    const illustrated = key === 'texture';
+  function cards<K extends 'gender' | 'texture' | 'length'>(key: K, label: string) {
+    const Example = key === 'texture' ? TextureExample : key === 'length' ? LengthExample : undefined;
     return <fieldset className="iq-group">
       <legend>{label}</legend>
-      <div className={`iq-cards${illustrated ? ' iq-textures' : ''}`}>
+      <div className={`iq-cards${key === 'texture' ? ' iq-textures' : ''}`}>
         {choices[key].map((option, index) => <label className="iq-choice" key={option}>
-          {illustrated && <TextureExample index={index} />}
+          {Example && <Example index={index} />}
           <span><input type="radio" name={key} value={option} checked={p[key] === option} onChange={() => update(key, option)} />{option}</span>
         </label>)}
       </div>
@@ -126,7 +137,7 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
         {cards('gender', 'Apa gendermu?')}
         <div className="iq-grid iq-profile">
           {number('age')}
-          {select('hijab', p.gender === 'Wanita' ? 'Apakah kamu biasa memakai hijab?' : 'Hijab dalam keseharianmu', 'Opsional')}
+          {p.gender !== 'Pria' && select('hijab', p.gender === 'Wanita' ? 'Apakah kamu biasa memakai hijab?' : 'Hijab dalam keseharianmu', 'Opsional')}
         </div>
         <fieldset className="iq-group iq-inset">
           <legend>Ukuran tubuh <small>Opsional</small></legend>
@@ -137,10 +148,8 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
         {covered(p) ? select('coverage', 'Seberapa panjang cakupan hijabmu?', 'Pilih cakupan yang biasa kamu pakai.') : <>
           <fieldset className="iq-group iq-inset">
             <legend>Rambut saat ini</legend>
-            <div className="iq-grid">
-              {select('length', 'Panjang rambut')}
-              {p.length !== 'Tidak terlihat' && select('density', 'Kepadatan rambut', 'Seberapa rapat rambut tumbuh di kulit kepala, bukan tebal tiap helai.')}
-            </div>
+            {cards('length', 'Panjang rambut')}
+            {p.length !== 'Tidak terlihat' && select('density', 'Kepadatan rambut', 'Seberapa rapat rambut tumbuh di kulit kepala, bukan tebal tiap helai.')}
           </fieldset>
           {p.length !== 'Tidak terlihat' && cards('texture', 'Seperti apa tekstur rambut alamimu?')}
         </>}

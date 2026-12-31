@@ -2,15 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import type { Plugin } from 'vite';
 import { z } from 'zod';
-import { imagePrompt, validateGuide } from '../src/guide-validation.ts';
+import { guideRules, imagePrompt, validateGuide } from '../src/guide-validation.ts';
 import { evidenceSchema, guideSchema, intakeSchema, slotSchema } from '../src/studio-v3.ts';
 import type { Guide, Intake } from '../src/studio-v3.ts';
 import { createImageFixtureAdapter, imageModel } from './image-provider.ts';
 import { cleanPng } from './main-ai-personal.ts';
 import { readBody } from './main-ai-stub.ts';
 import { sha256 } from './outfit-review.ts';
-import { aiConfig, complete, gateway, visionModel } from './provider.ts';
-import type { Message } from './provider.ts';
+import { aiConfig, complete, gateway, ProviderError, visionModel } from './provider.ts';
+import type { AIConfig, Message } from './provider.ts';
 
 const ttl = 15 * 60_000, maxSessions = 8, maxIds = 128, maxImages = 5;
 const faceLimit = 2_000_000, bodyLimit = 9_000_000;
@@ -74,12 +74,27 @@ async function cancellable<T>(signal: AbortSignal, work: () => Promise<T>) {
   finally { signal.removeEventListener('abort', stop); }
 }
 
-// Only an explicitly injected, trusted offline test transport. No environment configuration or live fallback.
+// Offline test adapter: only an explicitly injected transport, no environment configuration.
 export function studioV3(request: typeof fetch): Plugin {
   if (typeof request !== 'function' || request === globalThis.fetch) throw Error('Offline transport required');
-  const config = aiConfig({ AI_API_KEY: 'visora-offline-test-placeholder', AI_APPROVED_MODELS: visionModel, AI_TIMEOUT_MS: '60000' });
+  return studio(aiConfig({ AI_API_KEY: 'visora-offline-test-placeholder', AI_APPROVED_MODELS: visionModel, AI_TIMEOUT_MS: '60000' }), request, false);
+}
+
+// Live adapter: backend environment only. The key never leaves this process except to the loopback gateway.
+export function studioV3Live(env: Record<string, string | undefined>, request: typeof fetch = fetch): Plugin {
+  const config = aiConfig({ ...env, AI_TIMEOUT_MS: '60000' });
+  if ((env.AI_IMAGE_MODEL || imageModel) !== imageModel || (env.AI_IMAGE_BASE_URL || gateway) !== gateway) throw new ProviderError('configuration');
+  // A full structured guide can outlast the probe default; do not discard a paid response early.
+  return studio({ ...config, timeout: 150_000 }, request, true);
+}
+
+function studio(config: AIConfig, request: typeof fetch, live: boolean): Plugin {
+  // Server-side diagnostics only: static rule/transport codes, never photos, answers or provider bodies.
+  const note = (stage: string, error: unknown) => {
+    if (live) console.warn('[visora-ai]', stage, error instanceof ProviderError ? `${error.code} ${error.status ?? ''}` : error instanceof Error ? error.message.slice(0, 80) : 'aborted');
+  };
   const transport: typeof fetch = async (target, init) => {
-    if (init?.method !== 'POST' || ![`${gateway}/chat/completions`, `${gateway}/images/generations`].includes(String(target))) throw Error('Offline route required');
+    if (init?.method !== 'POST' || ![`${gateway}/chat/completions`, `${gateway}/images/generations`].includes(String(target))) throw Error('Route not allowed');
     init.signal?.throwIfAborted();
     const response = await request(target, init);
     if (init.signal?.aborted) {
@@ -145,7 +160,7 @@ export function studioV3(request: typeof fetch): Plugin {
         clear(id);
         return respond(200, { cleared: true });
       }
-      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(input.action === 'vision' ? 60_000 : 120_000)]);
+      const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(input.action === 'vision' ? config.timeout : 120_000)]);
       const stale = (run: Run) => runs.get(id) !== run || Date.now() >= run.expires;
       const revokeOnDisconnect = () => { if (runs.get(id)?.pending === controller) clear(id); };
       if (input.action === 'vision') {
@@ -164,12 +179,13 @@ export function studioV3(request: typeof fetch): Plugin {
         try {
           const content: Exclude<Message['content'], string> = [{ type: 'text', text: JSON.stringify({ profile, evidence }) }];
           for (const bytes of [run.face, run.body]) if (bytes) content.push({ type: 'image_url', image_url: { url: `data:image/png;base64,${bytes.toString('base64')}` } });
-          const { data } = await cancellable(signal, () => complete(config, [{ role: 'system', content: instructions }, { role: 'user', content }], guideSchema, signal, transport));
+          const { data } = await cancellable(signal, () => complete(config, [{ role: 'system', content: `${instructions}\nAturan wajib untuk sesi ini:\n${guideRules(profile, evidence).map(rule => `- ${rule}`).join('\n')}` }, { role: 'user', content }], guideSchema, signal, transport));
           signal.throwIfAborted();
           if (stale(run) || JSON.stringify(data).includes(config.key)) throw Error('Invalid guide');
           run.guide = validateGuide(data, profile, evidence);
           return respond(200, { session: input.session, recommendation, reference, guide: run.guide });
-        } catch {
+        } catch (error) {
+          note('vision', error);
           const cancelled = signal.aborted;
           if (runs.get(id) === run) clear(id);
           return respond(cancelled ? 504 : 502);
@@ -195,7 +211,7 @@ export function studioV3(request: typeof fetch): Plugin {
         });
         try {
           signal.throwIfAborted();
-          if (stale(run) || raw.length > 4_000_000 || raw.includes(config.key)) throw Error('Image');
+          if (stale(run) || raw.length > 6_000_000 || raw.includes(config.key)) throw Error('Image');
           const png = raster(raw, 2048);
           try {
             const output = sha256(png);
@@ -204,7 +220,7 @@ export function studioV3(request: typeof fetch): Plugin {
             return respond(200, { session: input.session, recommendation, reference, slot, head, look, png: png.toString('base64'), output, brief });
           } finally { png.fill(0); }
         } finally { raw.fill(0); }
-      } catch { return respond(signal.aborted ? 504 : 502); }
+      } catch (error) { note('image', error); return respond(signal.aborted ? 504 : 502); }
       finally {
         controller.signal.removeEventListener('abort', revokeOnDisconnect);
         run.pending = undefined;

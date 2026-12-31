@@ -15,7 +15,7 @@ export function StudioHome({sample=false}:{sample?:boolean}) {
   return <section className="showroom">
     {!sample && <div className="opening"><div><p className="eyebrow">Studio gaya personal</p><h1 tabIndex={-1}>Gaya yang cocok <em>untuk harimu.</em></h1>
       <p>Mulai dari satu foto. Dapatkan cara menata rambut atau hijab, memadukan warna dan memilih pakaian sesuai waktumu.</p>
-      <a className="primary" href="/upload">Mulai analisis <span aria-hidden="true">→</span></a><small>Mode lokal · Foto tetap di perangkat · Untuk usia 18+</small></div>
+      <a className="primary" href="/upload">Mulai analisis <span aria-hidden="true">→</span></a><small>{import.meta.env.VISORA_STUDIO_LIVE?'AI aktif · Foto dikirim hanya setelah izinmu':'Mode lokal · Foto tetap di perangkat'} · Untuk usia 18+</small></div>
       <div><div className="triptych">{examples.map(([name],i)=><button key={name} aria-pressed={i===index} onClick={()=>{setIndex(i);setTab(0);document.getElementById('example')?.focus();}}><Model index={i}/>{name}</button>)}</div><small>Ilustrasi AI · Tiga model fiktif. Pilih untuk melihat contoh.</small></div>
     </div>}
     <div id="example" tabIndex={-1}>

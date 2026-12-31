@@ -1,4 +1,4 @@
-import {covered, eyewear, type Evidence, type Guide, type Intake} from './studio-v3.ts';
+import {bare, covered, eyewear, type Evidence, type Guide, type Intake} from './studio-v3.ts';
 
 type Advice = NonNullable<Guide['eyewear']>;
 type Look = Guide['looks'][number];
@@ -284,7 +284,7 @@ export function localGuide(p: Intake, e: Evidence): Guide {
   const glasses = eyewear(p);
   const cap = prepCap(p);
   const avoid = restrictions(p);
-  const headType = covered(p) ? 'hijab' : (p.hijab === 'Tidak'||p.length||p.texture) && p.length !== 'Tidak terlihat' ? 'hair' : 'none';
+  const headType = covered(p) ? 'hijab' : (bare(p)||p.length||p.texture) && p.length !== 'Tidak terlihat' ? 'hair' : 'none';
   const heads = headType === 'hijab' ? hijabIdeas(p, glasses, cap, avoid) : headType === 'hair' ? hairIdeas(p, glasses, cap) : [];
   const looks = outfits(p, avoid);
   const contour = shape && {

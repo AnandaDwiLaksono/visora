@@ -3,12 +3,12 @@ import type {Intake} from './studio-v3.ts';
 // Fictional intake answers, not measurements or traits inferred from portraits.
 export const examples: Record<string, Intake> = {
   A: {
-    gender: 'Pria', age: 27, height: 174, weight: 70, hijab: 'Tidak',
+    gender: 'Pria', age: 27, height: 174, weight: 70,
     texture: 'Bergelombang', density: 'Sedang', length: 'Pendek', glasses: 'Setiap hari', beard: 'Tidak',
     job: 'Pekerja kantoran', environment: 'Indoor ber-AC', dress: 'Semi-formal', activity: 'Lebih banyak duduk', time: '5–15 menit',
   },
   B: {
-    gender: 'Pria', age: 35, height: 181, weight: 84, hijab: 'Tidak',
+    gender: 'Pria', age: 35, height: 181, weight: 84,
     texture: 'Keriting', density: 'Tebal', length: 'Pendek', glasses: 'Tidak', beard: 'Janggut',
     job: 'Pekerja lapangan', environment: 'Outdoor', dress: 'Seragam', activity: 'Sangat aktif', time: 'Kurang dari 5 menit',
   },
@@ -33,7 +33,7 @@ export const examples: Record<string, Intake> = {
     job: 'Pekerja kantoran', environment: 'Indoor ber-AC', dress: 'Formal', activity: 'Lebih banyak duduk', time: '15–30 menit',
   },
   G: {
-    gender: 'Pria', age: 22, height: 167, weight: 58, hijab: 'Tidak',
+    gender: 'Pria', age: 22, height: 167, weight: 58,
     texture: 'Lurus', density: 'Sedang', length: 'Pendek', glasses: 'Tidak', beard: 'Tidak',
     job: 'Mahasiswa', environment: 'Kombinasi indoor dan outdoor', dress: 'Kasual', activity: 'Cukup aktif', time: '5–15 menit',
     limits: 'Anggaran terbatas; utamakan pakaian yang sudah ada.',

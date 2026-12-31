@@ -47,6 +47,7 @@ export function App() {
   const [context,setContext]=useState<Intake>({}), [intake,setIntake]=useState<Intake>({});
   const replay=Boolean(import.meta.env.VISORA_STYLE_MODE);
   const legacy = Boolean(import.meta.env.VISORA_MAIN_AI_STUB);
+  const aiLive = Boolean(import.meta.env.VISORA_STUDIO_LIVE);
   const firstPaint = useRef(true);
   const input = useRef<HTMLInputElement>(null);
   const image = useRef<Photo | null>(null), engine = useRef<Worker | null>(null);
@@ -207,7 +208,7 @@ export function App() {
   return <div className={legacy ? `baseline experience${step >= 0 ? ' studio-flow' : ''}` : 'atelier'} onClick={navigate}>
     <a className="skip" href="#main">Lewati ke konten</a>
     {!legacy ? <header className="mast"><a href="/" aria-label="Visora, beranda"><img width="124" src="/design-baseline/brand-1.svg" alt="Visora"/></a>
-      {step<0 ? <a href={route==='/'?'/sample-report':'/'}>{route==='/'?'Contoh hasil':'Beranda'}</a> : <><span>{import.meta.env.VISORA_STUDIO_TEST?'Uji sintetis · Offline':'Studio gaya'}</span>{permission && <button onClick={reset}>Reset sesi</button>}</>}
+      {step<0 ? <a href={route==='/'?'/sample-report':'/'}>{route==='/'?'Contoh hasil':'Beranda'}</a> : <><span>{import.meta.env.VISORA_STUDIO_TEST?'Uji sintetis · Offline':aiLive?'Studio gaya · AI personal':'Studio gaya'}</span>{permission && <button onClick={reset}>Reset sesi</button>}</>}
     </header> : <header className="nav"><div className="container nav-inner">
       <a href="/" aria-label="Visora, beranda"><img className="logo" src="/design-baseline/brand-1.svg" alt="Visora"/></a>
       <nav className="main-links" aria-label="Navigasi utama"><a href="/#features">Fitur</a><a href="/#how">Cara kerja</a><a href="/#faq">FAQ</a></nav>
@@ -232,14 +233,14 @@ export function App() {
           <h2>{photo?'Foto pilihanmu':'Pilih dari perangkat'}</h2>
           {photo && <PhotoPreview source={photo.canvas} className="preview" label="Pratinjau foto terpilih"/>}
           <div className="picker">
-            <label className="permission"><input id="photo-permission" type="checkbox" checked={permission} onChange={e => e.target.checked ? setPermission(true) : clear()}/> {import.meta.env.VISORA_STUDIO_TEST?'Hanya foto sintetis dewasa untuk uji lokal. Jangan gunakan foto pribadi.':!legacy&&!replay?'Saya berusia 18+ dan berhak menggunakan foto orang dewasa ini untuk analisis lokal.':'Ini foto saya, atau saya punya izin eksplisit dari pemiliknya untuk analisis lokal.'}</label>
+            <label className="permission"><input id="photo-permission" type="checkbox" checked={permission} onChange={e => e.target.checked ? setPermission(true) : clear()}/> {import.meta.env.VISORA_STUDIO_TEST?'Hanya foto sintetis dewasa untuk uji lokal. Jangan gunakan foto pribadi.':aiLive?'Saya berusia 18+ dan ini foto saya sendiri. Pemeriksaan awal di perangkat; pengiriman ke AI meminta izin terpisah.':!legacy&&!replay?'Saya berusia 18+ dan berhak menggunakan foto orang dewasa ini untuk analisis lokal.':'Ini foto saya, atau saya punya izin eksplisit dari pemiliknya untuk analisis lokal.'}</label>
             <input className="sr-only" id="photo" ref={input} type="file" accept="image/jpeg,image/png" disabled={!permission} onChange={select} aria-label="Pilih foto" aria-describedby="photo-format" aria-invalid={tone === 'error' || undefined}/>
             <label className="choose" htmlFor="photo"><img src="/design-baseline/brand-2.svg" alt="" width="36" height="36"/><strong>Pilih foto</strong><span>{photo ? 'Ganti foto yang dipilih' : permission ? 'Buka galeri atau file' : 'Centang izin terlebih dahulu'}</span></label>
             <p id="photo-format">JPEG atau PNG · Maksimal 10 MB · <span>Min. 320 px per sisi</span></p>
             </div>
             {photo && <details className="outfit-profile body-reference"><summary>Foto seluruh tubuh <span>Opsional</span></summary>
             <div className="outfit-profile-inner"><p>Pilih foto dari kepala sampai sepatu. Foto wajah saja sudah cukup.</p>
-              <label className="permission"><input type="checkbox" checked={bodyConsent} onChange={e => e.target.checked ? setBodyConsent(true) : clearBody()}/> Izinkan penggunaan lokal foto seluruh tubuh sebagai referensi visual outfit. Foto tidak dikirim ke AI.</label>
+              <label className="permission"><input type="checkbox" checked={bodyConsent} onChange={e => e.target.checked ? setBodyConsent(true) : clearBody()}/> Izinkan penggunaan lokal foto seluruh tubuh sebagai referensi visual outfit. {aiLive?'Foto hanya dikirim ke AI setelah izin terpisah.':'Foto tidak dikirim ke AI.'}</label>
               {body && <PhotoPreview source={body.canvas} className="body-preview" label="Pratinjau foto seluruh tubuh"/>}
               <div className="picker">
                 <input className="sr-only" id="body-photo" ref={bodyInput} type="file" accept="image/jpeg,image/png" aria-label={body ? 'Ganti foto seluruh tubuh' : 'Pilih foto seluruh tubuh'} aria-describedby="photo-format" disabled={!bodyConsent} onChange={selectBody}/>

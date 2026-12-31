@@ -8,7 +8,7 @@ import { g1Conflict, g1Enabled, g1Plugin } from './backend/g1-live.ts';
 import type { G1Options } from './backend/g1-live.ts';
 import { mainAiStub } from './backend/main-ai-stub.ts';
 import { styleSession } from './backend/style-session.ts';
-import { studioV3 } from './backend/studio-v3.ts';
+import { studioV3, studioV3Live } from './backend/studio-v3.ts';
 import { createMainLiveAdapter } from './backend/main-ai-live.ts';
 import type { MainLiveOptions } from './backend/main-ai-live.ts';
 import { createPersonalTestAdapter } from './backend/main-ai-personal.ts';
@@ -55,7 +55,7 @@ function syntheticLab(): Plugin {
     },
   };
 }
-export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions, personalTestTransport?: typeof fetch, styleTest?: typeof fetch, studioTest?: typeof fetch) => ({ command, isPreview }: ConfigEnv) => {
+export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions, personalTestTransport?: typeof fetch, styleTest?: typeof fetch, studioTest?: typeof fetch, studioEnv: Record<string, string | undefined> = process.env, studioRequest: typeof fetch = fetch) => ({ command, mode, isPreview }: ConfigEnv) => {
   const lab = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && process.env.VISORA_SYNTHETIC_LAB === 'true';
   const hybrid = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && process.env.VISORA_HYBRID_EXPERIMENT === 'true';
   const g0 = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && process.env.VISORA_G0_LAB === 'true';
@@ -68,7 +68,10 @@ export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions,
   if (styleMode && (personal || live || mainAi || lab || hybrid || g0 || g1 || styleTest === fetch)) throw Error('Isolate style testing with a mock transport.');
   const studio = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && !!studioTest;
   if (studio && (styleMode || personal || live || mainAi || lab || hybrid || g0 || g1 || studioTest === fetch)) throw Error('Use an isolated Studio test transport.');
-  const restricted = Boolean(g1 || mainAi || live || personal || styleMode || studio);
+  // Studio V3 AI is opt-in via `npm run dev:ai` only; never in preview or a production build.
+  const studioAi = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && mode === 'ai';
+  if (studioAi && (studio || styleMode || personal || live || mainAi || lab || hybrid || g0 || g1)) throw Error('Run Studio AI without test or lab flags.');
+  const restricted = Boolean(g1 || mainAi || live || personal || styleMode || studio || studioAi);
   if (live && (mainAi || lab || hybrid || g0 || g1)) throw new Error('Run main synthetic live without other flags.');
   const liveId = live && process.env.VISORA_MAIN_LIVE_RUN_ID;
   if (mainAi && (lab || hybrid || g0 || g1)) throw new Error('Run the main AI stub without lab flags.');
@@ -78,8 +81,8 @@ export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions,
     envDir: false as const, envPrefix: [],
     // Keep bundled fonts on the same origin, as required by the preview CSP.
     build: { assetsInlineLimit: 0 },
-    define: { 'import.meta.env.VISORA_STUDIO_TEST': JSON.stringify(studio), 'import.meta.env.VISORA_STYLE_MODE': JSON.stringify(styleMode ? 'offline' : false), 'import.meta.env.VISORA_MAIN_AI_STUB': JSON.stringify(mainAi || live || Boolean(personal)), 'import.meta.env.VISORA_MAIN_PERSONAL_TEST': JSON.stringify(Boolean(personal)), 'import.meta.env.VISORA_MAIN_LIVE_ID': JSON.stringify(liveId || ''), 'import.meta.env.VISORA_SYNTHETIC_LAB': JSON.stringify(lab), 'import.meta.env.VISORA_HYBRID_EXPERIMENT': JSON.stringify(hybrid), 'import.meta.env.VISORA_G0_LAB': JSON.stringify(g0), 'import.meta.env.VISORA_G1_LAB': JSON.stringify(g1) },
-    plugins: [tailwindcss(), ...(studio ? [studioV3(studioTest!)] : []), ...(mainAi ? [mainAiStub()] : []), ...(personal ? [mainAiStub(undefined, createPersonalTestAdapter(personal))] : []), ...(live ? [{ name: 'visora-main-synthetic-live', apply: 'serve', async configureServer(server) {
+    define: { 'import.meta.env.VISORA_STUDIO_TEST': JSON.stringify(studio), 'import.meta.env.VISORA_STUDIO_LIVE': JSON.stringify(studioAi), 'import.meta.env.VISORA_STYLE_MODE': JSON.stringify(styleMode ? 'offline' : false), 'import.meta.env.VISORA_MAIN_AI_STUB': JSON.stringify(mainAi || live || Boolean(personal)), 'import.meta.env.VISORA_MAIN_PERSONAL_TEST': JSON.stringify(Boolean(personal)), 'import.meta.env.VISORA_MAIN_LIVE_ID': JSON.stringify(liveId || ''), 'import.meta.env.VISORA_SYNTHETIC_LAB': JSON.stringify(lab), 'import.meta.env.VISORA_HYBRID_EXPERIMENT': JSON.stringify(hybrid), 'import.meta.env.VISORA_G0_LAB': JSON.stringify(g0), 'import.meta.env.VISORA_G1_LAB': JSON.stringify(g1) },
+    plugins: [tailwindcss(), ...(studio ? [studioV3(studioTest!)] : []), ...(studioAi ? [studioV3Live(studioEnv, studioRequest)] : []), ...(mainAi ? [mainAiStub()] : []), ...(personal ? [mainAiStub(undefined, createPersonalTestAdapter(personal))] : []), ...(live ? [{ name: 'visora-main-synthetic-live', apply: 'serve', async configureServer(server) {
       if (server.config.server.host !== '127.0.0.1') throw Error('Live synthetic UAT requires loopback.');
       try { const plugin = mainAiStub(await createMainLiveAdapter(liveOptions)); if (typeof plugin.configureServer === 'function') await plugin.configureServer.call(this, server); }
       catch { throw Error('Main synthetic live blocked: verify approval, readiness, and environment.'); }
@@ -94,7 +97,7 @@ export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions,
         } catch { res.writeHead(404).end(); }
       });
     } } satisfies Plugin] : [])],
-    server: { ...(restricted && { cors: false as const }), headers: { ...securityHeaders, 'Content-Security-Policy': securityHeaders['Content-Security-Policy'].replace("style-src 'self'", "style-src 'self' 'unsafe-inline'").replace("img-src 'self'", restricted ? "img-src 'self' blob:" : "img-src 'self'") }, fs: { deny: ['.env','.env.*','*.{crt,pem}','**/.git/**','**/experiments/**','**/knowledge/**','**/backend/**','**/Visora-Brand-Kit/**', '**/artifacts/**', ...(restricted ? ['**/tests/**','**/scripts/**','**/vite.config.ts'] : [])] } },
+    server: { ...(restricted && { cors: false as const }), watch: { ignored: ['**/artifacts/**', '**/knowledge/**'] }, headers: { ...securityHeaders, 'Content-Security-Policy': securityHeaders['Content-Security-Policy'].replace("style-src 'self'", "style-src 'self' 'unsafe-inline'").replace("img-src 'self'", restricted ? "img-src 'self' blob:" : "img-src 'self'") }, fs: { deny: ['.env','.env.*','*.{crt,pem}','**/.git/**','**/experiments/**','**/knowledge/**','**/backend/**','**/Visora-Brand-Kit/**', '**/artifacts/**', ...(restricted ? ['**/tests/**','**/scripts/**','**/vite.config.ts'] : [])] } },
     preview: { headers: securityHeaders },
   };
 };

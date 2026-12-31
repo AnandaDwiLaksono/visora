@@ -1,5 +1,21 @@
 # Visora — pengembangan lokal
 
+## Studio V3 · AI Personal Stylist
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+cp .env.example .env   # isi AI_API_KEY lewat editor lokal; jangan commit
+npm run dev:ai         # http://127.0.0.1:5173/upload
+```
+
+- `dev:ai`: AI live lewat gateway lokal `http://localhost:20128/v1` (Vision `cx/gpt-6.2-sol`, Image `cx/gpt-image-2`). Dev server loopback saja; preview dan build produksi tidak memuat adapter AI.
+- `npm run dev`: tanpa AI, panduan lokal cadangan berlabel.
+- Alur: foto, kuis 3 tahap, izin satu analisis, lalu Full Glow Up. Setiap gambar meminta izin terpisah, maksimum 5 per sesi. Kemiripan hasil tidak diperiksa otomatis di aplikasi; pengguna bisa menyembunyikan gambar yang tidak sesuai.
+- Uji: `npm test`, `npm run typecheck`, `npm run build`, lalu `node tests/v3-ai-browser.mjs` (tiga profil sintetis, gateway tiruan, perlu Chrome dan `npm run assets`).
+- Uji live, memakai kuota: `node --env-file=.env tests/v3-ai-browser.mjs --live` (9 request: 3 Vision, 3 Image, 3 semantic match). `--only=man|woman|hijab` untuk satu profil.
+
+Bagian di bawah adalah riwayat tahap sebelumnya.
+
 ## Local MVP · Functional First
 
 Aplikasi utama berjalan lokal: `npm run dev -- --port 5177` → `http://127.0.0.1:5177/`. Upload, TF.js, rekomendasi lokal, report, reset, re-analysis dan PDF tidak memerlukan 9Router. Untuk fixture review, set `VISORA_MAIN_AI_STUB=true` di proses dev saja; Vision dan lima Image meminta izin masing-masing. Semua hasil AI mode ini fiktif, tidak memakai foto pengguna.

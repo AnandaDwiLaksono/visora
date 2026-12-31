@@ -9,5 +9,5 @@ test('V3 rejects minors, extraneous styling answers and stale branches',async()=
   assert.ok(!intakeSchema.safeParse({hairStyle:'Side part'}).success);
   assert.ok(!intakeSchema.safeParse({hijab:'Ya',texture:'Lurus'}).success);
   assert.deepEqual(normalizeIntake({hijab:'Ya',texture:'Lurus',length:'Pendek'}),{hijab:'Ya'});
-  assert.deepEqual(normalizeIntake({gender:'Pria',hijab:'Tidak',coverage:'Menutup dada',makeup:'Sesekali'}),{gender:'Pria',hijab:'Tidak'});
+  assert.deepEqual(normalizeIntake({gender:'Pria',hijab:'Tidak',coverage:'Menutup dada',makeup:'Sesekali'}),{gender:'Pria'});
 });

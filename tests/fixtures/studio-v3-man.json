@@ -1,0 +1,143 @@
+{
+  "summary": "Untuk kantor semi-formal ber-AC: blazer ringan, celana nyaman saat duduk, sapuan rambut rendah. Pertahankan bingkai tipis untuk pemakaian harian.",
+  "changes": [
+    "Coba belahan samping dengan volume lebih rendah; target 7 menit.",
+    "Cek pinggang dan kelim celana kantor saat duduk, lalu saat berdiri.",
+    "Uji biru dongker, putih gading, dan hijau zaitun dari isi lemari sebelum belanja."
+  ],
+  "observed": [
+    "Rambut tampak bergelombang, disapu ke samping, dengan bagian depan terangkat.",
+    "Bingkai tipis berwarna perak, bersudut landai.",
+    "Wajah difoto sedikit menyamping."
+  ],
+  "estimates": [
+    "Dalam foto, bagian depan rambut tampak lebih bervolume daripada sisi.",
+    "Sudut foto dapat mengubah perbandingan lebar dahi dan rahang."
+  ],
+  "unknown": [
+    "Geometri wajah belum pasti dari satu sudut.",
+    "Cahaya foto belum terverifikasi.",
+    "Kelim celana dan jatuh luaran tidak terlihat di foto seluruh badan."
+  ],
+  "face": "Sapuan rendah menjaga dahi tetap terbuka tanpa menambah tinggi di depan. Rapikan sisi di sekitar tangkai kacamata agar mudah dipasang.",
+  "colors": [
+    {
+      "name": "Biru dongker",
+      "hex": "#25354D"
+    },
+    {
+      "name": "Putih gading",
+      "hex": "#F2E9D8"
+    },
+    {
+      "name": "Hijau zaitun",
+      "hex": "#686E46"
+    }
+  ],
+  "colorTip": "Dekat jendela tanpa matahari langsung, pegang tiap kain di bawah dagu. Pertahankan posisi dan cahaya; bandingkan bayangan di wajah dan kontras dengan bingkai.",
+  "headType": "hair",
+  "heads": [
+    {
+      "name": "Belah samping rendah",
+      "why": "Menjaga gelombang terlihat tanpa jambul tinggi.",
+      "how": "Saat lembap, bentuk belahan dengan jari. Sapu poni menyamping dan tekan akar depan dengan telapak.",
+      "alternative": "Tanpa produk, tahan sapuan dengan telapak selama rambut mengering.",
+      "brief": "Belahan samping tegas, poni menyapu menjauhi belahan, volume depan jauh lebih rendah daripada foto.",
+      "fit": "7 menit sebelum kerja. Gelombang pendek berkepadatan sedang tetap terlihat; sisi rapi di sekitar tangkai.",
+      "minutes": 7,
+      "maintenance": "Basahi tipis bagian depan untuk menata ulang.",
+      "instructions": "Minta sisi dirapikan dengan gunting, terutama di atas telinga. Sisakan gelombang di atas untuk sapuan rendah."
+    },
+    {
+      "name": "Poni gelombang maju",
+      "why": "Mengubah arah rambut tanpa perlu mengangkat akar.",
+      "how": "Remas rambut lembap dari ujung, lalu arahkan poni ke depan dengan jari.",
+      "alternative": "Gunakan air saja; biarkan kering sendiri.",
+      "brief": "Poni bergelombang maju di atas alis, tanpa garis belahan jelas, sisi dekat kepala.",
+      "fit": "5 menit untuk pagi sibuk. Rambut pendek berkepadatan sedang mudah dipisah; poni berhenti di atas bingkai.",
+      "minutes": 5,
+      "maintenance": "Rapikan ujung saat poni mulai menyentuh bingkai.",
+      "instructions": "Minta ujung depan dipotong bertahap mengikuti gelombang, dengan batas di atas alis saat kering."
+    },
+    {
+      "name": "Sisir balik bertekstur",
+      "why": "Membuka dahi sambil mempertahankan lekuk gelombang.",
+      "how": "Dorong rambut lembap ke belakang dengan jari. Keringkan dengan angin rendah searah sapuan.",
+      "alternative": "Tanpa pengering, sisir dengan jari dan tahan beberapa detik di pangkal.",
+      "brief": "Gelombang mengarah ke belakang tanpa belahan tegas, dahi terbuka, volume sedang di bagian atas.",
+      "fit": "12 menit untuk hari kantor. Gelombang pendek berkepadatan sedang membentuk alur tanpa menyentuh bingkai.",
+      "minutes": 12,
+      "maintenance": "Lembapkan ujung bila alur mulai pecah.",
+      "instructions": "Minta bagian atas tetap cukup untuk disisir balik. Tipiskan ujung seperlunya tanpa menipiskan pangkal."
+    }
+  ],
+  "eyewear": {
+    "name": "Bingkai perak tipis",
+    "why": "Garis tipis memberi batas yang jelas tanpa menutup alis.",
+    "how": "Pakai bingkai saat menata sisi rambut; cek apakah tangkai menekan saat dipakai duduk.",
+    "alternative": "Pertahankan bingkai sekarang. Jika longgar atau menekan, minta penyetelan di optik.",
+    "brief": "Bingkai logam perak tipis berbentuk persegi panjang dengan sudut membulat."
+  },
+  "looks": [
+    {
+      "name": "Kantor semi-formal",
+      "why": "Blazer ringan memberi struktur tanpa lapisan tebal di ruang ber-AC.",
+      "how": "Masukkan kemeja. Buka kancing blazer saat duduk.",
+      "alternative": "Pakai padanan dari lemari; atur kelim dengan lipatan ke dalam sebelum memutuskan permak.",
+      "brief": "Blazer dongker jatuh lurus, kerah gading terlihat, lipit celana abu-abu tegas, loafer cokelat berprofil rendah.",
+      "top": "Kemeja putih gading",
+      "bottom": "Celana lipit abu-abu arang",
+      "outer": "Blazer biru dongker tanpa pelapis penuh",
+      "shoes": "Loafer cokelat tua",
+      "accessories": "Ikat pinggang cokelat tua",
+      "colors": "Biru dongker, abu-abu arang, putih gading, cokelat tua.",
+      "fit": "Cek pinggang saat duduk. Saat berdiri, kelim cukup menyentuh punggung sepatu.",
+      "fabric": "Kemeja poplin katun, celana wol tropis, blazer tenun ringan.",
+      "weather": "Lapisan ringan untuk AC; lepas blazer saat perjalanan panas."
+    },
+    {
+      "name": "Harian santai",
+      "why": "Polo dan chino lebih santai; kardigan tipis mudah dilepas.",
+      "how": "Pakai polo di luar celana; biarkan kardigan terbuka.",
+      "alternative": "Gunakan polo, chino, dan kardigan yang sudah dimiliki; lipat manset sekali.",
+      "brief": "Kardigan abu-abu terbuka, kerah polo zaitun terlihat, chino krem lurus, sepatu kanvas putih.",
+      "top": "Polo hijau zaitun",
+      "bottom": "Chino krem",
+      "outer": "Kardigan abu-abu muda",
+      "shoes": "Sepatu kanvas putih",
+      "accessories": "Tas selempang hitam",
+      "colors": "Krem, abu-abu muda, hijau zaitun, putih, hitam.",
+      "fit": "Polo tidak tertarik saat duduk; chino menyisakan ruang untuk menekuk lutut.",
+      "fabric": "Polo katun piqué, chino twill ringan, kardigan rajut katun tipis.",
+      "weather": "Rajut tipis untuk ruang sejuk; lepas saat terik."
+    },
+    {
+      "name": "Akhir pekan ringan",
+      "why": "Kaus dan celana pendek memberi ruang gerak; kemeja luar mudah dibuka.",
+      "how": "Biarkan kemeja luar terbuka. Gulung lengan sampai bawah siku.",
+      "alternative": "Manfaatkan kemeja, kaus, dan celana pendek dari lemari; cukup ubah gulungan lengan.",
+      "brief": "Kemeja luar biru muda terbuka, kaus putih polos, celana pendek zaitun di atas lutut, sandal hitam bertali.",
+      "top": "Kaus putih",
+      "bottom": "Celana pendek hijau zaitun",
+      "outer": "Kemeja luar biru muda",
+      "shoes": "Sandal hitam bertali",
+      "accessories": "Tas jinjing krem",
+      "colors": "Biru muda, hijau zaitun, putih, krem, hitam.",
+      "fit": "Pilih kelim sedikit di atas lutut dan tali sandal yang tidak bergeser saat berjalan.",
+      "fabric": "Kaus jersey katun, kemeja campuran linen, celana ripstop ringan.",
+      "weather": "Kain ringan untuk cuaca panas lembap; lepas lapisan luar saat terik."
+    }
+  ],
+  "grooming": {
+    "name": "Rutinitas singkat",
+    "why": "Merapikan rambut dan bingkai tanpa menambah banyak langkah.",
+    "how": "Lap bingkai dengan kain mikrofiber. Jika ingin tetap tanpa janggut, cukur seperlunya.",
+    "alternative": "Untuk rambut, pakai air dan jari tanpa menambah produk.",
+    "brief": "Sisi rambut rapi, bingkai bersih, garis pipi dan dagu terlihat."
+  },
+  "plan": {
+    "today": "Tata belah samping 7 menit. Uji tiga kain dalam cahaya yang sama.",
+    "week": "Pakai paduan kantor sehari. Catat kenyamanan pinggang saat duduk, kelim saat berdiri, dan suhu dengan blazer.",
+    "month": "Pertahankan paduan terpakai. Biaya tambahan hanya jika perlu: rapikan potongan rambut atau permak kelim yang menumpuk."
+  }
+}

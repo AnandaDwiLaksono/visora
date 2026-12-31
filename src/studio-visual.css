@@ -3,10 +3,14 @@
 .atelier .sv-heading h3{font:400 clamp(25px,3vw,34px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:4px 0 8px;color:var(--ink)}
 .atelier .sv-heading p,.atelier .sv-consent p,.atelier .sv-review p{font-size:15px}
 .atelier .sv-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.atelier .studio-visual[data-layout=result] .sv-pair{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);align-items:start}
+.atelier .studio-visual[data-layout=result] .sv-pair figure:first-child .sv-image{aspect-ratio:auto}
+.atelier .studio-visual[data-layout=result] .sv-pair figure:last-child .sv-image{aspect-ratio:2/3;max-height:76vh}
+.atelier .sv-state{font-size:14px;font-weight:600;color:#545c70;border:1px dashed #b3b6c0;border-radius:12px;padding:12px 14px}
+.atelier .sv-state[data-state=failed],.atelier .sv-state[data-state=rejected]{color:var(--ink);border-style:solid}
 .atelier .studio-visual .sv-pair figure{width:100%;max-width:none;margin:0;min-width:0;text-align:left}
 .atelier .studio-visual .sv-pair figcaption{margin:7px 0 0}
 .atelier .studio-visual .sv-image{display:block;width:100%;height:auto;aspect-ratio:3/4;max-height:42vh;object-fit:contain;background:#eeeae4;border-radius:12px;margin:0;box-sizing:border-box}
-.atelier .studio-visual .sv-placeholder{display:grid;place-content:center;text-align:center;padding:8px;color:#545c70;font-size:14px;border:1px dashed #b3b6c0}
 .atelier .studio-visual .enlarge{border-radius:12px}
 .atelier .studio-visual .enlarge span{inset:auto 6px 6px auto;padding:3px 9px;font-size:12px}
 .atelier .studio-visual .sv-slider{display:grid;gap:6px}
@@ -22,7 +26,10 @@
 .atelier .studio-visual .sv-status:not(:empty){font-size:15px;font-weight:650}
 .atelier .studio-visual .sv-dialog{width:min(94vw,760px);max-width:calc(100% - 24px);box-sizing:border-box}
 .atelier .studio-visual .sv-dialog .sv-image{aspect-ratio:auto;max-height:72vh}
-@media (max-width:359px){
+@media (max-width:640px){
+  .atelier .studio-visual[data-layout=result] .sv-pair{grid-template-columns:minmax(0,1fr)}
+  .atelier .studio-visual[data-layout=result] .sv-pair figure:last-child{order:-1}
+  .atelier .studio-visual[data-layout=result] .sv-pair figure:first-child{width:40%}
 }
 @media print{
   .atelier .studio-visual{display:none!important}

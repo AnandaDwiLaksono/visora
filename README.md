@@ -12,6 +12,7 @@ npm run dev:ai         # http://127.0.0.1:5173/upload
 - `npm run dev`: tanpa AI, panduan lokal cadangan berlabel.
 - Alur: foto, kuis 3 tahap, izin satu analisis, lalu Full Glow Up. Setiap gambar meminta izin terpisah, maksimum 5 per sesi. Kemiripan hasil tidak diperiksa otomatis di aplikasi; pengguna bisa menyembunyikan gambar yang tidak sesuai.
 - Uji: `npm test`, `npm run typecheck`, `npm run build`, lalu `node tests/v3-ai-browser.mjs` (tiga profil sintetis, gateway tiruan, perlu Chrome dan `npm run assets`).
+- Replay offline run arsip di UI mode live (tanpa inference, perlu folder bukti lokal dan `pdftotext`): `node tests/v3-refine-browser.mjs artifacts/studio-v3/live-<id>`. Fixture rekomendasi: `tests/fixtures/studio-v3-*.json`.
 - Uji live, memakai kuota: `node --env-file=.env tests/v3-ai-browser.mjs --live` (9 request: 3 Vision, 3 Image, 3 semantic match). `--only=man|woman|hijab` untuk satu profil.
 
 Bagian di bawah adalah riwayat tahap sebelumnya.

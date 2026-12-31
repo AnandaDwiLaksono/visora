@@ -1,5 +1,7 @@
 .atelier .personal-guide{--serif:Georgia,serif;--accent:var(--blue);--soft:#eef1fa;padding:clamp(24px,4vw,52px) 0}
 .atelier .personal-guide .editorial{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:clamp(32px,6vw,76px);align-items:start;margin-top:24px}
+@media screen{.atelier .personal-guide:has([data-focus=result]){max-width:900px;margin-inline:auto}.atelier .personal-guide .editorial[data-focus=result]{display:flex;flex-direction:column;align-items:stretch}.atelier .personal-guide .editorial[data-focus=result] aside{order:2}}
+.atelier .personal-guide .verdict{font-size:14px;font-weight:600;color:var(--blue);margin:0}
 .atelier .personal-guide .reference{display:block;width:100%;max-height:42vh;object-fit:contain}
 .atelier .personal-guide dialog canvas{max-width:min(80vw,620px);max-height:78vh;object-fit:contain}
 .atelier .personal-guide .report-menu{display:flex;flex-wrap:wrap;gap:0 20px;border-block:1px solid var(--line);padding:8px 0;margin-bottom:24px}

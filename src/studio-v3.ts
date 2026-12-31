@@ -33,12 +33,14 @@ export type Evidence=z.infer<typeof evidenceSchema>;
 const text=z.string().trim().min(3).max(450);
 const notes=z.array(text).max(6);
 const advice={name:text,why:text,how:text,alternative:text,brief:text};
-const head=z.strictObject({...advice,fit:text,minutes:z.int().positive().max(90),maintenance:text,instructions:text});
+// Optional so archived guides stay valid. 'keep' = what the photo already shows suits the user.
+const action=z.enum(['keep','change']).optional();
+const head=z.strictObject({...advice,action,fit:text,minutes:z.int().positive().max(90),maintenance:text,instructions:text});
 const look=z.strictObject({...advice,top:text,bottom:text,outer:text.nullable(),shoes:text,accessories:text,colors:text,fit:text,fabric:text,weather:text});
 export const guideSchema=z.strictObject({
   summary:text,changes:z.array(text).length(3),observed:notes,estimates:notes,unknown:notes.min(1),
   face:text,colors:z.array(z.strictObject({name:text,hex:z.string().regex(/^#[a-fA-F0-9]{6}$/)})).length(3),colorTip:text,
-  headType:z.enum(['hair','hijab','none']),heads:z.array(head).max(3),eyewear:z.strictObject(advice).nullable(),
+  headType:z.enum(['hair','hijab','none']),heads:z.array(head).max(3),eyewear:z.strictObject({...advice,action}).nullable(),
   looks:z.array(look).length(3),grooming:z.strictObject(advice),plan:z.strictObject({today:text,week:text,month:text})
 });
 export type Guide=z.infer<typeof guideSchema>;

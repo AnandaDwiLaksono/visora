@@ -1,0 +1,143 @@
+{
+  "summary": "Utamakan paduan kantor semi-formal yang nyaman saat duduk di ruang ber-AC. Tiga tatanan menutup dada bisa dibuat dalam 6–10 menit, menyisakan waktu untuk rutinitas lain.",
+  "changes": [
+    "Ratakan lipatan di pelipis agar tangkai kacamata tidak menjepit kain.",
+    "Uji kelonggaran pinggang dan jatuh kelim sambil duduk, lalu berdiri dengan sepatu yang akan dipakai.",
+    "Pakai blazer ringan untuk ruang ber-AC. Uji tiga warna pada atasan sebelum membeli."
+  ],
+  "observed": [
+    "Wajah terlihat dari sudut serong.",
+    "Lipatan bertumpuk di satu sisi wajah; sisi lain tampak lebih rata.",
+    "Bingkai kacamata tidak terlihat pada foto."
+  ],
+  "estimates": [
+    "Sudut serong dapat membuat satu sisi wajah tampak lebih lebar dalam foto."
+  ],
+  "unknown": [
+    "Bentuk wajah belum pasti; foto serong tidak cukup untuk menentukannya.",
+    "Pencahayaan foto belum terverifikasi.",
+    "Ukuran dan posisi bingkai yang dipakai sehari-hari belum diketahui.",
+    "Tidak ada foto seluruh badan untuk memeriksa jatuh pakaian."
+  ],
+  "face": "Ratakan satu lipatan di tiap pelipis. Cek dari depan dengan kacamata harian: tepi kain tidak mendorong bingkai saat menoleh.",
+  "colors": [
+    {
+      "name": "Biru tinta",
+      "hex": "#24354A"
+    },
+    {
+      "name": "Putih gading",
+      "hex": "#F1E9DA"
+    },
+    {
+      "name": "Hijau zaitun",
+      "hex": "#68734F"
+    }
+  ],
+  "colorTip": "Dekatkan tiga atasan ke dagu bergantian di satu titik dekat jendela. Pertahankan arah wajah dan jarak. Pilih warna yang paling disukai di cahaya itu, lalu cek ulang di kantor.",
+  "headType": "hijab",
+  "heads": [
+    {
+      "name": "Segi empat panel rata",
+      "why": "Lipatan tipis di pelipis memberi ruang untuk tangkai kacamata.",
+      "how": "Lipat diagonal, samakan kedua ujung, lalu bentangkan panel depan hingga menutup dada.",
+      "alternative": "Pakai segi empat yang sudah ada; cukup haluskan lipatan di pelipis.",
+      "brief": "Satu lipatan tipis per sisi, volume di pelipis lebih pipih daripada di foto, panel taupe katun voal jatuh rata menutup dada.",
+      "fit": "Voal tipis mudah diratakan dalam 7 menit. Panel depan tidak banyak bertumpuk saat duduk; tangkai kacamata punya ruang di pelipis.",
+      "minutes": 7,
+      "maintenance": "Angin-anginkan setelah dipakai. Setrika suhu rendah menurut label.",
+      "instructions": "Lipat diagonal. Sematkan di bawah dagu. Bentangkan kedua ujung menutup dada, lalu sematkan sudutnya ke bahu agar panel tidak bergeser."
+    },
+    {
+      "name": "Pashmina sapuan menyilang",
+      "why": "Garis diagonal memberi variasi tanpa menumpuk kain di kedua pelipis.",
+      "how": "Sapukan ujung yang lebih panjang ke bahu seberang. Bentangkan sisanya menutup dada.",
+      "alternative": "Gunakan pashmina yang sudah ada; lebarkan sapuan depan, bukan tambah lilitan.",
+      "brief": "Pashmina biru tinta berbahan krep matte, satu sapuan diagonal ke bahu, panel berlipat lembut menutup dada.",
+      "fit": "Krep bertekstur membantu lipatan bertahan saat duduk. Sisakan ruang tangkai kacamata; waktu penataan sekitar 10 menit.",
+      "minutes": 10,
+      "maintenance": "Gantung agar lipatan tidak menetap. Ikuti label saat mencuci.",
+      "instructions": "Buat satu ujung lebih panjang. Sematkan di bawah dagu. Bawa ujung panjang ke bahu seberang, sematkan, lalu lebarkan lapisan depan hingga menutup dada."
+    },
+    {
+      "name": "Segi empat dua panel lurus",
+      "why": "Dua panel sejajar memberi garis vertikal tanpa sapuan silang.",
+      "how": "Turunkan kedua ujung dari bahu, lalu tumpangkan tepinya di tengah hingga menutup dada.",
+      "alternative": "Gunakan segi empat yang sama dengan gaya pertama; luruskan kedua panel depan.",
+      "brief": "Voal katun hijau zaitun dengan dua lipatan vertikal simetris, tepi bertumpuk tipis di tengah, kain jatuh menutup dada.",
+      "fit": "Voal ringan mudah diluruskan dalam 6 menit. Panel tidak dililit saat duduk; tangkai kacamata tetap mudah dijangkau.",
+      "minutes": 6,
+      "maintenance": "Simpan mendatar agar lipatan tengah tidak berbekas.",
+      "instructions": "Lipat diagonal dan sematkan di bawah dagu. Turunkan kedua ujung, tumpangkan tepinya hingga menutup dada, lalu sematkan pada pertemuan kedua panel."
+    }
+  ],
+  "eyewear": {
+    "name": "Bingkai segi empat lembut",
+    "why": "Sudut lembut memberi garis tegas tanpa menambah detail di sekitar mata.",
+    "how": "Cek tangkai saat menoleh dan duduk. Pastikan kain tidak mendorong bingkai turun atau menekan pelipis.",
+    "alternative": "Pertahankan bingkai harian. Ratakan lipatan kain di jalur tangkai.",
+    "brief": "Bingkai cokelat tua berbahan asetat matte, segi empat dengan sudut membulat."
+  },
+  "looks": [
+    {
+      "name": "Kantor ber-AC",
+      "why": "Blazer ringan menjaga kesan semi-formal; celana lurus memberi ruang gerak saat duduk.",
+      "how": "Masukkan blus dengan sedikit kelonggaran di pinggang. Pakai blazer tanpa mengancingkannya saat duduk.",
+      "alternative": "Gunakan blus kantor yang sudah ada; rapikan ujungnya agar tidak bertumpuk di pinggang.",
+      "brief": "Blazer biru tinta berbahu rapi, blus putih gading berpermukaan halus, celana biru tinta berpotongan lurus, loafer dan tas hitam.",
+      "top": "Blus putih gading",
+      "bottom": "Celana lurus biru tinta",
+      "outer": "Blazer biru tinta",
+      "shoes": "Loafer hitam",
+      "accessories": "Tas kerja hitam",
+      "colors": "Biru tinta, putih gading, hitam",
+      "fit": "Cek pinggang saat duduk. Saat berdiri, kelim celana mendekati punggung sepatu tanpa menumpuk.",
+      "fabric": "Blus katun poplin, celana keper ringan, blazer berlapis sebagian.",
+      "weather": "Blazer ringan untuk ruang ber-AC; bawa di tangan saat perjalanan terik."
+    },
+    {
+      "name": "Harian berlapis tipis",
+      "why": "Kardigan tipis mudah dibawa; rok A memberi ruang langkah.",
+      "how": "Biarkan kardigan terbuka. Ratakan pinggang kaus agar tidak menggumpal di bawah rok.",
+      "alternative": "Pakai kardigan yang sudah ada; lipat manset sekali agar rapi.",
+      "brief": "Kaus putih gading, rok A hijau zaitun, kardigan krem bertekstur halus, sepatu datar cokelat tua, tas kanvas cokelat tua.",
+      "top": "Kaus lengan panjang putih gading",
+      "bottom": "Rok A hijau zaitun",
+      "outer": "Kardigan krem",
+      "shoes": "Sepatu datar cokelat tua",
+      "accessories": "Tas kanvas cokelat tua",
+      "colors": "Hijau zaitun, krem, putih gading, cokelat tua",
+      "fit": "Uji langkah di tangga. Kelim rok tidak tersangkut sepatu; lengan kardigan berhenti di pergelangan.",
+      "fabric": "Kaus katun, rok keper tipis, kardigan rajut katun halus.",
+      "weather": "Rajut tipis untuk perpindahan dari luar yang lembap ke ruangan sejuk."
+    },
+    {
+      "name": "Akhir pekan tanpa luaran",
+      "why": "Kemeja longgar dan celana lebar memberi ruang gerak tanpa lapisan tambahan.",
+      "how": "Biarkan kemeja jatuh bebas. Cek kelim celana dengan sepatu terpasang.",
+      "alternative": "Pakai kemeja longgar dari lemari; rapikan kerah dan manset.",
+      "brief": "Kemeja hijau zaitun bertekstur linen, celana lebar krem, sepatu kanvas putih gading, tas selempang biru tinta.",
+      "top": "Kemeja lengan panjang hijau zaitun",
+      "bottom": "Celana lebar krem",
+      "outer": null,
+      "shoes": "Sepatu kanvas putih gading",
+      "accessories": "Tas selempang biru tinta",
+      "colors": "Krem, hijau zaitun, putih gading, biru tinta",
+      "fit": "Cek tarikan kemeja saat meraih ke depan. Kelim celana tidak menyapu lantai.",
+      "fabric": "Kemeja campuran linen-katun, celana katun ringan, sepatu kanvas.",
+      "weather": "Kain ringan tanpa luaran untuk siang panas dan lembap."
+    }
+  ],
+  "grooming": {
+    "name": "Rutinitas ringkas",
+    "why": "Merapikan pakaian dan membersihkan kacamata cukup untuk sehari-hari; riasan tetap sesekali.",
+    "how": "Lap kacamata dengan mikrofiber. Rapikan manset dan kerah. Saat ingin berdandan, gunakan pewarna bibir tipis yang sudah dimiliki.",
+    "alternative": "Lewati riasan; fokus pada bingkai bersih dan manset rata.",
+    "brief": "Bingkai bersih, kerah rata, manset rapi, warna bibir lembut."
+  },
+  "plan": {
+    "today": "Coba panel rata dengan kacamata harian. Uji celana kantor sambil duduk. Targetkan siap dalam 15–30 menit.",
+    "week": "Rakit tiga paduan dari lemari. Bandingkan tiga warna di cahaya yang sama. Catat lipatan yang paling stabil di kantor.",
+    "month": "Ulangi paduan yang paling sering terpakai. Biaya opsional: permak kelim jika tetap menumpuk; minta taksiran sebelum setuju."
+  }
+}

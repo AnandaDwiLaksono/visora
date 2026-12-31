@@ -96,18 +96,45 @@ test('single category prompts carry only their own change', () => {
   assert.doesNotMatch(covered, /Preserve all existing coverings/);
 });
 
-test('semantic match reports a mismatch from the three inputs and fails closed', async () => {
-  let content: unknown[] = [];
+test('semantic match passes only when every applicable detail is verified', async () => {
   const config = { base: new URL('http://localhost:20128/v1'), key, model: visionModel, timeout: 1000 };
-  const checks = { identity: 'match', head: 'mismatch', coverage: 'not_applicable', eyewear: 'match', items: 'match', colors: 'match', artifacts: 'match', unrequested: 'match' };
-  const input = { reference: Buffer.from(png(1), 'base64'), output: Buffer.from(png(2), 'base64'), brief: 'Head styling only' };
-  const result = await matchVisual(config, input, undefined, async (_target, init) => {
+  const profile = normalizeIntake(examples.A), guide = localGuide(profile, evidence);
+  const input = { reference: Buffer.from(png(1), 'base64'), output: Buffer.from(png(2), 'base64'),
+    guide, profile, slot: 'glow' as const, head: 0, look: 0, prompt: 'PROMPT-AKTUAL' };
+  const all = { identity: 'match', head: 'match', coverage: 'not_applicable', eyewear: 'match', items: 'match', colors: 'match', artifacts: 'match', unrequested: 'match' };
+  let content: { text?: string }[] = [];
+  const run = (change: object) => matchVisual(config, input, undefined, async (_target, init) => {
     content = JSON.parse(String(init?.body)).messages[1].content;
-    return reply({ checks, notes: 'Tatanan tidak berubah.' });
+    return reply({ checks: { ...all, ...change }, notes: 'Catatan.' });
   });
-  assert.equal(result.pass, false);
+  assert.equal((await run({})).verdict, 'match');
   assert.equal(content.length, 3);
+  for (const part of ['PROMPT-AKTUAL', guide.heads[0].name, guide.looks[0].shoes]) assert.ok(content[0].text!.includes(part), part);
+  for (const key of ['identity', 'head', 'eyewear', 'items', 'colors'])
+    for (const value of ['unverified', 'not_applicable']) {
+      const result = await run({ [key]: value });
+      assert.deepEqual([result.pass, result.verdict, result.unverified], [false, 'unverified', [key]], `${key} ${value}`);
+    }
+  assert.equal((await run({ head: 'mismatch', items: 'unverified' })).verdict, 'mismatch');
+  const covered = normalizeIntake(examples.D);
+  const veiled = await matchVisual(config, { ...input, profile: covered, guide: localGuide(covered, evidence) }, undefined,
+    async () => reply({ checks: all, notes: 'x' }));
+  assert.deepEqual(veiled.unverified, ['coverage']);
   await assert.rejects(matchVisual(config, input, undefined, async () => reply({ checks: {}, notes: 'x' })));
+});
+
+test('glow prompt keeps visual data only and states pose, frame and hijab length', () => {
+  const p = normalizeIntake(examples.D), g = localGuide(p, evidence);
+  g.eyewear = { ...g.eyewear!, brief: 'BINGKAI-VISUAL' };
+  g.looks[0] = { ...g.looks[0], fit: 'CEK-SAAT-DUDUK', colors: 'RINGKASAN-WARNA' };
+  const prompt = imagePrompt(g, p, 'glow', 0, 0);
+  assert.match(prompt, /BINGKAI-VISUAL/);
+  assert.doesNotMatch(prompt, /CEK-SAAT-DUDUK|RINGKASAN-WARNA/);
+  assert.ok(prompt.includes(g.looks[0].how));
+  assert.match(prompt, /standing upright/);
+  assert.match(prompt, /hands out of pockets/);
+  assert.match(prompt, /ends just below the chest/);
+  assert.doesNotMatch(imagePrompt(g, p, 'head', 0, 0), /standing upright/);
 });
 
 test('outfit prompt has one colour source and forbids invented props', () => {

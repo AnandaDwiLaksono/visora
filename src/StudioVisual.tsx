@@ -30,7 +30,7 @@ export function StudioVisual({ slot, photo, body, url, brief, remaining, busy, o
   const notice = useRef<HTMLParagraphElement>(null);
   const [consent, setConsent] = useState(false);
   const [rejected, setRejected] = useState(false);
-  const [loaded, setLoaded] = useState<string>();
+  const [loaded, setLoaded] = useState<{ url: string; ratio: number }>();
   const [failed, setFailed] = useState<string>();
   const [alignment, setAlignment] = useState<string>();
   const [reveal, setReveal] = useState(50);
@@ -41,10 +41,12 @@ export function StudioVisual({ slot, photo, body, url, brief, remaining, busy, o
   const reference = (slot === 'outfit' || slot === 'glow') && body ? body : photo;
   const useBody = reference !== photo;
   const referenceLabel = useBody ? 'Foto tubuh · referensi lokal' : 'Foto wajah · referensi';
-  const ready = !!result && loaded === result && failed !== result;
+  const ready = !!result && loaded?.url === result && failed !== result;
   const hidden = !result && (url === '' || rejected || refused);
   const alternative = hidden || (!!result && failed === result);
-  const comparison = ready && alignment === result;
+  // A full-length result never lines up with a face photo, and different aspect ratios cannot be overlaid.
+  const comparable = ready && (useBody || (slot !== 'outfit' && slot !== 'glow')) && Math.abs(loaded.ratio / (reference.width / reference.height) - 1) < .05;
+  const comparison = comparable && alignment === result;
   const show = (image: NonNullable<typeof zoom>) => {
     setZoom(image);
     dialog.current?.showModal();
@@ -81,7 +83,7 @@ export function StudioVisual({ slot, photo, body, url, brief, remaining, busy, o
       </figure>
       <figure>
         {result && failed !== result ? <button type="button" className="enlarge" data-visual="output" aria-label="Perbesar ilustrasi" onClick={() => show('result')} disabled={!ready}>
-          <img src={result} alt="Ilustrasi" className="sv-image" onLoad={() => setLoaded(result)} onError={() => setFailed(result)}/>
+          <img src={result} alt="Ilustrasi" className="sv-image" onLoad={e => setLoaded({ url: result, ratio: e.currentTarget.naturalWidth / e.currentTarget.naturalHeight })} onError={() => setFailed(result)}/>
           <span aria-hidden="true">Perbesar</span>
         </button> : <div className="sv-image sv-placeholder" aria-hidden="true">{busy ? 'Menyiapkan…' : 'Tidak ditampilkan'}</div>}
         <figcaption>Sesudah · ilustrasi, bukan foto asli</figcaption>
@@ -91,7 +93,8 @@ export function StudioVisual({ slot, photo, body, url, brief, remaining, busy, o
     {!body && <small>Tanpa foto tubuh, ilustrasi tidak menunjukkan proporsi tubuh penuh atau ukuran pakaianmu.</small>}
     {(slot === 'future10' || slot === 'future20') && <small>Eksplorasi gaya, bukan prediksi usia, bentuk wajah, atau penampilanmu di masa depan.</small>}
 
-    {ready && <>
+    {ready && !comparable && <small data-visual="side-by-side">Bingkai kedua gambar berbeda, jadi ditampilkan berdampingan. Ketuk gambar untuk memperbesar.</small>}
+    {comparable && <>
       <label className="permission sv-check"><input type="checkbox" data-visual="framing" checked={comparison} onChange={e => {
         setAlignment(e.currentTarget.checked ? result : undefined);
         setReveal(50);

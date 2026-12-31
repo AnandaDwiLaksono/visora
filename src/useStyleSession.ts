@@ -6,11 +6,11 @@ import { buildPlan, imageBrief } from './style-plan';
 import type { Slot } from './style-plan';
 import { allowedVariants, analysis, hasMismatch, maxImages, selectVariant, visual, visualRejection } from './style-session-contract';
 
-const bytes=(png:string)=>Uint8Array.from(atob(png),ch=>ch.charCodeAt(0));
-async function hash(data:Uint8Array<ArrayBuffer>) {
+export const bytes=(png:string)=>Uint8Array.from(atob(png),ch=>ch.charCodeAt(0));
+export async function hash(data:Uint8Array<ArrayBuffer>) {
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
 }
-function reference(photo:HTMLCanvasElement) {
+export function reference(photo:HTMLCanvasElement) {
   const canvas=document.createElement('canvas'), scale=Math.min(1,640/Math.max(photo.width,photo.height));
   canvas.width=Math.round(photo.width*scale); canvas.height=Math.round(photo.height*scale);
   try {

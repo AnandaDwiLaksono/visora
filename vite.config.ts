@@ -68,9 +68,10 @@ export const visoraConfig = (options?: G1Options, liveOptions?: MainLiveOptions,
   if (styleMode && (personal || live || mainAi || lab || hybrid || g0 || g1 || styleTest === fetch)) throw Error('Isolate style testing with a mock transport.');
   const studio = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && !!studioTest;
   if (studio && (styleMode || personal || live || mainAi || lab || hybrid || g0 || g1 || studioTest === fetch)) throw Error('Use an isolated Studio test transport.');
-  // Studio V3 AI is opt-in via `npm run dev:ai` only; never in preview or a production build.
-  const studioAi = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && mode === 'ai';
-  if (studioAi && (studio || styleMode || personal || live || mainAi || lab || hybrid || g0 || g1)) throw Error('Run Studio AI without test or lab flags.');
+  const studioAiMode = command === 'serve' && !isPreview && process.env.NODE_ENV !== 'production' && mode === 'ai';
+  if (studioAiMode && (studio || styleMode || personal || live || mainAi || lab || hybrid || g0 || g1)) throw Error('Run Studio AI without test or lab flags.');
+  // PP-02/05 remain blocked and PP-03/04 are not verified. No config flag alone grants provider readiness.
+  const studioAi = studioAiMode && studioRequest !== globalThis.fetch;
   const restricted = Boolean(g1 || mainAi || live || personal || styleMode || studio || studioAi);
   if (live && (mainAi || lab || hybrid || g0 || g1)) throw new Error('Run main synthetic live without other flags.');
   const liveId = live && process.env.VISORA_MAIN_LIVE_RUN_ID;

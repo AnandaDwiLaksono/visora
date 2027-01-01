@@ -6,7 +6,7 @@ import type { Connect, Plugin, ViteDevServer } from 'vite';
 import { fixturePng } from '../backend/fixture.ts';
 import { imageModel } from '../backend/image-provider.ts';
 import { visionModel } from '../backend/provider.ts';
-import { studioV3Live } from '../backend/studio-v3.ts';
+import { studioV3, studioV3Live } from '../backend/studio-v3.ts';
 import { matchVisual } from '../backend/visual-match.ts';
 import { guideRules, imagePrompt, validateGuide } from '../src/guide-validation.ts';
 import { localGuide } from '../src/local-guide.ts';
@@ -58,10 +58,42 @@ test('live adapter requires backend configuration and keeps the key server side'
   assert.deepEqual(seen.map(url => new URL(url).pathname), ['/v1/chat/completions', '/v1/images/generations']);
 });
 
-test('only dev --mode ai enables live; key never reaches client defines', () => {
+test('automatic visuals require session scope, reserve once, cap attempts, and serve cached choices at the cap', async t => {
+  const profile=examples.A;
+  let calls=0, release:()=>void=()=>{}, notify:()=>void=()=>{};
+  const started=new Promise<void>(resolve=>{notify=resolve;});
+  const post=await mount(t,studioV3(async target=>{
+    if(String(target).endsWith('/chat/completions'))return reply(localGuide(profile,evidence));
+    const current=++calls;
+    if(current===1)await new Promise<void>(resolve=>{release=resolve;notify();});
+    return Response.json({model:imageModel,data:[{b64_json:png(100+current)}]});
+  }));
+  const session=randomUUID(), vision={action:'vision',session,consent:true,adultSelfPhoto:true,visuals:'automatic',png:png(1),profile,evidence};
+  assert.equal((await post({...vision,consent:false})).status,400);
+  assert.equal((await post({...vision,profile:{...profile,age:17}})).status,400);
+  const analysed=await post(vision);assert.equal(analysed.status,200);
+  const {reference,recommendation}=await analysed.json();
+  const base={action:'image',session,reference,recommendation,consent:true,slot:'glow',head:0,look:0,frame:0};
+  const first=post(base);
+  await started;
+  try{assert.equal((await post(base)).status,409);}finally{release();}
+  const res=await first;assert.equal(res.status,200);
+  const saved=await res.json();
+  for(const [slot,head,look,frame] of [['head',0,0,0],['eyewear',0,0,0],['outfit',0,0,0],['future10',0,0,0],['future20',0,0,0],['head',1,0,0],['eyewear',0,0,1],['outfit',0,1,0]]){
+    assert.equal((await post({...base,slot,head,look,frame})).status,200);
+  }
+  assert.equal(calls,9);
+  assert.equal((await post({...base,look:2})).status,429);
+  assert.deepEqual(await (await post(base)).json(),saved);
+  assert.equal((await post({action:'clear',session})).status,200);
+  assert.equal((await post(base)).status,409);
+  assert.equal(calls,9);
+});
+
+test('only dev --mode ai with an injected transport exercises live wiring; key never reaches client defines', () => {
   const name = 'import.meta.env.VISORA_STUDIO_LIVE';
   const dev = { command: 'serve' as const, mode: 'development' };
-  const live = visoraConfig(undefined, undefined, undefined, undefined, undefined, env);
+  const live = visoraConfig(undefined, undefined, undefined, undefined, undefined, env, async () => { throw Error('No provider access'); });
   assert.equal(live({ ...dev, mode: 'ai' }).define[name], 'true');
   assert.doesNotMatch(JSON.stringify(live({ ...dev, mode: 'ai' }).define), new RegExp(key));
   assert.equal(live(dev).define[name], 'false');

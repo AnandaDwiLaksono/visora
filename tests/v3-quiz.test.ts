@@ -20,6 +20,7 @@ function render(answers: Intake) {
   new Function('require', 'exports', outputText)((id: string) => {
     if (id === './intake-quiz.css') return {};
     if (id === './studio-v3') return contract;
+    if (id === './HairPortrait') return {HairPortrait: () => null}; // Portrait rendering is exercised in Chrome UAT.
     return require(id);
   }, exports);
   return renderToStaticMarkup(createElement(exports.IntakeQuiz, { answers, onChange() {}, onBack() {}, onFinish() {} }));

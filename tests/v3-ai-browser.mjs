@@ -1,6 +1,5 @@
 // Three fictional adult profiles from the tracked synthetic portrait sheet. Reproducible from a fresh checkout.
-// Default: mock transport, no network. --live: real gateway, per profile 1 Vision + 1 Image + 1 Vision match, hard capped, no retries.
-// Run `npm run assets` first. Live needs explicit approval: node --env-file=.env tests/v3-ai-browser.mjs --live
+// Historical e3ba9e6 harness. Current offline UAT: tests/v3-uat-browser.mjs.
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
@@ -15,6 +14,7 @@ import {localGuide} from '../src/local-guide.ts';
 import {examples} from '../src/studio-examples.ts';
 
 const live=process.argv.includes('--live');
+assert.ok(!live,'Studio V3 live UAT is blocked pending provider privacy readiness and Owner approval.');
 const only=process.argv.find(x=>x.startsWith('--only='))?.slice(7).split(',');
 const people=[['man',examples.A,1440],['woman',examples.C,1024],['hijab',examples.D,390]].filter(([id])=>!only||only.includes(id));
 const dir=`artifacts/studio-v3/${live?'live':'mock'}-${randomUUID()}`;

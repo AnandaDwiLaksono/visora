@@ -176,3 +176,7 @@
 @media print {
   .intake-quiz { display: none; }
 }
+.atelier .iq-choice .iq-portrait{width:min(100%,96px);height:auto;max-height:none;aspect-ratio:6/7;display:block;margin-inline:auto}
+.atelier .iq-form .iq-consent{padding:14px 16px;background:#f0f2fa;border-radius:12px}
+.atelier .iq-form .iq-consent p{margin:0 0 8px}
+.atelier .iq-form .iq-consent .permission{min-height:44px;font-size:14px;align-items:center}

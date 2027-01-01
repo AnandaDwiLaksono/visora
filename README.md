@@ -4,16 +4,14 @@
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-cp .env.example .env   # isi AI_API_KEY lewat editor lokal; jangan commit
-npm run dev:ai         # http://127.0.0.1:5173/upload
+npm run assets
+node.exe tests/v3-uat-browser.mjs --serve
 ```
 
-- `dev:ai`: AI live lewat gateway lokal `http://localhost:20128/v1` (Vision `cx/gpt-6.2-sol`, Image `cx/gpt-image-2`). Dev server loopback saja; preview dan build produksi tidak memuat adapter AI.
-- `npm run dev`: tanpa AI, panduan lokal cadangan berlabel.
-- Alur: foto, kuis 3 tahap, izin satu analisis, lalu Full Glow Up. Setiap gambar meminta izin terpisah, maksimum 5 per sesi. Kemiripan hasil tidak diperiksa otomatis di aplikasi; pengguna bisa menyembunyikan gambar yang tidak sesuai.
-- Uji: `npm test`, `npm run typecheck`, `npm run build`, lalu `node tests/v3-ai-browser.mjs` (tiga profil sintetis, gateway tiruan, perlu Chrome dan `npm run assets`).
-- Replay offline run arsip di UI mode live (tanpa inference, perlu folder bukti lokal dan `pdftotext`): `node tests/v3-refine-browser.mjs artifacts/studio-v3/live-<id>`. Fixture rekomendasi: `tests/fixtures/studio-v3-*.json`.
-- Uji live, memakai kuota: `node --env-file=.env tests/v3-ai-browser.mjs --live` (9 request: 3 Vision, 3 Image, 3 semantic match). `--only=man|woman|hijab` untuk satu profil.
+- UAT mock: `http://127.0.0.1:4314/`, khusus foto sintetis; tidak perlu `.env`. `npm run dev` atau `npm run preview` untuk panduan lokal tanpa simulasi personal.
+- Alur: unggah foto, kuis 3 tahap, izin sesi aktif atau pilihan panduan lokal, analisis, lalu laporan. Full Glow Up menyusul otomatis; gambar kategori dimulai saat dibuka. Pilihan yang sama tidak diproses ulang. Ilustrasi bisa disembunyikan dan tidak disertakan di PDF teks.
+- AI eksternal ditahan oleh gate privasi. `dev:ai` tidak membuka transfer; PP-02/05 **BLOCKED**, PP-03/04 **NOT VERIFIED**. Vision `cx/gpt-6.2-sol`, Image `cx/gpt-image-2` tidak diganti. Tidak ada perubahan kuota: batas lama 5; usulan 9 (6 utama + 3 alternatif) hanya dibuktikan dengan mock.
+- Verifikasi offline: `npm run test`, `npm run typecheck`, `npm run build`, `node.exe tests/v3-uat-browser.mjs` (Chrome + `pdftotext`). Harness browser Studio V3 sebelumnya dan bukti live/replay disimpan sebagai riwayat baseline `e3ba9e6`, bukan runbook revision ini. Jangan jalankan dengan `--live`.
 
 Bagian di bawah adalah riwayat tahap sebelumnya.
 

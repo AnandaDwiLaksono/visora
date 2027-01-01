@@ -1,8 +1,9 @@
 import { useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { covered, normalizeIntake, options, type Intake } from './studio-v3';
+import { HairPortrait } from './HairPortrait';
 import './intake-quiz.css';
 
-type Props = { answers: Intake; onChange: (p: Intake) => void; onBack: () => void; onFinish: () => void };
+type Props = { answers: Intake; body: boolean; aiAvailable: boolean; mockAi: boolean; onChange: (p: Intake) => void; onBack: () => void; onFinish: (withAi: boolean) => void };
 type NumberKey = 'age' | 'height' | 'weight';
 const choices: { [K in keyof typeof options]: readonly NonNullable<Intake[K]>[] } = options;
 
@@ -17,41 +18,12 @@ const measurements = {
   weight: ['Berat badan', 'kg', Number.MIN_VALUE, 700, 'any', 'Masukkan berat lebih dari 0 hingga 700 kg, atau kosongkan.'],
 } as const;
 
-const strands = [
-  'M19 8c9 8 15 20 17 37',
-  'M19 8c-3 7 1 10 9 14s11 8 7 12-6 7 1 11',
-  'M19 8c-8 4-2 14 5 12s3-12-3-9-6 10 1 14 12-1 7-5-10 3-4 10 12 6 10 0-10-2-8 5 9 11 12 6-5-9-7-3 1 7 4 8',
-  'M21 7c-6 0-7 7-2 8s6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9 6-7 1-6-4 8 1 9',
-];
-
-// Hair end points: ears, shoulders, below shoulders, hidden.
-const lengths = ['M22 22c0-16 24-16 24 0', 'M22 40V22c0-16 24-16 24 0v18', 'M18 53V22c0-20 32-20 32 0v31'];
-
-function LengthExample({ index }: { index: number }) {
-  return <svg aria-hidden="true" viewBox="0 0 68 54" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" focusable="false">
-    <circle cx="34" cy="22" r="9" opacity=".45" />
-    <path d="M14 53c2-12 10-17 20-17s18 5 20 17" opacity=".45" />
-    <path d={lengths[index] ?? 'M22 22c0-16 24-16 24 0'} strokeWidth="3" strokeDasharray={index < lengths.length ? undefined : '1 6'} />
-  </svg>;
-}
-
-function TextureExample({ index }: { index: number }) {
-  return <svg aria-hidden="true" viewBox="0 0 68 54" fill="none" focusable="false">
-    {index < strands.length
-      ? <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-        <path d={strands[index]} transform="translate(1 1)" opacity=".45" />
-        <path d={strands[index]} transform="translate(8)" />
-        <path d={strands[index]} transform="translate(15 -1)" opacity=".65" />
-      </g>
-      : <path d="M28 20a6 6 0 1 1 9 5c-3 2-3 4-3 6m0 6v.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />}
-  </svg>;
-}
-
-export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
+export function IntakeQuiz({ answers, body, aiAvailable, mockAi, onChange, onBack, onFinish }: Props) {
   const id = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   const [page, setPage] = useState(0);
   const [invalid, setInvalid] = useState<NumberKey>();
+  const [consent, setConsent] = useState(false);
   const p = normalizeIntake(answers);
   const [topic, title, description] = steps[page];
   const last = page === steps.length - 1;
@@ -76,7 +48,7 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
       return;
     }
     setInvalid(undefined);
-    if (last) onFinish();
+    if (last) { if(!aiAvailable||consent)onFinish(aiAvailable&&consent); }
     else setPage(page + 1);
   }
 
@@ -111,12 +83,12 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
   }
 
   function cards<K extends 'gender' | 'texture' | 'length'>(key: K, label: string) {
-    const Example = key === 'texture' ? TextureExample : key === 'length' ? LengthExample : undefined;
+
     return <fieldset className="iq-group">
       <legend>{label}</legend>
       <div className={`iq-cards${key === 'texture' ? ' iq-textures' : ''}`}>
         {choices[key].map((option, index) => <label className="iq-choice" key={option}>
-          {Example && <Example index={index} />}
+          {key !== 'gender' && <HairPortrait index={index} texture={key==='texture'} />}
           <span><input type="radio" name={key} value={option} checked={p[key] === option} onChange={() => update(key, option)} />{option}</span>
         </label>)}
       </div>
@@ -157,7 +129,7 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
           <legend>Kebiasaan sehari-hari</legend>
           <div className="iq-grid">
             {select('glasses', 'Seberapa sering kamu memakai kacamata?')}
-            {p.gender !== 'Wanita' && select('beard', 'Apakah kamu punya kumis atau janggut?')}
+
             {p.gender !== 'Pria' && select('makeup', 'Seberapa sering kamu memakai riasan?', 'Opsional')}
           </div>
         </fieldset>
@@ -176,14 +148,21 @@ export function IntakeQuiz({ answers, onChange, onBack, onFinish }: Props) {
           <textarea name="limits" rows={3} maxLength={240} defaultValue={p.limits} aria-describedby={`${id}-limits-hint`}
             onChange={event => update('limits', event.currentTarget.value.trim() || undefined)} />
         </label>
+        {aiAvailable?<fieldset className="iq-group iq-inset iq-consent">
+          <legend>Analisis AI</legend>
+          <p id={`${id}-transfer`}>{mockAi?'Mode uji lokal. Gunakan profil dan foto sintetis; tidak ada pengiriman eksternal.':'Foto dan profil dikirim ke layanan AI untuk menyusun rekomendasi dan membuat ilustrasi otomatis.'} {body&&'Foto seluruh tubuh ikut dipakai untuk analisis, serta ilustrasi Outfit dan Full Glow Up.'} Ilustrasi bukan foto asli.</p>
+          <label className="permission"><input id="ai-consent" type="checkbox" aria-describedby={`${id}-transfer`} checked={consent} onChange={e=>setConsent(e.target.checked)}/>{mockAi?'Saya mengizinkan simulasi uji dengan foto sintetis dewasa.':'Saya mengizinkan analisis dan ilustrasi otomatis dengan foto saya sendiri.'}</label>
+        </fieldset>:<p className="iq-availability">Panduan lokal tersedia. Analisis AI eksternal belum tersedia.</p>}
       </div>}
       <div className="iq-actions">
         <button type="button" className="secondary" onClick={() => {
           setInvalid(undefined);
+          setConsent(false);
           if (page) setPage(page - 1);
           else onBack();
         }}>Kembali</button>
-        <button type="submit" className="primary" data-next>{last ? 'Lihat hasil' : 'Lanjut'} <span aria-hidden="true">→</span></button>
+        {last&&aiAvailable&&<button type="button" className="secondary" onClick={()=>onFinish(false)}>Gunakan panduan lokal</button>}
+        <button type="submit" className="primary" data-next disabled={last&&aiAvailable&&!consent}>{last ? aiAvailable?'Mulai Analisis AI':'Lihat panduan lokal' : <>Lanjut <span aria-hidden="true">→</span></>}</button>
       </div>
     </form>
   </section>;

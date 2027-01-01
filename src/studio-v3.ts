@@ -35,14 +35,21 @@ const notes=z.array(text).max(6);
 const advice={name:text,why:text,how:text,alternative:text,brief:text};
 // Optional so archived guides stay valid. 'keep' = what the photo already shows suits the user.
 const action=z.enum(['keep','change']).optional();
+const frame=z.strictObject({...advice,action});
 const head=z.strictObject({...advice,action,fit:text,minutes:z.int().positive().max(90),maintenance:text,instructions:text});
 const look=z.strictObject({...advice,top:text,bottom:text,outer:text.nullable(),shoes:text,accessories:text,colors:text,fit:text,fabric:text,weather:text});
 export const guideSchema=z.strictObject({
   summary:text,changes:z.array(text).length(3),observed:notes,estimates:notes,unknown:notes.min(1),
   face:text,colors:z.array(z.strictObject({name:text,hex:z.string().regex(/^#[a-fA-F0-9]{6}$/)})).length(3),colorTip:text,
-  headType:z.enum(['hair','hijab','none']),heads:z.array(head).max(3),eyewear:z.strictObject({...advice,action}).nullable(),
+  headType:z.enum(['hair','hijab','none']),heads:z.array(head).max(3),eyewear:frame.nullable(),eyewearAlternatives:z.array(frame).length(2).optional(),
   looks:z.array(look).length(3),grooming:z.strictObject(advice),plan:z.strictObject({today:text,week:text,month:text})
 });
 export type Guide=z.infer<typeof guideSchema>;
 export const slotSchema=z.enum(['head','eyewear','outfit','glow','future10','future20']);
 export type Slot=z.infer<typeof slotSchema>;
+export const studioImageLimit=5, mockStudioImageLimit=9;
+export const keyFor=(slot:Slot,head=0,look=0,frame=0)=>`${slot}:${head}:${look}:${frame}`;
+export function visualChoice(slot:Slot,head=0,look=0,frame=0){
+  return {slot,head:slot==='head'||slot==='glow'?head:0,look:slot==='outfit'||slot==='glow'?look:0,frame:slot==='eyewear'||slot==='glow'?frame:0};
+}
+export type VisualChoice=ReturnType<typeof visualChoice>;

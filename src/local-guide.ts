@@ -111,11 +111,11 @@ function hairIdeas(p: Intake, glasses: boolean, cap: number): Head[] {
 function frameAdvice(p: Intake, shape: Evidence['shape']): Advice {
   const angular = shape === 'round' || shape === 'oval';
   return {
-    name: angular ? 'Bingkai bersudut lembut' : shape ? 'Bingkai oval tipis' : 'Bingkai ringan dengan lebar pas',
+    name: angular ? 'Soft Rectangle' : 'Oval Wire',
     why: p.glasses === 'Setiap hari' ? 'Untuk pemakaian harian, utamakan tekanan yang merata, bukan hanya bentuk bingkai.' : 'Uji dengan pakaian yang sering kamu pakai agar bingkai sesekali tetap mudah dipadukan.',
     how: `Coba tepi tipis ${angular?'cokelat tua':'abu arang'} selebar pelipis. ${covered(p)?'Selipkan gagang di bawah lipatan tanpa menekannya. ':''}Cek dudukan di pangkal hidung dan lebar pelipis. Tersenyum, menunduk, lalu menoleh: bingkai tidak boleh terdorong pipi atau melorot.`,
     alternative: angular ? 'Bandingkan dengan oval tipis memakai cermin dan cahaya yang sama.' : 'Bandingkan dengan persegi bersudut bulat dengan ukuran serupa.',
-    brief: covered(p) ? 'Bawa hijab yang biasa kamu pakai saat ke optik; minta setelan gagang tanpa menekan lipatan pelipis.' : 'Bawa bingkai lama ke optik untuk membandingkan lebar dan panjang gagang; coba setelan sebelum membeli.',
+    brief: angular ? 'Bingkai persegi panjang bersudut lembut dari asetat cokelat tua.' : 'Bingkai oval tipis dari logam abu arang.',
   };
 }
 
@@ -287,6 +287,11 @@ export function localGuide(p: Intake, e: Evidence): Guide {
   const headType = covered(p) ? 'hijab' : (bare(p)||p.length||p.texture) && p.length !== 'Tidak terlihat' ? 'hair' : 'none';
   const heads = headType === 'hijab' ? hijabIdeas(p, glasses, cap, avoid) : headType === 'hair' ? hairIdeas(p, glasses, cap) : [];
   const looks = outfits(p, avoid);
+  const frame = glasses ? frameAdvice(p, shape) : null;
+  const frames = frame ? [
+    {name:'Round Wire', brief:'Bingkai lingkaran tipis dari logam cokelat tua.', why:covered(p)?'Gagang tipis memberi ruang di sisi lipatan.':'Tepi bulat tipis memberi kontras ringan tanpa garis atas yang dominan.',how:'Coba logam bulat dengan bantalan hidung. Senyum dan pastikan tepi bawahnya tidak menyentuh pipi.',alternative:'Bandingkan ukuran sedikit lebih kecil dalam bentuk bulat yang sama.'},
+    {name:'Soft Square', brief:'Bingkai persegi dengan sudut membulat dari asetat biru tinta.', why:p.glasses==='Setiap hari'?'Garis atas lebih tegas untuk pemakaian harian; uji agar beratnya tetap nyaman.':'Asetat biru tinta memberi aksen yang mudah dipadukan dengan busana netral.',how:'Pakai asetat persegi selama beberapa menit. Cek bobot di hidung dan ruang di pelipis saat menoleh.',alternative:'Coba asetat tipis dengan sudut membulat untuk mengurangi bobot.'},
+  ] : undefined;
   const contour = shape && {
     round:'Untuk kontur melengkung, coba garis samping yang lebih tegak sebagai pembanding.',
     oval:'Coba sisi asimetris tipis agar ada titik fokus dekat pelipis.',
@@ -317,7 +322,7 @@ export function localGuide(p: Intake, e: Evidence): Guide {
     unknown: ['Nuansa dasar kulit tidak dipastikan dari foto; palet ini hanya titik awal untuk dicoba.', ...(p.limits ? ['Cocokkan setiap pilihan dengan batasan kamu sebelum mencoba; panduan lokal tidak menafsirkan semua catatan bebas.'] : [])],
     face, colors: tint.map(color => ({...color})),
     colorTip: 'Dekat jendela tanpa matahari langsung, bandingkan krem oat dan biru tinta di bawah dagu. Pakai cahaya yang sama dan pilih warna yang kamu suka; pindahkan warna yang terasa terlalu kontras ke bawahan.',
-    headType, heads, eyewear: glasses ? frameAdvice(p, shape) : null, looks, grooming: grooming(p, glasses),
+    headType, heads, eyewear: frame, ...(frames ? {eyewearAlternatives: frames} : {}), looks, grooming: grooming(p, glasses),
     plan: {
       today: `Rp0: ambil satu padanan dari lemari. ${practice}`,
       week: p.job === 'Pekerja lapangan' ? 'Cek persyaratan lokasi. Pakai perlengkapan yang disetujui; catat yang perlu disetel sebelum belanja.' : 'Pakai padanan dua kali. Manfaatkan yang sudah ada; bandingkan ongkos jahit ringan dengan harga pengganti sebelum belanja.',

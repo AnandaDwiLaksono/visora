@@ -15,7 +15,7 @@ export function guideRules(p:Intake,e:Evidence):string[] {
     'Setiap item heads dan eyewear wajib memiliki action: "keep" bila yang sudah terlihat di foto cocok dan cukup dipertahankan, "change" bila disarankan berubah. why menjelaskan alasannya. Jangan memaksakan perubahan.',
     'Jika heads berisi 1 atau 2 item, salah satu entri unknown wajib memuat kata "pilihan".',
     `heads[].minutes paling besar ${maxMinutes(p)}.`,
-    eyewear(p)?'eyewear wajib berupa objek.':'eyewear wajib null. Jangan menulis kata kacamata, eyewear, atau glasses di bagian mana pun.',
+    eyewear(p)?'eyewear wajib berupa objek. Isi eyewearAlternatives dengan dua bentuk bingkai lain yang benar-benar berbeda; jelaskan alasan personal dan cara mengecek kenyamanan masing-masing. Jika tidak relevan karena batasan, jelaskan dalam unknown dan jangan paksa alternatif.':'eyewear wajib null; hilangkan eyewearAlternatives. Jangan menulis kata kacamata, eyewear, atau glasses di bagian mana pun.',
     ...(!p.makeup||p.makeup==='Tidak'?['Jangan menulis kata makeup, make-up, riasan, lipstik, maskara, atau perona di bagian mana pun.']:[]),
     e.shape&&e.lighting!=='clipped'?'Bentuk wajah dari evidence boleh disebut hanya sebagai perkiraan.':'Jangan menyatakan bentuk wajah (oval, bulat, kotak, panjang, berlian, hati).',
     'Jangan menulis kata berikut, termasuk dalam kalimat sangkalan: agama, islam, muslimah, etnis, ras, diagnosis, resep lensa, BMI, obesitas, memutihkan, menguruskan, skor kecantikan, skor ketampanan, undertone. Tanpa URL.',
@@ -46,6 +46,10 @@ export function validateGuide(value:unknown,p:Intake,e:Evidence):Guide {
   if((!e.shape||e.lighting==='clipped')&&/wajah(?:mu| kamu)?\s+(?:berbentuk |cenderung )?(oval|bulat|kotak|panjang|berlian|hati)/.test(words))fail('face-shape');
   if((!p.makeup||p.makeup==='Tidak')&&/make[ -]?up|lipstik|riasan|maskara|perona/.test(words)) fail('makeup');
   if(!!g.eyewear!==eyewear(p)||(!g.eyewear&&/\b(kacamata|eyewear|glasses)\b/.test(words)))fail('eyewear');
+  if(g.eyewearAlternatives){
+    const frames=g.eyewear?[g.eyewear,...g.eyewearAlternatives]:[];
+    if(frames.length!==3||!distinct(frames)||new Set(frames.map(item=>item.brief.trim().toLowerCase())).size!==3)fail('distinct-frames');
+  }
   if(covered(p)){
     if(g.headType!=='hijab'||/rambut|haircut|barber|buka hijab|lepas hijab|pendekkan hijab|leher terbuka/.test(words))fail('hijab-words');
     const scope=p.coverage==='Menutup dada'?'dada':p.coverage==='Menutup pinggul'?'pinggul':'';
@@ -76,14 +80,17 @@ export function outfitPalette(l:Guide['looks'][number]){
   return [...new Set(names)].map(name=>({name,hex:swatches.find(([known])=>known===name)![1]}));
 }
 
-export function imagePrompt(g:Guide,p:Intake,slot:Slot,head:number,look:number){
+export function imagePrompt(g:Guide,p:Intake,slot:Slot,head:number,look:number,frame=0){
   const h=g.heads[head],l=g.looks[look];
-  if(!l||(!h&&(head!==0||g.heads.length||slot==='head'))||(!g.eyewear&&slot==='eyewear'))throw Error('Pilihan visual tidak tersedia.');
+  const selectedFrame=frame===0?g.eyewear:g.eyewearAlternatives?.[frame-1];
+  if(!l||(!h&&(head!==0||g.heads.length||slot==='head'))||(!selectedFrame&&(slot==='eyewear'||frame!==0)))throw Error('Pilihan visual tidak tersedia.');
   const veil=covered(p), glow=slot==='glow', hasOutfit=slot==='outfit'||glow;
-  const newHead=(slot==='head'||glow)&&!!h&&h.action!=='keep', newFrame=(slot==='eyewear'||glow)&&!!g.eyewear&&g.eyewear.action!=='keep';
+  const newHead=(slot==='head'||glow)&&!!h&&h.action!=='keep', newFrame=(slot==='eyewear'||glow)&&!!selectedFrame&&selectedFrame.action!=='keep';
   const change=[
     newHead&&(veil?'the hijab: fold, drape, fabric and colour as in data.head':'the hairstyle as in data.head, using the existing hair texture and length'),
     newFrame&&'the eyeglasses: the listed frame from data.eyewear, adding it if the reference has none',
+    slot==='head'&&!newHead&&'subtle refinement: tidy the visible edges and set the original shape without cutting or increasing volume',
+    slot==='eyewear'&&!newFrame&&'subtle refinement: straighten the existing frame if needed without redesigning it',
     hasOutfit&&'clothing, shoes and accessories as in data.outfit',
     glow&&'light grooming as in data.grooming',
     slot==='future10'&&'imagined +10 years: subtle age cues only',
@@ -92,8 +99,9 @@ export function imagePrompt(g:Guide,p:Intake,slot:Slot,head:number,look:number){
   if(!change.length)throw Error('Pilihan visual tidak tersedia.');
   const kept=[
     'identity, facial geometry, skin tone, individual features and natural expression',
+    'natural body shape and proportions wherever shown in the references',
     !newHead&&(veil?'the head covering as worn':'the hairstyle'),
-    !newFrame&&(g.eyewear?.action==='keep'?'the eyeglasses already worn in the reference':'eyeglasses exactly as in the reference, without adding or removing any'),
+    !newFrame&&(selectedFrame?.action==='keep'?'the eyeglasses already worn in the reference':'eyeglasses exactly as in the reference, without adding or removing any'),
     !hasOutfit&&'the clothing',
     'the original background; if the frame is extended, continue the same plain wall and floor with no new objects, furniture or plants',
     veil&&'the head covering stays opaque with its required coverage; never reveal or reconstruct what it hides',
@@ -110,8 +118,8 @@ export function imagePrompt(g:Guide,p:Intake,slot:Slot,head:number,look:number){
   const coverage=!veil||!(newHead||hasOutfit)?'':p.coverage==='Menutup dada'?' The hijab covers the hair, ears, neck and whole chest and ends just below the chest; clothing below it stays visible.'
     :p.coverage==='Menutup pinggul'?' The hijab covers the hair, ears, neck and torso down to the hips.':'';
   const data={
-    head:newHead?{name:h.name,how:h.how,detail:h.brief,instructions:h.instructions,texture:veil?undefined:p.texture,coverage:veil?p.coverage:undefined}:undefined,
-    eyewear:newFrame?{name:g.eyewear!.name,detail:g.eyewear!.brief}:undefined,
+    head:h&&(newHead||slot==='head')?{name:h.name,how:h.how,detail:h.brief,instructions:h.instructions,texture:veil?undefined:p.texture,coverage:veil?p.coverage:undefined}:undefined,
+    eyewear:selectedFrame&&(newFrame||slot==='eyewear')?{name:selectedFrame.name,detail:selectedFrame.brief}:undefined,
     outfit:hasOutfit?{name:l.name,top:l.top,bottom:l.bottom,outer:l.outer,shoes:l.shoes,accessories:l.accessories,fabric:l.fabric,wear:l.how,detail:l.brief}:undefined,
     grooming:glow?{name:g.grooming.name,detail:g.grooming.brief}:undefined,
     limits:p.limits,
